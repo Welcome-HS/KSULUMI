@@ -291,6 +291,76 @@
         #dashboard-view.res-hd .text-base { font-size: 0.875rem; line-height: 1.3rem; }
         #dashboard-view.res-hd .text-sm  { font-size: 0.8125rem; line-height: 1.25rem; }
 
+        /* 설정 드로어 슬라이드·페이드 & 순차 등장 애니메이션 */
+        @keyframes lumiDrawerBackdropIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes lumiDrawerSlideIn {
+            from { opacity: 0; transform: translateX(36px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes lumiStaggerFadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .lumi-drawer-backdrop {
+            animation: lumiDrawerBackdropIn 0.24s ease-out both;
+        }
+        .lumi-drawer-panel {
+            animation: lumiDrawerSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .lumi-stagger-item {
+            opacity: 0;
+            animation: lumiStaggerFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation-delay: calc(var(--stagger-idx, 0) * 45ms + 70ms);
+        }
+
+        /* 후속 조치 완료 카드 우측 슬라이드 아웃 애니메이션 */
+        @keyframes lumiCardSlideOutRight {
+            0% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(72px) scale(0.97);
+            }
+        }
+        .lumi-card-complete-out {
+            animation: lumiCardSlideOutRight 0.36s cubic-bezier(0.32, 0.72, 0, 1) forwards !important;
+            pointer-events: none;
+        }
+
+        /* 다크 모드 설정 드로어 보정 */
+        body.theme-dark #settings-drawer-panel {
+            background-color: #1E293B !important;
+            color: #F1F5F9 !important;
+            border-color: #334155 !important;
+        }
+        body.theme-dark #settings-drawer-panel .bg-white,
+        body.theme-dark #settings-drawer-panel .bg-stone-50,
+        body.theme-dark #settings-drawer-panel .bg-gray-50 {
+            background-color: #0F172A !important;
+            color: #F1F5F9 !important;
+            border-color: #334155 !important;
+        }
+        body.theme-dark #settings-drawer-panel .text-gray-900,
+        body.theme-dark #settings-drawer-panel .text-gray-800,
+        body.theme-dark #settings-drawer-panel .text-gray-700 {
+            color: #F1F5F9 !important;
+        }
+        body.theme-dark #settings-drawer-panel .text-gray-500,
+        body.theme-dark #settings-drawer-panel .text-gray-600 {
+            color: #94A3B8 !important;
+        }
+        body.theme-dark #settings-drawer-panel input[type="text"],
+        body.theme-dark #settings-drawer-panel input[type="color"] {
+            background-color: #0F172A !important;
+            color: #F8FAFC !important;
+            border-color: #475569 !important;
+        }
+
         /* 좁은 창(노트북 반화면/태블릿 등)에서 사이드바·헤더·테이블이 찌그러지거나 세로로 쪼개지지 않도록 보정 */
         @media (max-width: 1360px) {
             #dashboard-view #sidebar {
@@ -739,9 +809,13 @@
             <aside id="sidebar" class="w-64 bg-[#F3EFEA] border-r border-[#E6E1D8] flex flex-col justify-between p-6 transition-theme shrink-0">
                 <div>
                     <div class="flex items-center justify-between mb-8">
-                        <div class="flex items-center gap-2 font-bold text-xl tracking-tight text-[#B45309]" id="logo-text">
-                            <span class="w-2.5 h-2.5 rounded-full bg-current"></span>
-                            <span>루미 LUMI</span>
+                        <div class="flex items-center text-[#B45309]" id="logo-text" title="루미(LUMI)">
+                            <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-sm border border-current/20 bg-current/10 transition-colors">
+                                <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="LUMI 브랜드 심볼">
+                                    <path d="M14 3.5C15.1 9.2 18.8 12.9 24.5 14C18.8 15.1 15.1 18.8 14 24.5C12.9 18.8 9.2 15.1 3.5 14C9.2 12.9 12.9 9.2 14 3.5Z" fill="currentColor"/>
+                                    <circle cx="21.5" cy="6.5" r="1.6" fill="currentColor" opacity="0.75"/>
+                                </svg>
+                            </div>
                         </div>
                         <button onclick="switchView('landing')" class="text-xs px-2.5 py-1 rounded-lg border border-current opacity-70 hover:opacity-100 transition font-medium">
                             홈으로
@@ -774,8 +848,7 @@
                 </div>
                 
                 <!-- 원형 DB 연결 상태 인디케이터 + 마우스 호버 툴팁 -->
-                <div class="pt-6 border-t border-[#E6E1D8] flex items-center justify-between" id="sidebar-footer">
-                    <div class="text-xs opacity-60">오늘도 수고 많으셨습니다</div>
+                <div class="pt-4 border-t border-[#E6E1D8] flex items-center justify-end" id="sidebar-footer">
                     <div class="relative group flex items-center justify-center">
                         <span id="db-status-dot" class="w-3 h-3 rounded-full bg-amber-500 cursor-pointer ring-4 ring-amber-500/20 transition-all"></span>
                         <div id="db-status-tooltip" class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute bottom-full right-0 mb-2 px-2.5 py-1.5 rounded-lg bg-gray-900 text-white text-[11px] font-medium whitespace-nowrap shadow-lg z-40">
@@ -799,11 +872,16 @@
                         </span>
                     </div>
                     
-                    <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-2.5">
                         <button type="button" onclick="toggleGovPhoneWidget()" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200/90 text-xs sm:text-sm font-bold transition flex items-center gap-2 shadow-xs">
                             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                             <i data-lucide="phone-call" class="w-4 h-4 text-[#B45309]"></i>
                             <span>지자체 가상 전화기</span>
+                        </button>
+
+                        <button type="button" onclick="openSettingsModal()" title="화면 및 환경 설정" class="p-2.5 rounded-xl border border-[#E6E1D8] bg-white/80 hover:bg-black/5 transition flex items-center gap-1.5 text-sm font-bold">
+                            <i data-lucide="settings" class="w-4 h-4 opacity-80"></i>
+                            <span class="hidden md:inline">설정</span>
                         </button>
 
                     <div class="relative">
@@ -1369,10 +1447,10 @@
         </div>
     </div>
 
-    <!-- 2단계 구조 설정 모달 -->
-    <div id="settings-modal" class="hidden fixed inset-0 bg-black/45 flex items-center justify-center z-50 p-4">
-        <div class="bg-white text-gray-800 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-200">
-            <div class="flex justify-between items-center pb-4 border-b border-gray-100">
+    <!-- 우측 슬라이드 드로어 설정 패널 -->
+    <div id="settings-modal" onclick="if(event.target===this) closeModals()" class="hidden fixed inset-0 bg-black/40 backdrop-blur-[1px] flex justify-end z-50">
+        <div id="settings-drawer-panel" class="bg-white text-gray-800 w-full max-w-md h-full shadow-2xl border-l border-gray-200 flex flex-col justify-between overflow-hidden">
+            <div class="px-6 py-5 border-b border-gray-100 flex justify-between items-center shrink-0">
                 <div class="flex items-center gap-2">
                     <button id="settings-back-btn" onclick="showSettingsSubView('menu')" class="hidden p-1.5 rounded-lg hover:bg-gray-100 text-gray-600 transition">
                         <i data-lucide="arrow-left" class="w-5 h-5"></i>
@@ -1382,109 +1460,175 @@
                         <span>설정</span>
                     </h3>
                 </div>
-                <button onclick="closeModals()" class="p-1 rounded-lg hover:bg-gray-100">
+                <button onclick="closeModals()" class="p-1.5 rounded-lg hover:bg-gray-100 transition">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
-            
-            <!-- 1단계: 설정 메인 메뉴 -->
-            <div id="settings-view-menu" class="py-5 space-y-3">
-                <button onclick="showSettingsSubView('theme')" class="w-full flex items-center justify-between p-4 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-gray-50 transition text-left">
-                    <div class="flex items-center gap-3">
-                        <div class="p-2 rounded-lg bg-amber-50 text-amber-600">
-                            <i data-lucide="palette" class="w-5 h-5"></i>
+
+            <div class="flex-1 overflow-y-auto px-6 py-5">
+                <!-- 1단계: 설정 메인 메뉴 -->
+                <div id="settings-view-menu" class="space-y-3">
+                    <button style="--stagger-idx: 0" onclick="showSettingsSubView('theme')" class="lumi-stagger-item w-full flex items-center justify-between p-4 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-gray-50 transition text-left">
+                        <div class="flex items-center gap-3">
+                            <div class="p-2 rounded-lg bg-amber-50 text-amber-600">
+                                <i data-lucide="palette" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-sm text-gray-900">테마</div>
+                                <div class="text-xs text-gray-500" id="current-theme-label">라이트 모드</div>
+                            </div>
                         </div>
-                        <div>
-                            <div class="font-bold text-sm text-gray-900">테마</div>
-                            <div class="text-xs text-gray-500" id="current-theme-label">웜 오렌지</div>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-gray-400"></i>
+                    </button>
+
+                    <button style="--stagger-idx: 1" onclick="showSettingsSubView('fontsize')" class="lumi-stagger-item w-full flex items-center justify-between p-4 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-gray-50 transition text-left">
+                        <div class="flex items-center gap-3">
+                            <div class="p-2 rounded-lg bg-purple-50 text-purple-600">
+                                <i data-lucide="type" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-sm text-gray-900">텍스트 크기</div>
+                                <div class="text-xs text-gray-500" id="current-fontsize-label">16px</div>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-gray-400"></i>
+                    </button>
+
+                    <button style="--stagger-idx: 2" onclick="showSettingsSubView('resolution')" class="lumi-stagger-item w-full flex items-center justify-between p-4 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-gray-50 transition text-left">
+                        <div class="flex items-center gap-3">
+                            <div class="p-2 rounded-lg bg-blue-50 text-blue-600">
+                                <i data-lucide="monitor" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-sm text-gray-900">해상도</div>
+                                <div class="text-xs text-gray-500" id="current-res-label">1920 × 1080</div>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-gray-400"></i>
+                    </button>
+
+                    <button style="--stagger-idx: 3" onclick="showSettingsSubView('profile')" class="lumi-stagger-item w-full flex items-center justify-between p-4 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-gray-50 transition text-left">
+                        <div class="flex items-center gap-3">
+                            <div class="p-2 rounded-lg bg-emerald-50 text-emerald-600">
+                                <i data-lucide="user-cog" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-sm text-gray-900">개인정보</div>
+                                <div class="text-xs text-gray-500" id="current-profile-summary">김복지 · 부산 남구 복지관</div>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-gray-400"></i>
+                    </button>
+                </div>
+
+                <!-- 2단계-A: 테마 선택 (3종: 라이트 모드 / 다크 모드 / 사용자 설정) -->
+                <div id="settings-view-theme" class="hidden space-y-3">
+                    <button style="--stagger-idx: 0" id="theme-opt-light" onclick="applyTheme('light', '라이트 모드')" class="lumi-stagger-item w-full flex items-center justify-between px-4 py-4 rounded-xl border-2 border-amber-500 bg-amber-50/70 transition text-sm font-bold">
+                        <span class="flex items-center gap-3">
+                            <span class="w-4 h-4 rounded-full bg-[#FAF8F5] border border-amber-600"></span>
+                            <span>라이트 모드</span>
+                        </span>
+                        <span class="text-xs text-amber-700 font-semibold" id="theme-check-light">선택됨</span>
+                    </button>
+
+                    <button style="--stagger-idx: 1" id="theme-opt-dark" onclick="applyTheme('dark', '다크 모드')" class="lumi-stagger-item w-full flex items-center justify-between px-4 py-4 rounded-xl border border-gray-200 hover:border-slate-600 transition text-sm font-medium">
+                        <span class="flex items-center gap-3">
+                            <span class="w-4 h-4 rounded-full bg-slate-800"></span>
+                            <span>다크 모드</span>
+                        </span>
+                        <span class="text-xs text-gray-400" id="theme-check-dark"></span>
+                    </button>
+
+                    <div style="--stagger-idx: 2" id="theme-opt-custom" class="lumi-stagger-item rounded-xl border border-gray-200 p-4 space-y-3 transition">
+                        <button type="button" onclick="applyTheme('custom', '사용자 설정')" class="w-full flex items-center justify-between text-sm font-medium text-left">
+                            <span class="flex items-center gap-3">
+                                <span id="custom-theme-dot" class="w-4 h-4 rounded-full bg-[#B45309]"></span>
+                                <span>사용자 설정</span>
+                            </span>
+                            <span class="text-xs text-gray-400" id="theme-check-custom"></span>
+                        </button>
+                        <div class="pt-2.5 border-t border-gray-100 grid grid-cols-2 gap-3 text-xs">
+                            <label class="flex items-center justify-between gap-2 p-2 rounded-lg bg-gray-50 border border-gray-200 cursor-pointer">
+                                <span class="font-semibold text-gray-700">강조 색상</span>
+                                <input id="custom-accent-picker" type="color" value="#B45309" oninput="updateCustomThemeColors()" class="w-7 h-7 rounded cursor-pointer border-0 bg-transparent p-0">
+                            </label>
+                            <label class="flex items-center justify-between gap-2 p-2 rounded-lg bg-gray-50 border border-gray-200 cursor-pointer">
+                                <span class="font-semibold text-gray-700">배경 톤</span>
+                                <input id="custom-bg-picker" type="color" value="#FAF8F5" oninput="updateCustomThemeColors()" class="w-7 h-7 rounded cursor-pointer border-0 bg-transparent p-0">
+                            </label>
                         </div>
                     </div>
-                    <i data-lucide="chevron-right" class="w-5 h-5 text-gray-400"></i>
-                </button>
+                </div>
 
-                <button onclick="showSettingsSubView('resolution')" class="w-full flex items-center justify-between p-4 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-gray-50 transition text-left">
-                    <div class="flex items-center gap-3">
-                        <div class="p-2 rounded-lg bg-blue-50 text-blue-600">
-                            <i data-lucide="monitor" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <div class="font-bold text-sm text-gray-900">해상도</div>
-                            <div class="text-xs text-gray-500" id="current-res-label">1920 × 1080 (FHD)</div>
-                        </div>
+                <!-- 2단계-B: 텍스트 크기 6단계 (12 / 14 / 15 / 16 / 18 / 20px) -->
+                <div id="settings-view-fontsize" class="hidden space-y-2.5">
+                    <button style="--stagger-idx: 0" onclick="applyFontSize(12)" id="font-opt-12" class="lumi-stagger-item w-full py-3.5 px-4 rounded-xl border border-gray-200 text-gray-700 font-medium text-sm hover:bg-gray-50 transition flex items-center justify-between">
+                        <span style="font-size: 12px;">12px</span>
+                        <span class="text-xs text-amber-700 font-bold" id="font-check-12"></span>
+                    </button>
+                    <button style="--stagger-idx: 1" onclick="applyFontSize(14)" id="font-opt-14" class="lumi-stagger-item w-full py-3.5 px-4 rounded-xl border border-gray-200 text-gray-700 font-medium text-sm hover:bg-gray-50 transition flex items-center justify-between">
+                        <span style="font-size: 14px;">14px</span>
+                        <span class="text-xs text-amber-700 font-bold" id="font-check-14"></span>
+                    </button>
+                    <button style="--stagger-idx: 2" onclick="applyFontSize(15)" id="font-opt-15" class="lumi-stagger-item w-full py-3.5 px-4 rounded-xl border border-gray-200 text-gray-700 font-medium text-sm hover:bg-gray-50 transition flex items-center justify-between">
+                        <span style="font-size: 15px;">15px</span>
+                        <span class="text-xs text-amber-700 font-bold" id="font-check-15"></span>
+                    </button>
+                    <button style="--stagger-idx: 3" onclick="applyFontSize(16)" id="font-opt-16" class="lumi-stagger-item w-full py-3.5 px-4 rounded-xl border-2 border-amber-500 bg-amber-50 text-amber-900 font-bold text-sm transition flex items-center justify-between">
+                        <span style="font-size: 16px;">16px</span>
+                        <span class="text-xs text-amber-700 font-bold" id="font-check-16">선택됨</span>
+                    </button>
+                    <button style="--stagger-idx: 4" onclick="applyFontSize(18)" id="font-opt-18" class="lumi-stagger-item w-full py-3.5 px-4 rounded-xl border border-gray-200 text-gray-700 font-medium text-sm hover:bg-gray-50 transition flex items-center justify-between">
+                        <span style="font-size: 18px;">18px</span>
+                        <span class="text-xs text-amber-700 font-bold" id="font-check-18"></span>
+                    </button>
+                    <button style="--stagger-idx: 5" onclick="applyFontSize(20)" id="font-opt-20" class="lumi-stagger-item w-full py-3.5 px-4 rounded-xl border border-gray-200 text-gray-700 font-medium text-sm hover:bg-gray-50 transition flex items-center justify-between">
+                        <span style="font-size: 20px;">20px</span>
+                        <span class="text-xs text-amber-700 font-bold" id="font-check-20"></span>
+                    </button>
+                </div>
+
+                <!-- 2단계-C: 해상도 선택 (부가 설명 없이 깔끔한 4종 옵션) -->
+                <div id="settings-view-resolution" class="hidden space-y-2.5">
+                    <button style="--stagger-idx: 0" onclick="applyResolution('1280x720')" id="res-1280x720" class="lumi-stagger-item w-full py-4 px-4 rounded-xl border border-gray-200 text-gray-700 font-medium text-sm hover:bg-gray-50 transition flex items-center justify-between">
+                        <span>1280 × 720</span>
+                        <span class="text-xs text-amber-700 font-bold" id="res-check-1280x720"></span>
+                    </button>
+                    <button style="--stagger-idx: 1" onclick="applyResolution('1920x1080')" id="res-1920x1080" class="lumi-stagger-item w-full py-4 px-4 rounded-xl border-2 border-amber-500 bg-amber-50 text-amber-900 font-bold text-sm transition flex items-center justify-between">
+                        <span>1920 × 1080</span>
+                        <span class="text-xs text-amber-700 font-bold" id="res-check-1920x1080">선택됨</span>
+                    </button>
+                    <button style="--stagger-idx: 2" onclick="applyResolution('2560x1440')" id="res-2560x1440" class="lumi-stagger-item w-full py-4 px-4 rounded-xl border border-gray-200 text-gray-700 font-medium text-sm hover:bg-gray-50 transition flex items-center justify-between">
+                        <span>2560 × 1440</span>
+                        <span class="text-xs text-amber-700 font-bold" id="res-check-2560x1440"></span>
+                    </button>
+                    <button style="--stagger-idx: 3" onclick="applyResolution('fit')" id="res-fit" class="lumi-stagger-item w-full py-4 px-4 rounded-xl border border-gray-200 text-gray-700 font-medium text-sm hover:bg-gray-50 transition flex items-center justify-between">
+                        <span>화면 맞춤</span>
+                        <span class="text-xs text-amber-700 font-bold" id="res-check-fit"></span>
+                    </button>
+                </div>
+
+                <!-- 2단계-D: 개인정보 수정 -->
+                <div id="settings-view-profile" class="hidden space-y-4 text-sm">
+                    <div style="--stagger-idx: 0" class="lumi-stagger-item">
+                        <label class="block font-bold mb-1.5 text-gray-700">성명</label>
+                        <input id="edit-profile-name" type="text" value="김복지" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:border-amber-500">
                     </div>
-                    <i data-lucide="chevron-right" class="w-5 h-5 text-gray-400"></i>
-                </button>
-
-                <button onclick="showSettingsSubView('profile')" class="w-full flex items-center justify-between p-4 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-gray-50 transition text-left">
-                    <div class="flex items-center gap-3">
-                        <div class="p-2 rounded-lg bg-emerald-50 text-emerald-600">
-                            <i data-lucide="user-cog" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <div class="font-bold text-sm text-gray-900">개인정보</div>
-                            <div class="text-xs text-gray-500" id="current-profile-summary">김복지 · 부산 남구 복지관</div>
-                        </div>
+                    <div style="--stagger-idx: 1" class="lumi-stagger-item">
+                        <label class="block font-bold mb-1.5 text-gray-700">직책</label>
+                        <input id="edit-profile-role" type="text" value="안부 확인 전담 사회복지사" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:border-amber-500">
                     </div>
-                    <i data-lucide="chevron-right" class="w-5 h-5 text-gray-400"></i>
-                </button>
-            </div>
-
-            <!-- 2단계-A: 테마 선택 -->
-            <div id="settings-view-theme" class="hidden py-5 space-y-2.5">
-                <button onclick="applyTheme('warm', '웜 오렌지')" class="w-full flex items-center justify-between px-4 py-3.5 rounded-xl border hover:border-amber-500 transition text-sm font-medium">
-                    <span class="flex items-center gap-3"><span class="w-4 h-4 rounded-full bg-[#B45309]"></span>1. 웜 오렌지 (기본 따뜻한 톤)</span>
-                    <span class="text-xs text-gray-400">Warm</span>
-                </button>
-                <button onclick="applyTheme('blue', '트러스트 블루')" class="w-full flex items-center justify-between px-4 py-3.5 rounded-xl border hover:border-blue-500 transition text-sm font-medium">
-                    <span class="flex items-center gap-3"><span class="w-4 h-4 rounded-full bg-blue-600"></span>2. 트러스트 블루 (신뢰감 있는 공공 톤)</span>
-                    <span class="text-xs text-gray-400">Blue</span>
-                </button>
-                <button onclick="applyTheme('green', '힐링 그린')" class="w-full flex items-center justify-between px-4 py-3.5 rounded-xl border hover:border-teal-500 transition text-sm font-medium">
-                    <span class="flex items-center gap-3"><span class="w-4 h-4 rounded-full bg-teal-600"></span>3. 힐링 그린 (눈이 편안한 민트/그린)</span>
-                    <span class="text-xs text-gray-400">Green</span>
-                </button>
-                <button onclick="applyTheme('dark', '다크 모드')" class="w-full flex items-center justify-between px-4 py-3.5 rounded-xl border hover:border-gray-700 transition text-sm font-medium">
-                    <span class="flex items-center gap-3"><span class="w-4 h-4 rounded-full bg-slate-800"></span>4. 다크 모드 (야간·저조도 근무용)</span>
-                    <span class="text-xs text-gray-400">Dark</span>
-                </button>
-                <button onclick="applyTheme('mono', '클린 모노')" class="w-full flex items-center justify-between px-4 py-3.5 rounded-xl border hover:border-gray-500 transition text-sm font-medium">
-                    <span class="flex items-center gap-3"><span class="w-4 h-4 rounded-full bg-zinc-700"></span>5. 클린 모노 (고대비 무채색)</span>
-                    <span class="text-xs text-gray-400">Mono</span>
-                </button>
-            </div>
-
-            <!-- 2단계-B: 해상도 선택 -->
-            <div id="settings-view-resolution" class="hidden py-5 space-y-3">
-                <button onclick="applyResolution('1920x1080')" id="res-1920" class="w-full py-4 px-4 rounded-xl border-2 border-amber-500 bg-amber-50 text-amber-900 font-bold text-sm transition flex items-center justify-between">
-                    <span>1920 × 1080 (FHD 표준)</span>
-                    <span class="text-xs">권장</span>
-                </button>
-                <button onclick="applyResolution('1280x720')" id="res-1280" class="w-full py-4 px-4 rounded-xl border border-gray-200 text-gray-700 font-medium text-sm hover:bg-gray-50 transition flex items-center justify-between">
-                    <span>1280 × 720 (HD 컴팩트)</span>
-                    <span class="text-xs text-gray-400">소형 화면용</span>
-                </button>
-            </div>
-
-            <!-- 2단계-C: 개인정보 수정 -->
-            <div id="settings-view-profile" class="hidden py-5 space-y-4 text-sm">
-                <div>
-                    <label class="block font-bold mb-1.5 text-gray-700">성명</label>
-                    <input id="edit-profile-name" type="text" value="김복지" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:border-amber-500">
+                    <div style="--stagger-idx: 2" class="lumi-stagger-item">
+                        <label class="block font-bold mb-1.5 text-gray-700">소속 기관</label>
+                        <input id="edit-profile-org" type="text" value="부산 남구 복지관" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:border-amber-500">
+                    </div>
+                    <button style="--stagger-idx: 3" onclick="saveProfileChanges()" class="lumi-stagger-item w-full py-3 rounded-xl bg-amber-600 text-white font-bold hover:bg-amber-700 transition mt-2">
+                        변경사항 저장 및 반영
+                    </button>
                 </div>
-                <div>
-                    <label class="block font-bold mb-1.5 text-gray-700">직책</label>
-                    <input id="edit-profile-role" type="text" value="안부 확인 전담 사회복지사" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:border-amber-500">
-                </div>
-                <div>
-                    <label class="block font-bold mb-1.5 text-gray-700">소속 기관</label>
-                    <input id="edit-profile-org" type="text" value="부산 남구 복지관" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:border-amber-500">
-                </div>
-                <button onclick="saveProfileChanges()" class="w-full py-3 rounded-xl bg-amber-600 text-white font-bold hover:bg-amber-700 transition mt-2">
-                    변경사항 저장 및 반영
-                </button>
             </div>
 
-            <div class="pt-3 border-t border-gray-100 flex justify-end">
+            <div class="px-6 py-4 border-t border-gray-100 flex justify-end shrink-0">
                 <button onclick="closeModals()" class="px-5 py-2.5 rounded-xl bg-gray-900 text-white text-sm font-bold hover:bg-gray-800 transition">닫기</button>
             </div>
         </div>
@@ -1722,9 +1866,14 @@
         let currentUserId = null;
         let activeMenuName = 'dashboard';
         let activeLogFilter = 'ALL';
-        let currentThemeKey = 'warm';
-        let currentThemeLabel = '웜 오렌지';
+        let currentThemeKey = 'light';
+        let currentThemeLabel = '라이트 모드';
+        let currentFontSize = 16;
         let currentResolution = '1920x1080';
+        let customThemeConfig = {
+            accent: '#B45309',
+            mainBg: '#FAF8F5'
+        };
 
         let currentLogs = JSON.parse(JSON.stringify(DEFAULT_LOGS));
         let currentTargets = JSON.parse(JSON.stringify(DEFAULT_TARGETS));
@@ -1758,6 +1907,8 @@
                 lastFilter: activeLogFilter,
                 themeKey: currentThemeKey,
                 themeLabel: currentThemeLabel,
+                fontSize: currentFontSize,
+                customTheme: customThemeConfig,
                 resolution: currentResolution,
                 profile: managerProfile,
                 localLogs: currentLogs,
@@ -1862,8 +2013,12 @@
                 deletedFollowupLogs = Array.isArray(saved.deletedFollowupLogs) ? saved.deletedFollowupLogs : [];
                 activeLogFilter = saved.lastFilter || 'ALL';
 
+                if (saved.customTheme) customThemeConfig = saved.customTheme;
+                const mappedThemeKey = (saved.themeKey === 'dark') ? 'dark' : (saved.themeKey === 'custom' ? 'custom' : 'light');
+                const mappedThemeLabel = mappedThemeKey === 'dark' ? '다크 모드' : (mappedThemeKey === 'custom' ? '사용자 설정' : '라이트 모드');
                 applyProfileToUI();
-                applyTheme(saved.themeKey || 'warm', saved.themeLabel || '웜 오렌지', false);
+                applyTheme(mappedThemeKey, mappedThemeLabel, false);
+                applyFontSize(saved.fontSize || 16, false);
                 applyResolution(saved.resolution || '1920x1080', false);
 
                 switchView('dashboard', false);
@@ -1889,7 +2044,8 @@
                 activeLogFilter = 'ALL';
 
                 applyProfileToUI();
-                applyTheme('warm', '웜 오렌지', false);
+                applyTheme('light', '라이트 모드', false);
+                applyFontSize(16, false);
                 applyResolution('1920x1080', false);
 
                 switchView('dashboard', false);
@@ -1946,10 +2102,26 @@
             showSettingsSubView('menu');
         }
 
+        function triggerSettingsStagger(containerEl) {
+            if (!containerEl) return;
+            containerEl.querySelectorAll('.lumi-stagger-item').forEach((item) => {
+                item.style.animation = 'none';
+                void item.offsetWidth;
+                item.style.animation = '';
+            });
+        }
+
         function showSettingsSubView(viewName) {
-            const views = ['menu', 'theme', 'resolution', 'profile'];
-            views.forEach(v => document.getElementById(`settings-view-${v}`).classList.add('hidden'));
-            document.getElementById(`settings-view-${viewName}`).classList.remove('hidden');
+            const views = ['menu', 'theme', 'fontsize', 'resolution', 'profile'];
+            views.forEach(v => {
+                const el = document.getElementById(`settings-view-${v}`);
+                if (el) el.classList.add('hidden');
+            });
+            const activeView = document.getElementById(`settings-view-${viewName}`);
+            if (activeView) {
+                activeView.classList.remove('hidden');
+                triggerSettingsStagger(activeView);
+            }
 
             const backBtn = document.getElementById('settings-back-btn');
             const titleEl = document.getElementById('settings-modal-title');
@@ -1959,8 +2131,13 @@
                 titleEl.innerHTML = '<i data-lucide="settings" class="w-5 h-5 text-amber-600"></i><span>설정</span>';
             } else {
                 backBtn.classList.remove('hidden');
-                const subTitles = { theme: '테마 설정', resolution: '해상도 설정', profile: '개인정보 수정' };
-                titleEl.innerHTML = `<span>${subTitles[viewName]}</span>`;
+                const subTitles = {
+                    theme: '테마',
+                    fontsize: '텍스트 크기',
+                    resolution: '해상도',
+                    profile: '개인정보'
+                };
+                titleEl.innerHTML = `<span>${subTitles[viewName] || '설정'}</span>`;
                 if (viewName === 'profile') {
                     document.getElementById('edit-profile-name').value = managerProfile.name;
                     document.getElementById('edit-profile-role').value = managerProfile.role;
@@ -2187,12 +2364,12 @@
                 const closeBtn = document.getElementById('address-modal-close-btn');
 
                 if (!modal || !inputEl) {
-                    const fb = window.prompt(`[${targetName}] 거주지 주소를 입력하거나 수정해 주세요.\n(예: 부산광역시 남구 수영로 309 (경성대학교))`, currentAddr);
+                    const fb = window.prompt(`${targetName} 거주지 주소를 입력하거나 수정해 주세요.\n(예: 부산광역시 남구 수영로 309 (경성대학교))`, currentAddr);
                     resolve(fb);
                     return;
                 }
 
-                if (titleEl) titleEl.textContent = `[${targetName}] 거주지 주소 입력 · 수정`;
+                if (titleEl) titleEl.textContent = `${targetName} 거주지 주소 입력 · 수정`;
                 inputEl.value = currentAddr || '';
 
                 modal.classList.remove('hidden');
@@ -2690,7 +2867,7 @@
                 const isDone = item.followup_status === '완료';
                 const checkSvg = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`;
                 const cardHtml = `
-                    <div onclick="openTranscriptDetailModal('${logKey}')" title="클릭하여 대화내역 전문 및 상태 변경" class="card p-6 rounded-2xl border border-[#E6E1D8] bg-white/95 hover:border-amber-400 hover:shadow-md cursor-pointer shadow-sm flex flex-col justify-between gap-4 transition group">
+                    <div id="followup-card-${logKey}" onclick="openTranscriptDetailModal('${logKey}')" title="클릭하여 대화내역 전문 및 상태 변경" class="card p-6 rounded-2xl border border-[#E6E1D8] bg-white/95 hover:border-amber-400 hover:shadow-md cursor-pointer shadow-sm flex flex-col justify-between gap-4 transition group">
                         <div class="min-w-0">
                             <div class="flex items-center justify-between gap-2 mb-3">
                                 <div class="flex items-center gap-2 min-w-0">
@@ -2785,15 +2962,26 @@
             const numericId = Number(rawId);
             const isDbRowId = Number.isInteger(numericId) && numericId > 0 && numericId <= 2147483647;
 
-            if (supabaseClient && isDbRowId) {
-                const { error } = await supabaseClient
-                    .from('contact_logs')
-                    .update({ followup_status: '완료' })
-                    .eq('log_id', numericId);
-                if (error) {
-                    showLumiAlert('상태 업데이트 오류: ' + error.message, '오류');
-                    return;
-                }
+            // 미처리 조치 탭에서 버튼 클릭 시 카드가 우측으로 부드럽게 밀리며 사라진 뒤 조치 완료 탭으로 이동
+            const cardEl = document.getElementById(`followup-card-${logKeyOrId}`);
+            const shouldAnimateSlide = Boolean(cardEl && activeFollowupTab === 'pending');
+            if (shouldAnimateSlide) {
+                cardEl.classList.add('lumi-card-complete-out');
+            }
+
+            const dbPromise = (supabaseClient && isDbRowId)
+                ? supabaseClient.from('contact_logs').update({ followup_status: '완료' }).eq('log_id', numericId)
+                : Promise.resolve({ error: null });
+
+            const animDelayPromise = shouldAnimateSlide
+                ? new Promise(resolve => setTimeout(resolve, 350))
+                : Promise.resolve();
+
+            const [dbRes] = await Promise.all([dbPromise, animDelayPromise]);
+            if (dbRes && dbRes.error) {
+                if (cardEl) cardEl.classList.remove('lumi-card-complete-out');
+                showLumiAlert('상태 업데이트 오류: ' + dbRes.error.message, '오류');
+                return;
             }
 
             if (target) {
@@ -2805,11 +2993,17 @@
                         : '회선 점검 및 재확인 완료';
                 appendFollowupHistoryEntry(target, customNote || defaultAction);
             }
+            if (shouldAnimateSlide) {
+                activeFollowupTab = 'completed';
+            }
             persistAccountState();
             flashLogsAutoSaveBadge();
             renderDashboardLogs();
             renderAllLogsTable();
             renderFollowupsSection();
+            if (shouldAnimateSlide) {
+                replayAnimClass(document.getElementById('followup-cards-grid'), 'lumi-tab-anim');
+            }
             renderReportsSection();
         }
 
@@ -2942,7 +3136,7 @@ ${completedFollowupList}` : ''}`;
             if (!target) return;
             const ok = await showLumiConfirm({
                 title: '인원 삭제 확인',
-                message: `[${target.target_id}] ${target.name} 인원을 삭제하시겠습니까?\n삭제 시 관련 안부 확인 기록도 함께 정리됩니다.`,
+                message: `${target.name} 인원을 삭제하시겠습니까?\n삭제 시 관련 안부 확인 기록도 함께 정리됩니다.`,
                 confirmText: '삭제하기',
                 cancelText: '취소',
                 danger: true
@@ -3238,21 +3432,58 @@ ${completedFollowupList}` : ''}`;
             window.scrollTo(0, 0);
         }
 
+        function hexToTint(hex, ratio = 0.88) {
+            const clean = (hex || '#FAF8F5').replace('#', '');
+            if (clean.length !== 6) return '#F3EFEA';
+            const r = parseInt(clean.slice(0, 2), 16);
+            const g = parseInt(clean.slice(2, 4), 16);
+            const b = parseInt(clean.slice(4, 6), 16);
+            const nr = Math.round(r * ratio + 220 * (1 - ratio));
+            const ng = Math.round(g * ratio + 215 * (1 - ratio));
+            const nb = Math.round(b * ratio + 208 * (1 - ratio));
+            return `#${nr.toString(16).padStart(2, '0')}${ng.toString(16).padStart(2, '0')}${nb.toString(16).padStart(2, '0')}`;
+        }
+
         const themes = {
-            warm: { wrapper: '#ECE7DF', mainBg: '#FAF8F5', mainText: '#1F2937', sidebarBg: '#F3EFEA', border: '#E6E1D8', accent: '#B45309', cardBg: '#FFFFFF' },
-            blue: { wrapper: '#E2E8F0', mainBg: '#F8FAFC', mainText: '#1E293B', sidebarBg: '#EFF6FF', border: '#DBEAFE', accent: '#2563EB', cardBg: '#FFFFFF' },
-            green: { wrapper: '#E6F4F1', mainBg: '#F4FBF9', mainText: '#134E4A', sidebarBg: '#CCFBF1', border: '#99F6E4', accent: '#0D9488', cardBg: '#FFFFFF' },
-            dark: { wrapper: '#090D16', mainBg: '#0F172A', mainText: '#F1F5F9', sidebarBg: '#1E293B', border: '#334155', accent: '#38BDF8', cardBg: '#1E293B' },
-            mono: { wrapper: '#E4E4E7', mainBg: '#FFFFFF', mainText: '#18181B', sidebarBg: '#F4F4F5', border: '#E4E4E7', accent: '#18181B', cardBg: '#FAFAFA' }
+            light: { wrapper: '#ECE7DF', mainBg: '#FAF8F5', mainText: '#1F2937', sidebarBg: '#F3EFEA', border: '#E6E1D8', accent: '#B45309', cardBg: '#FFFFFF' },
+            dark:  { wrapper: '#090D16', mainBg: '#0F172A', mainText: '#F1F5F9', sidebarBg: '#1E293B', border: '#334155', accent: '#38BDF8', cardBg: '#1E293B' }
         };
 
-        let currentAccent = '#D97706';
+        let currentAccent = '#B45309';
+
+        function getActiveThemeTokens(key) {
+            if (key === 'custom') {
+                const bg = customThemeConfig.mainBg || '#FAF8F5';
+                const acc = customThemeConfig.accent || '#B45309';
+                return {
+                    wrapper: hexToTint(bg, 0.84),
+                    mainBg: bg,
+                    mainText: '#1F2937',
+                    sidebarBg: hexToTint(bg, 0.92),
+                    border: hexToTint(bg, 0.78),
+                    accent: acc,
+                    cardBg: '#FFFFFF'
+                };
+            }
+            return themes[key] || themes.light;
+        }
+
+        function updateCustomThemeColors() {
+            const accInput = document.getElementById('custom-accent-picker');
+            const bgInput = document.getElementById('custom-bg-picker');
+            if (accInput) customThemeConfig.accent = accInput.value;
+            if (bgInput) customThemeConfig.mainBg = bgInput.value;
+            const dot = document.getElementById('custom-theme-dot');
+            if (dot) dot.style.backgroundColor = customThemeConfig.accent;
+            applyTheme('custom', '사용자 설정', true);
+        }
 
         function applyTheme(key, label, shouldSave = true) {
-            const t = themes[key] || themes.warm;
+            const normalizedKey = (key === 'dark' || key === 'custom') ? key : 'light';
+            const t = getActiveThemeTokens(normalizedKey);
             currentAccent = t.accent;
-            currentThemeKey = key;
-            if (label) currentThemeLabel = label;
+            currentThemeKey = normalizedKey;
+            currentThemeLabel = label || (normalizedKey === 'dark' ? '다크 모드' : (normalizedKey === 'custom' ? '사용자 설정' : '라이트 모드'));
 
             const rootStyle = document.documentElement.style;
             rootStyle.setProperty('--lumi-wrapper', t.wrapper);
@@ -3261,13 +3492,13 @@ ${completedFollowupList}` : ''}`;
             rootStyle.setProperty('--lumi-sidebar-bg', t.sidebarBg);
             rootStyle.setProperty('--lumi-border', t.border);
             rootStyle.setProperty('--lumi-accent', t.accent);
-            rootStyle.setProperty('--lumi-accent-fg', key === 'dark' ? '#0F172A' : '#FFFFFF');
+            rootStyle.setProperty('--lumi-accent-fg', normalizedKey === 'dark' ? '#0F172A' : '#FFFFFF');
             rootStyle.setProperty('--lumi-card-bg', t.cardBg);
 
             const dashEl = document.getElementById('dashboard-view');
             dashEl.style.backgroundColor = t.wrapper;
-            dashEl.classList.toggle('theme-dark', key === 'dark');
-            document.body.classList.toggle('theme-dark', key === 'dark');
+            dashEl.classList.toggle('theme-dark', normalizedKey === 'dark');
+            document.body.classList.toggle('theme-dark', normalizedKey === 'dark');
             const main = document.getElementById('main-container');
             main.style.backgroundColor = t.mainBg;
             main.style.color = t.mainText;
@@ -3284,7 +3515,7 @@ ${completedFollowupList}` : ''}`;
 
             document.querySelectorAll('.accent-btn').forEach(btn => {
                 btn.style.backgroundColor = t.accent;
-                btn.style.color = (key === 'dark') ? '#0F172A' : '#FFFFFF';
+                btn.style.color = (normalizedKey === 'dark') ? '#0F172A' : '#FFFFFF';
             });
 
             document.querySelectorAll('.card').forEach(el => {
@@ -3295,36 +3526,122 @@ ${completedFollowupList}` : ''}`;
             document.querySelectorAll('.menu-btn').forEach(btn => {
                 if (btn.classList.contains('font-bold')) {
                     btn.style.backgroundColor = t.accent;
-                    btn.style.color = (key === 'dark') ? '#0F172A' : '#FFFFFF';
+                    btn.style.color = (normalizedKey === 'dark') ? '#0F172A' : '#FFFFFF';
                 }
             });
 
-            document.getElementById('current-theme-label').innerText = currentThemeLabel;
+            // 테마 옵션 UI 활성 상태 동기화
+            ['light', 'dark', 'custom'].forEach(k => {
+                const optEl = document.getElementById(`theme-opt-${k}`);
+                const chkEl = document.getElementById(`theme-check-${k}`);
+                if (!optEl || !chkEl) return;
+                if (k === normalizedKey) {
+                    optEl.classList.add('border-2', 'border-amber-500', 'bg-amber-50/70', 'font-bold');
+                    optEl.classList.remove('border-gray-200', 'font-medium');
+                    chkEl.innerText = '선택됨';
+                    chkEl.className = 'text-xs text-amber-700 font-bold';
+                } else {
+                    optEl.classList.remove('border-2', 'border-amber-500', 'bg-amber-50/70', 'font-bold');
+                    optEl.classList.add('border-gray-200', 'font-medium');
+                    chkEl.innerText = '';
+                }
+            });
+
+            const accInput = document.getElementById('custom-accent-picker');
+            const bgInput = document.getElementById('custom-bg-picker');
+            const dot = document.getElementById('custom-theme-dot');
+            if (accInput) accInput.value = customThemeConfig.accent || '#B45309';
+            if (bgInput) bgInput.value = customThemeConfig.mainBg || '#FAF8F5';
+            if (dot) dot.style.backgroundColor = customThemeConfig.accent || '#B45309';
+
+            const themeLabelEl = document.getElementById('current-theme-label');
+            if (themeLabelEl) themeLabelEl.innerText = currentThemeLabel;
+            if (shouldSave) persistAccountState();
+        }
+
+        function applyFontSize(sizePx, shouldSave = true) {
+            const allowed = [12, 14, 15, 16, 18, 20];
+            const validSize = allowed.includes(Number(sizePx)) ? Number(sizePx) : 16;
+            currentFontSize = validSize;
+
+            document.documentElement.style.fontSize = `${validSize}px`;
+            const dashView = document.getElementById('dashboard-view');
+            if (dashView) dashView.style.fontSize = `${validSize}px`;
+
+            allowed.forEach(sz => {
+                const btn = document.getElementById(`font-opt-${sz}`);
+                const chk = document.getElementById(`font-check-${sz}`);
+                if (!btn || !chk) return;
+                if (sz === validSize) {
+                    btn.className = 'lumi-stagger-item w-full py-3.5 px-4 rounded-xl border-2 border-amber-500 bg-amber-50 text-amber-900 font-bold text-sm transition flex items-center justify-between';
+                    chk.innerText = '선택됨';
+                } else {
+                    btn.className = 'lumi-stagger-item w-full py-3.5 px-4 rounded-xl border border-gray-200 text-gray-700 font-medium text-sm hover:bg-gray-50 transition flex items-center justify-between';
+                    chk.innerText = '';
+                }
+            });
+
+            const lbl = document.getElementById('current-fontsize-label');
+            if (lbl) lbl.innerText = `${validSize}px`;
             if (shouldSave) persistAccountState();
         }
 
         function applyResolution(res, shouldSave = true) {
-            currentResolution = res;
+            const validResList = ['1280x720', '1920x1080', '2560x1440', 'fit'];
+            const targetRes = validResList.includes(res) ? res : '1920x1080';
+            currentResolution = targetRes;
+
             const dashView = document.getElementById('dashboard-view');
             const main = document.getElementById('main-container');
-            const btn1920 = document.getElementById('res-1920');
-            const btn1280 = document.getElementById('res-1280');
+            const labelsMap = {
+                '1280x720': '1280 × 720',
+                '1920x1080': '1920 × 1080',
+                '2560x1440': '2560 × 1440',
+                'fit': '화면 맞춤'
+            };
 
-            if (res === '1280x720') {
-                if (dashView) dashView.classList.add('res-hd');
+            if (dashView) {
+                dashView.classList.toggle('res-hd', targetRes === '1280x720');
+            }
+
+            if (targetRes === '1280x720') {
+                if (dashView) dashView.style.padding = '';
                 main.style.maxWidth = '1280px';
                 main.style.height = '720px';
-                btn1280.className = 'w-full py-4 px-4 rounded-xl border-2 border-amber-500 bg-amber-50 text-amber-900 font-bold text-sm transition flex items-center justify-between';
-                btn1920.className = 'w-full py-4 px-4 rounded-xl border border-gray-200 text-gray-700 font-medium text-sm hover:bg-gray-50 transition flex items-center justify-between';
-                document.getElementById('current-res-label').innerText = '1280 × 720 (HD)';
-            } else {
-                if (dashView) dashView.classList.remove('res-hd');
+            } else if (targetRes === '1920x1080') {
+                if (dashView) dashView.style.padding = '';
                 main.style.maxWidth = '1920px';
                 main.style.height = '94vh';
-                btn1920.className = 'w-full py-4 px-4 rounded-xl border-2 border-amber-500 bg-amber-50 text-amber-900 font-bold text-sm transition flex items-center justify-between';
-                btn1280.className = 'w-full py-4 px-4 rounded-xl border border-gray-200 text-gray-700 font-medium text-sm hover:bg-gray-50 transition flex items-center justify-between';
-                document.getElementById('current-res-label').innerText = '1920 × 1080 (FHD)';
+            } else if (targetRes === '2560x1440') {
+                if (dashView) dashView.style.padding = '';
+                main.style.maxWidth = '2560px';
+                main.style.height = '96vh';
+            } else {
+                // 화면 맞춤
+                if (dashView) dashView.style.padding = '0px';
+                main.style.maxWidth = '100vw';
+                main.style.height = '100vh';
+                main.style.borderRadius = '0px';
             }
+            if (targetRes !== 'fit') {
+                main.style.borderRadius = '';
+            }
+
+            validResList.forEach(rKey => {
+                const btn = document.getElementById(`res-${rKey}`);
+                const chk = document.getElementById(`res-check-${rKey}`);
+                if (!btn || !chk) return;
+                if (rKey === targetRes) {
+                    btn.className = 'lumi-stagger-item w-full py-4 px-4 rounded-xl border-2 border-amber-500 bg-amber-50 text-amber-900 font-bold text-sm transition flex items-center justify-between';
+                    chk.innerText = '선택됨';
+                } else {
+                    btn.className = 'lumi-stagger-item w-full py-4 px-4 rounded-xl border border-gray-200 text-gray-700 font-medium text-sm hover:bg-gray-50 transition flex items-center justify-between';
+                    chk.innerText = '';
+                }
+            });
+
+            const resLabel = document.getElementById('current-res-label');
+            if (resLabel) resLabel.innerText = labelsMap[targetRes];
             if (shouldSave) persistAccountState();
         }
 
@@ -3565,7 +3882,12 @@ ${completedFollowupList}` : ''}`;
         function openSettingsModal() {
             document.getElementById('profile-dropdown').classList.add('hidden');
             showSettingsSubView('menu');
-            (() => { const m = document.getElementById('settings-modal'); m.classList.remove('hidden'); replayAnimClass(m, 'lumi-modal-backdrop'); replayAnimClass(m.firstElementChild, 'lumi-modal-panel'); })();
+            const m = document.getElementById('settings-modal');
+            const panel = document.getElementById('settings-drawer-panel');
+            m.classList.remove('hidden');
+            replayAnimClass(m, 'lumi-drawer-backdrop');
+            replayAnimClass(panel, 'lumi-drawer-panel');
+            triggerSettingsStagger(document.getElementById('settings-view-menu'));
         }
         function openInfoModal() {
             document.getElementById('profile-dropdown').classList.add('hidden');
