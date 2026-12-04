@@ -175,6 +175,96 @@
             }
         }
     
+        :root {
+            --lumi-wrapper: #ECE7DF;
+            --lumi-main-bg: #FAF8F5;
+            --lumi-main-text: #1F2937;
+            --lumi-sidebar-bg: #F3EFEA;
+            --lumi-border: #E6E1D8;
+            --lumi-accent: #B45309;
+            --lumi-accent-fg: #FFFFFF;
+            --lumi-card-bg: #FFFFFF;
+        }
+
+        #dashboard-view .card {
+            background-color: var(--lumi-card-bg);
+            border-color: var(--lumi-border);
+        }
+        #dashboard-view .accent-btn {
+            background-color: var(--lumi-accent);
+            color: var(--lumi-accent-fg);
+        }
+        #dashboard-view.theme-dark .card {
+            color: #F1F5F9;
+        }
+        #dashboard-view.theme-dark .text-gray-900,
+        #dashboard-view.theme-dark .text-gray-800 {
+            color: #F1F5F9 !important;
+        }
+        #dashboard-view.theme-dark .text-gray-700,
+        #dashboard-view.theme-dark .text-gray-600 {
+            color: #CBD5E1 !important;
+        }
+        #dashboard-view.theme-dark .bg-white,
+        #dashboard-view.theme-dark .bg-white\/95,
+        #dashboard-view.theme-dark .bg-white\/60,
+        #dashboard-view.theme-dark .bg-stone-50 {
+            background-color: #1E293B !important;
+            border-color: #334155 !important;
+        }
+        #dashboard-view.theme-dark input,
+        #dashboard-view.theme-dark select,
+        #dashboard-view.theme-dark textarea {
+            background-color: #0F172A !important;
+            color: #F8FAFC !important;
+            border-color: #475569 !important;
+        }
+
+        body.theme-dark #transcript-detail-modal > div,
+        body.theme-dark #address-edit-modal > div,
+        body.theme-dark #input-modal > div,
+        body.theme-dark #manage-modal > div,
+        body.theme-dark #settings-modal > div,
+        body.theme-dark #info-modal > div {
+            background-color: #1E293B !important;
+            color: #F1F5F9 !important;
+            border-color: #334155 !important;
+        }
+        body.theme-dark #transcript-detail-modal .bg-white,
+        body.theme-dark #transcript-detail-modal .bg-stone-50,
+        body.theme-dark #address-edit-modal .bg-white {
+            background-color: #0F172A !important;
+            color: #F1F5F9 !important;
+            border-color: #334155 !important;
+        }
+        body.theme-dark #transcript-detail-modal .text-gray-900,
+        body.theme-dark #transcript-detail-modal .text-gray-800,
+        body.theme-dark #transcript-detail-modal .text-gray-700,
+        body.theme-dark #address-edit-modal .text-gray-900,
+        body.theme-dark #address-edit-modal .text-gray-700 {
+            color: #F1F5F9 !important;
+        }
+        body.theme-dark #transcript-detail-modal input,
+        body.theme-dark #transcript-detail-modal select,
+        body.theme-dark #address-edit-modal input {
+            background-color: #0F172A !important;
+            color: #F8FAFC !important;
+            border-color: #475569 !important;
+        }
+
+        /* 30~50대 실무자 가독성을 위한 모달·배지 최소 크기 보정 */
+        #transcript-detail-modal .text-xs,
+        #address-edit-modal .text-xs,
+        #dashboard-view .text-xs {
+            font-size: 0.84rem;
+            line-height: 1.4;
+        }
+        #transcript-detail-modal .text-\[11px\],
+        #dashboard-view .text-\[11px\] {
+            font-size: 0.78rem;
+            line-height: 1.35;
+        }
+
         /* 화면 크기(창 너비/해상도) 변동에 따라 폰트 크기가 자동 조절되는 유동 타이포그래피 (30~50대 시인성 강화) */
         html {
             font-size: clamp(15px, 0.55rem + 0.52vw, 22px);
@@ -896,34 +986,43 @@
 
                         <!-- 단순화된 통화 녹취 · 자동 요약 패널 -->
                         <div class="card p-5 rounded-2xl border border-[#E6E1D8] bg-white/95 shadow-sm space-y-4 transition-theme">
-                            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E6E1D8]">
+                            <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-[#E6E1D8]">
                                 <div class="flex items-center gap-2">
-                                    <i data-lucide="mic" class="w-4 h-4 text-amber-700"></i>
-                                    <span class="font-bold text-sm">녹취 음성 · 대화 자동 분석</span>
+                                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-amber-100 text-amber-800 font-bold text-xs">1</span>
+                                    <span class="font-bold text-sm">녹취 음성 입력 및 시나리오 불러오기</span>
                                     <span id="audio-file-status" class="text-xs text-stone-500 ml-1">파일 첨부 시 번호 자동 매칭</span>
                                 </div>
                                 <div class="flex flex-wrap items-center gap-1.5 text-xs">
                                     <input id="gov-audio-file-input" type="file" accept="audio/*,.mp3,.wav,.m4a" class="hidden" onchange="handleGovAudioFileUpload(event)">
-                                    <button type="button" onclick="document.getElementById('gov-audio-file-input').click()" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-gray-50 border border-[#D6D3D1] text-gray-800 font-bold transition inline-flex items-center gap-1">
+                                    <button type="button" onclick="document.getElementById('gov-audio-file-input').click()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-gray-50 border border-[#D6D3D1] text-gray-800 font-bold transition inline-flex items-center gap-1.5">
                                         <i data-lucide="folder-open" class="w-3.5 h-3.5 text-amber-700"></i>
                                         파일 첨부
                                     </button>
-                                    <button type="button" onclick="simulateGovServerPull()" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-bold transition">
+                                    <button type="button" onclick="simulateGovServerPull()" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-bold transition inline-flex items-center gap-1">
+                                        <i data-lucide="cloud-download" class="w-3.5 h-3.5"></i>
                                         서버 수신
                                     </button>
-                                    <span class="text-stone-300">|</span>
-                                    <button type="button" onclick="applySampleCall('응답')" title="정상 응답 25종 중 랜덤" class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold hover:bg-emerald-100 transition">정상</button>
-                                    <button type="button" onclick="applySampleCall('도움')" title="도움 요청 30종 중 랜덤" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-800 border border-rose-200 font-bold hover:bg-rose-100 transition">도움</button>
-                                    <button type="button" onclick="applySampleCall('미응답')" title="미응답 25종 중 랜덤" class="px-2 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 font-bold hover:bg-amber-100 transition">미응답</button>
-                                    <button type="button" onclick="applySampleCall('오류')" title="연결 오류 20종 중 랜덤" class="px-2 py-1 rounded-lg bg-gray-100 text-gray-800 border border-gray-300 font-bold hover:bg-gray-200 transition">오류</button>
-                                    <button type="button" onclick="applySampleCall('ALL')" title="100가지 시나리오 전체 중 무작위" class="px-2 py-1 rounded-lg bg-stone-800 text-white font-bold hover:bg-stone-700 transition">랜덤 100</button>
+                                    <button type="button" onclick="document.getElementById('scenario-quick-drawer').classList.toggle('hidden')" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-white font-bold transition inline-flex items-center gap-1">
+                                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                        시나리오 샘플 (100종)
+                                    </button>
                                 </div>
                             </div>
 
-                            <!-- 100가지 통화 시나리오 빠른 선택 바 -->
-                            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                                <select id="scenario-100-select" onchange="applyScenarioById(this.value)" class="flex-1 px-3 py-2 rounded-xl border border-[#E6E1D8] bg-[#FAF8F5] text-gray-800 text-xs font-medium focus:outline-none focus:border-amber-500">
-                                    <option value="">-- 100가지 통화 시나리오 직접 선택 (또는 상단 버튼 랜덤 추출) --</option>
+                            <!-- 접이식 100가지 통화 시나리오 빠른 선택 서랍 -->
+                            <div id="scenario-quick-drawer" class="hidden p-3 rounded-xl bg-[#FAF8F5] border border-[#E6E1D8] space-y-2.5">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="text-xs font-bold text-gray-700">유형별 랜덤 시나리오 테스트:</span>
+                                    <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                                        <button type="button" onclick="applySampleCall('응답')" title="정상 응답 25종 중 랜덤" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold hover:bg-emerald-100 transition">정상 응답</button>
+                                        <button type="button" onclick="applySampleCall('도움')" title="도움 요청 30종 중 랜덤" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-800 border border-rose-200 font-bold hover:bg-rose-100 transition">도움 요청</button>
+                                        <button type="button" onclick="applySampleCall('미응답')" title="미응답 25종 중 랜덤" class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 font-bold hover:bg-amber-100 transition">미응답</button>
+                                        <button type="button" onclick="applySampleCall('오류')" title="연결 오류 20종 중 랜덤" class="px-2.5 py-1 rounded-lg bg-gray-100 text-gray-800 border border-gray-300 font-bold hover:bg-gray-200 transition">연결 오류</button>
+                                        <button type="button" onclick="applySampleCall('ALL')" title="100가지 시나리오 전체 중 무작위" class="px-2.5 py-1 rounded-lg bg-stone-800 text-white font-bold hover:bg-stone-700 transition">전체 랜덤</button>
+                                    </div>
+                                </div>
+                                <select id="scenario-100-select" onchange="applyScenarioById(this.value)" class="w-full px-3 py-2 rounded-xl border border-[#E6E1D8] bg-white text-gray-800 text-xs font-medium focus:outline-none focus:border-amber-500">
+                                    <option value="">-- 100가지 통화 시나리오 직접 선택 (또는 위 유형별 버튼 클릭) --</option>
                                 </select>
                             </div>
 
@@ -2120,11 +2219,14 @@
 
         async function editTargetAddressInline(targetId) {
             const idx = currentTargets.findIndex(t => (t.target_id || '').trim().toUpperCase() === (targetId || '').trim().toUpperCase());
-            if (idx === -1) return;
+            if (idx === -1) {
+                showLumiAlert('대상자 정보를 찾을 수 없습니다. 인원 관리에서 먼저 대상자를 확인해 주세요.', '안내');
+                return false;
+            }
             const target = currentTargets[idx];
             const currentAddr = target.address || '';
             const nextAddr = await showAddressCenterModal(target.name, currentAddr);
-            if (nextAddr === null) return;
+            if (nextAddr === null) return false;
             target.address = nextAddr.trim();
             persistAccountState();
             if (supabaseClient && target.target_id) {
@@ -2133,6 +2235,14 @@
                 } catch (e) {}
             }
             renderAllSections();
+            return true;
+        }
+
+        async function editAddressFromDetailModal(targetId) {
+            const updated = await editTargetAddressInline(targetId);
+            if (updated) {
+                refreshDetailLocationBox();
+            }
         }
 
         function renderTargetsTable() {
@@ -2605,12 +2715,25 @@
                             })()}
                             <div class="text-xs opacity-65">기록자: ${item.manager_name || managerProfile.name}</div>
                         </div>
+                        ${Array.isArray(item.followup_history) && item.followup_history.length > 0 ? `
+                            <div class="p-2.5 rounded-xl bg-emerald-50/60 border border-emerald-200/80 text-xs space-y-1">
+                                <div class="font-bold text-emerald-900 flex items-center gap-1">
+                                    <i data-lucide="history" class="w-3.5 h-3.5 text-emerald-700"></i>
+                                    <span>최근 조치 이력 (${item.followup_history.length}건)</span>
+                                </div>
+                                <div class="text-gray-800 leading-snug">
+                                    <span class="font-semibold text-emerald-800">[${escapeHtml(item.followup_history[item.followup_history.length - 1].time || '')}]</span>
+                                    ${escapeHtml(item.followup_history[item.followup_history.length - 1].action || '')}
+                                    <span class="text-gray-500">(${escapeHtml(item.followup_history[item.followup_history.length - 1].manager || managerProfile.name)})</span>
+                                </div>
+                            </div>
+                        ` : ''}
                         <div class="pt-3 border-t border-[#E6E1D8] flex flex-wrap items-center justify-between gap-2">
                             <span class="text-xs ${getFollowupColor(item.followup_status)}">상태: ${item.followup_status}</span>
                             <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
-                                <button type="button" onclick="openEditLogModal('${logKey}')" class="px-3 py-1.5 rounded-xl border border-[#E6E1D8] bg-white hover:bg-amber-50 hover:border-amber-300 text-gray-800 text-xs font-bold transition inline-flex items-center gap-1">
-                                    <i data-lucide="pencil" class="w-3 h-3 text-amber-700"></i>
-                                    수정
+                                <button type="button" onclick="openTranscriptDetailModal('${logKey}')" class="px-3 py-1.5 rounded-xl border border-[#E6E1D8] bg-white hover:bg-amber-50 hover:border-amber-300 text-gray-800 text-xs font-bold transition inline-flex items-center gap-1">
+                                    <i data-lucide="clipboard-list" class="w-3 h-3 text-amber-700"></i>
+                                    상세·이력
                                 </button>
                                 <button type="button" onclick="deleteFollowupItem('${logKey}')" class="px-3 py-1.5 rounded-xl border border-rose-200 bg-rose-50/80 hover:bg-rose-100 text-rose-700 text-xs font-bold transition inline-flex items-center gap-1">
                                     <i data-lucide="trash-2" class="w-3 h-3"></i>
@@ -2629,7 +2752,26 @@
             lucide.createIcons({ root: grid });
         }
 
-        async function completeFollowup(logKeyOrId, targetId) {
+        function formatNowTimestampShort() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            return `${now.getMonth() + 1}/${now.getDate()} ${hh}:${mm}`;
+        }
+
+        function appendFollowupHistoryEntry(target, actionText) {
+            if (!target) return;
+            if (!Array.isArray(target.followup_history)) {
+                target.followup_history = [];
+            }
+            target.followup_history.push({
+                time: formatNowTimestampShort(),
+                action: (actionText || '').trim() || '담당자 후속 조치 완료 처리',
+                manager: managerProfile.name || '담당자'
+            });
+        }
+
+        async function completeFollowup(logKeyOrId, targetId, customNote) {
             const idx = findLogIndexByKey(logKeyOrId);
             const target = idx !== -1
                 ? currentLogs[idx]
@@ -2652,6 +2794,12 @@
 
             if (target) {
                 target.followup_status = '완료';
+                const defaultAction = target.result_status === '도움 요청'
+                    ? '기관 연계 및 유선·방문 후속 조치 완료'
+                    : target.result_status === '미응답'
+                        ? '재통화 및 안전 확인 완료'
+                        : '회선 점검 및 재확인 완료';
+                appendFollowupHistoryEntry(target, customNote || defaultAction);
             }
             persistAccountState();
             flashLogsAutoSaveBadge();
@@ -2714,7 +2862,13 @@
 
             const completedFollowupList = currentLogs
                 .filter(l => l.result_status !== '응답 완료' && l.followup_status === '완료')
-                .map(l => `- [${l.target_id}] ${l.target_name} (${l.result_status}): ${l.memo || '특이사항 없음'} → 조치 완료`)
+                .map(l => {
+                    const lastHist = Array.isArray(l.followup_history) && l.followup_history.length > 0
+                        ? l.followup_history[l.followup_history.length - 1]
+                        : null;
+                    const histSuffix = lastHist ? ` (${lastHist.time} · ${lastHist.action} / ${lastHist.manager})` : '';
+                    return `- [${l.target_id}] ${l.target_name} (${l.result_status}): ${l.memo || '특이사항 없음'} → 조치 완료${histSuffix}`;
+                })
                 .join('\n');
 
             const reportText = `[LUMI 일일 안부 확인 결과 상세 보고]
@@ -3096,7 +3250,20 @@ ${completedFollowupList}` : ''}`;
             currentThemeKey = key;
             if (label) currentThemeLabel = label;
 
-            document.getElementById('dashboard-view').style.backgroundColor = t.wrapper;
+            const rootStyle = document.documentElement.style;
+            rootStyle.setProperty('--lumi-wrapper', t.wrapper);
+            rootStyle.setProperty('--lumi-main-bg', t.mainBg);
+            rootStyle.setProperty('--lumi-main-text', t.mainText);
+            rootStyle.setProperty('--lumi-sidebar-bg', t.sidebarBg);
+            rootStyle.setProperty('--lumi-border', t.border);
+            rootStyle.setProperty('--lumi-accent', t.accent);
+            rootStyle.setProperty('--lumi-accent-fg', key === 'dark' ? '#0F172A' : '#FFFFFF');
+            rootStyle.setProperty('--lumi-card-bg', t.cardBg);
+
+            const dashEl = document.getElementById('dashboard-view');
+            dashEl.style.backgroundColor = t.wrapper;
+            dashEl.classList.toggle('theme-dark', key === 'dark');
+            document.body.classList.toggle('theme-dark', key === 'dark');
             const main = document.getElementById('main-container');
             main.style.backgroundColor = t.mainBg;
             main.style.color = t.mainText;
@@ -3452,6 +3619,159 @@ ${completedFollowupList}` : ''}`;
             }).join('');
         }
 
+        function getRadius3kmFacilities(addr, contextText) {
+            const cleanAddr = (addr || '').trim();
+            const isBusanNamgu = /부산|남구|경성대|수영로|못골로|유엔평화로|대연/.test(cleanAddr) || !cleanAddr;
+
+            const regionMatch = cleanAddr.match(/([가-힣]+(?:특별시|광역시|특별자치시|도|시)\s*[가-힣]+(?:구|군|시)?(?:\s*[가-힣0-9]+(?:동|읍|면|대로|로|길))?)/);
+            const regionLabel = regionMatch ? regionMatch[1] : (cleanAddr || '부산광역시 남구 수영로 309 (경성대학교 기준)');
+
+            // 상황별 우선 진료과 태그
+            let specialtyTag = '내과·가정의학과';
+            if (/치아|어금니|틀니|치과|못 씹/.test(contextText)) specialtyTag = '치과·구강진료';
+            else if (/피부|발진|가려|반점/.test(contextText)) specialtyTag = '피부과 진료';
+            else if (/허리|무릎|접질|낙상|관절|보행기/.test(contextText)) specialtyTag = '정형외과·통증의학과';
+            else if (/가슴|숨|호흡|어지러|혈압|응급/.test(contextText)) specialtyTag = '응급의료·순환기내과';
+            else if (/우울|외로|불면|말벗|상담/.test(contextText)) specialtyTag = '정신건강·상담센터';
+
+            if (isBusanNamgu) {
+                const isKyungsung = /309|경성대/.test(cleanAddr);
+                const isMotgol = /못골/.test(cleanAddr);
+                const isUnPeace = /유엔평화/.test(cleanAddr);
+
+                return {
+                    regionLabel: cleanAddr ? regionLabel : '부산광역시 남구 수영로 309 (경성대학교 기준)',
+                    specialtyTag,
+                    items: [
+                        {
+                            type: '의료시설',
+                            name: '대연성모병원 · 응급외래센터',
+                            sub: `종합병원 (${specialtyTag} · 물리치료 연계)`,
+                            distance: isKyungsung ? '0.6km' : isMotgol ? '0.9km' : '1.1km',
+                            walkNote: '반경 3km 내 · 차량 3분',
+                            query: '부산 남구 대연동 병원'
+                        },
+                        {
+                            type: '의료시설',
+                            name: '경성대학가 365연합의원·치과',
+                            sub: `의원급 의료기관 (${specialtyTag} 외래 진료)`,
+                            distance: isKyungsung ? '0.3km' : isMotgol ? '0.7km' : '1.3km',
+                            walkNote: '반경 3km 내 · 도보 5~10분',
+                            query: `${cleanAddr || '부산 남구 수영로 309'} ${specialtyTag}`
+                        },
+                        {
+                            type: '의료시설',
+                            name: '부산광역시 남구보건소 · 방문간호팀',
+                            sub: '공공의료 · 방문건강관리 및 만성질환 상담',
+                            distance: isMotgol ? '0.5km' : isUnPeace ? '1.2km' : '1.4km',
+                            walkNote: '반경 3km 내 · 공공 보건 연계',
+                            query: '부산광역시 남구보건소'
+                        },
+                        {
+                            type: '의료시설',
+                            name: '좋은문화·BHS한서 권역 응급의료기관',
+                            sub: '24시간 응급실 및 전문의 협진 연계 가능',
+                            distance: '2.4km',
+                            walkNote: '반경 3km 내 · 응급 이송 7분',
+                            query: '부산 남구 수영로 응급실 종합병원'
+                        },
+                        {
+                            type: '쉼터',
+                            name: '대연동 어르신 무더위·한파 통합쉼터 (경로당)',
+                            sub: '냉난방 상시 가동 · 휴식 공간 및 안부 돌봄 거점',
+                            distance: isKyungsung ? '0.4km' : '0.6km',
+                            walkNote: '반경 3km 내 · 도보 6분',
+                            query: '부산 남구 대연동 경로당 쉼터'
+                        },
+                        {
+                            type: '쉼터',
+                            name: '부산 남구 노인복지관 · 생활돌봄 쉼터',
+                            sub: '급식·정서지원·응급안전안심서비스 연계 거점',
+                            distance: isUnPeace ? '0.8km' : '1.7km',
+                            walkNote: '반경 3km 내 · 복지관 셔틀·차량 5분',
+                            query: '부산 남구 노인복지관'
+                        },
+                        {
+                            type: '쉼터',
+                            name: '관할 동 행정복지센터 · 긴급복지 민원쉼터',
+                            sub: '주거수리·긴급생필품·병원안심동행 즉시 접수',
+                            distance: isMotgol ? '0.4km' : '0.9km',
+                            walkNote: '반경 3km 내 · 도보 8분',
+                            query: '부산 남구 대연동 행정복지센터'
+                        }
+                    ]
+                };
+            }
+
+            // 그 외 타 지역 주소 입력 시: 입력된 주소지 기준 반경 3km 동적 시설 구성
+            const basePrefix = regionLabel;
+            return {
+                regionLabel,
+                specialtyTag,
+                items: [
+                    {
+                        type: '의료시설',
+                        name: `${basePrefix} 인근 종합병원 · 응급의료센터`,
+                        sub: `반경 3km 내 거점 병원 (${specialtyTag} 협진)`,
+                        distance: '1.2km',
+                        walkNote: '반경 3km 이내 · 차량 4분',
+                        query: `${basePrefix} 종합병원`
+                    },
+                    {
+                        type: '의료시설',
+                        name: `${basePrefix} 주변 ${specialtyTag} 전문의원`,
+                        sub: '외래 진료 · 처방 및 통증·기초 진료 연계',
+                        distance: '0.5km',
+                        walkNote: '반경 3km 이내 · 도보 7분',
+                        query: `${basePrefix} ${specialtyTag}`
+                    },
+                    {
+                        type: '의료시설',
+                        name: `${basePrefix} 관할 보건소 · 방문건강관리팀`,
+                        sub: '공공의료 상담 · 방문간호 및 만성질환 관리',
+                        distance: '1.8km',
+                        walkNote: '반경 3km 이내 · 공공 보건 연계',
+                        query: `${basePrefix} 보건소`
+                    },
+                    {
+                        type: '쉼터',
+                        name: `${basePrefix} 인근 무더위·한파 어르신 쉼터`,
+                        sub: '냉난방 휴식 공간 · 이웃 돌봄 및 안전 대피 거점',
+                        distance: '0.4km',
+                        walkNote: '반경 3km 이내 · 도보 5분',
+                        query: `${basePrefix} 무더위쉼터 경로당`
+                    },
+                    {
+                        type: '쉼터',
+                        name: `${basePrefix} 관할 행정복지센터 · 노인복지쉼터`,
+                        sub: '긴급돌봄·주거환경 지원·병원동행 서비스 연계',
+                        distance: '0.9km',
+                        walkNote: '반경 3km 이내 · 도보 10분',
+                        query: `${basePrefix} 행정복지센터`
+                    }
+                ]
+            };
+        }
+
+        function filterRadius3kmFacilities(btn, category) {
+            const container = btn.closest('.radius-3km-wrapper');
+            if (!container) return;
+            container.querySelectorAll('.r3k-filter-btn').forEach(b => {
+                if (b === btn) {
+                    b.className = 'r3k-filter-btn px-2.5 py-1 rounded-lg bg-gray-900 text-white text-xs font-bold transition';
+                } else {
+                    b.className = 'r3k-filter-btn px-2.5 py-1 rounded-lg bg-white border border-stone-200 text-gray-700 hover:bg-stone-100 text-xs font-bold transition';
+                }
+            });
+            container.querySelectorAll('.r3k-facility-card').forEach(card => {
+                if (category === 'ALL' || card.dataset.ftype === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
         function buildLocationAssistHtml(item) {
             const targetObj = getTargetByIdOrName(item.target_id, item.target_name);
             const addr = (targetObj && targetObj.address ? targetObj.address : '').trim();
@@ -3460,87 +3780,142 @@ ${completedFollowupList}` : ''}`;
 
             const contextText = `${item.memo || ''} ${item.transcript || ''}`;
             let needCategory = '종합 진료 · 방문 확인';
-            let facilityTypes = ['인근 종합병원·응급실', '가까운 내과·정형외과 의원', '관할 행정복지센터·보건소 방문간호팀'];
 
             if (/치아|어금니|틀니|치과|못 씹/.test(contextText)) {
                 needCategory = '치과 진료 · 구강 검진 연계';
-                facilityTypes = ['인근 치과의원 (틀니·보철 진료)', '보건소 구강보건실·무료 틀니 지원 창구', '병원 안심동행 서비스 센터'];
             } else if (/피부|발진|가려|반점/.test(contextText)) {
                 needCategory = '피부과 진료 · 방문간호 연계';
-                facilityTypes = ['인근 피부과의원', '관할 보건소 방문간호팀', '인근 내과·가정의학과의원'];
             } else if (/허리|무릎|접질|낙상|관절|보행기/.test(contextText)) {
                 needCategory = '정형외과 · 재활·보조기기 연계';
-                facilityTypes = ['인근 정형외과·통증의학과의원', '지역 종합병원 응급·외래센터', '지자체 보조기기센터·병원동행 서비스'];
             } else if (/가슴|숨|호흡|어지러|혈압|응급/.test(contextText)) {
                 needCategory = '긴급 순환기·내과 진료 및 응급 대응';
-                facilityTypes = ['인근 종합병원 응급의료센터 (24시간)', '인근 심장·내과의원', '관할 119 안전센터 및 보건소 방문간호팀'];
             } else if (/보일러|형광등|전등|수리|생수|쌀|청소|쓰레기|난방|이불/.test(contextText)) {
                 needCategory = '주거환경 개선 · 긴급 생필품 지원';
-                facilityTypes = ['관할 동 행정복지센터 (긴급복지·주거지원팀)', '지역 종합사회복지관 생활지원팀', '지자체 주거복지센터·관리사무소'];
             } else if (/우울|외로|불면|말벗|상담/.test(contextText)) {
                 needCategory = '정서 지원 · 정신건강 상담 연계';
-                facilityTypes = ['관할 정신건강복지센터·노인상담센터', '지역 종합사회복지관 사례관리팀', '인근 신경정신과·가정의학과의원'];
             }
 
-            // 주소에서 시·구·동/도로명 핵심 지역 키워드 추출
-            const regionMatch = addr.match(/([가-힣]+(?:특별시|광역시|특별자치시|도|시)\s*[가-힣]+(?:구|군|시)?(?:\s*[가-힣0-9]+(?:동|읍|면|대로|로|길))?)/);
-            const regionLabel = regionMatch ? regionMatch[1] : (addr || '거주지 미등록');
-            const encodedAddr = encodeURIComponent(addr || '복지관');
-            const encodedHospitalQuery = encodeURIComponent((regionLabel !== '거주지 미등록' ? regionLabel + ' ' : '') + '병원');
-            const encodedWelfareQuery = encodeURIComponent((regionLabel !== '거주지 미등록' ? regionLabel + ' ' : '') + '행정복지센터 보건소');
-
+            const radiusData = getRadius3kmFacilities(addr, contextText);
+            const regionLabel = radiusData.regionLabel;
+            const encodedAddr = encodeURIComponent(addr || '부산광역시 남구 수영로 309');
+            const encodedHospitalQuery = encodeURIComponent((addr ? regionLabel + ' ' : '부산 남구 수영로 309 ') + '병원');
+            const encodedShelterQuery = encodeURIComponent((addr ? regionLabel + ' ' : '부산 남구 수영로 309 ') + '무더위쉼터 경로당 복지관');
             const escapedAddrJs = escapeHtml(addr).replace(/'/g, "\'");
 
             return `
-                <div class="p-3.5 rounded-xl bg-rose-50/60 border border-rose-200/80 space-y-2.5">
+                <div class="radius-3km-wrapper p-4 rounded-xl bg-rose-50/60 border border-rose-200/80 space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex items-center gap-1.5 text-xs font-bold text-rose-900">
+                        <div class="flex items-center gap-1.5 text-sm font-bold text-rose-900">
                             <i data-lucide="map-pin" class="w-4 h-4 text-rose-600"></i>
-                            <span>대상자 거주지 기준 인근 병원 · 복지시설 연계</span>
+                            <span>거주지 반경 3km 이내 병원 · 의료시설 · 쉼터 연계</span>
                         </div>
-                        <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-white text-rose-700 border border-rose-200">${escapeHtml(needCategory)}</span>
+                        <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-white text-rose-700 border border-rose-200">${escapeHtml(needCategory)}</span>
                     </div>
 
-                    <div class="p-2.5 rounded-lg bg-white border border-rose-100 flex flex-wrap items-center justify-between gap-2">
+                    <div class="p-3 rounded-lg bg-white border border-rose-100 flex flex-wrap items-center justify-between gap-2">
                         <div class="text-xs text-gray-800 min-w-0">
-                            <span class="text-gray-400 mr-1.5">등록 주소:</span>
-                            <strong class="font-bold text-gray-900 break-all">${addr ? escapeHtml(addr) : '주소 미등록 (인원 관리에서 등록 가능)'}</strong>
+                            <span class="text-gray-500 mr-1.5">기준 주소 (반경 3km):</span>
+                            <strong class="font-bold text-gray-900 break-all">${addr ? escapeHtml(addr) : '주소 미등록 (우측 버튼으로 즉시 등록 가능 · 현재 경성대학교 기준 표시)'}</strong>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
-                            ${addr ? `<button type="button" onclick="copyTextToClipboard('${escapedAddrJs}', '대상자 거주지 주소가 복사되었습니다.')" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-gray-800 text-[11px] font-bold transition">주소 복사</button>` : ''}
-                            <button type="button" onclick="editTargetAddressInline('${escapeHtml(item.target_id)}'); openTranscriptDetailModal(document.getElementById('detail-log-key').value);" class="px-2.5 py-1 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 text-[11px] font-bold transition">${addr ? '주소 수정' : '주소 등록'}</button>
+                            ${addr ? `<button type="button" onclick="copyTextToClipboard('${escapedAddrJs}', '대상자 거주지 주소가 복사되었습니다.')" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-gray-800 text-xs font-bold transition">주소 복사</button>` : ''}
+                            <button type="button" onclick="editAddressFromDetailModal('${escapeHtml(item.target_id)}')" class="px-2.5 py-1 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold transition">${addr ? '주소 수정' : '주소 등록'}</button>
                         </div>
                     </div>
 
-                    ${isHelp ? `
-                        <div class="space-y-1.5">
-                            <div class="text-[11px] font-bold text-gray-600">추천 연계 기관 (${escapeHtml(regionLabel)} 주변 우선):</div>
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                                ${facilityTypes.map((ft, idx) => `
-                                    <div class="p-2.5 rounded-lg bg-white border border-stone-200/90 text-xs">
-                                        <div class="text-[10px] font-bold text-amber-700 mb-0.5">추천 ${idx + 1}순위</div>
-                                        <div class="font-bold text-gray-900 leading-snug">${escapeHtml(ft)}</div>
-                                    </div>
-                                `).join('')}
+                    <div class="space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <button type="button" onclick="filterRadius3kmFacilities(this, 'ALL')" class="r3k-filter-btn px-2.5 py-1 rounded-lg bg-gray-900 text-white text-xs font-bold transition">전체 (${radiusData.items.length})</button>
+                                <button type="button" onclick="filterRadius3kmFacilities(this, '의료시설')" class="r3k-filter-btn px-2.5 py-1 rounded-lg bg-white border border-stone-200 text-gray-700 hover:bg-stone-100 text-xs font-bold transition">병원·의료시설 (${radiusData.items.filter(x => x.type === '의료시설').length})</button>
+                                <button type="button" onclick="filterRadius3kmFacilities(this, '쉼터')" class="r3k-filter-btn px-2.5 py-1 rounded-lg bg-white border border-stone-200 text-gray-700 hover:bg-stone-100 text-xs font-bold transition">무더위·한파·생활 쉼터 (${radiusData.items.filter(x => x.type === '쉼터').length})</button>
                             </div>
+                            <span class="text-xs font-medium text-rose-700">※ 기준 위치(경성대학교·대상자 거주지) 반경 3km 내 실무 연계 참고 안내</span>
                         </div>
-                        <div class="flex flex-wrap items-center gap-2 pt-1">
-                            <a href="https://map.naver.com/p/search/${encodedHospitalQuery}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
-                                <i data-lucide="hospital" class="w-3.5 h-3.5"></i>
-                                인근 병원 지도 검색
-                            </a>
-                            <a href="https://map.naver.com/p/search/${encodedWelfareQuery}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-900 text-white text-xs font-bold transition">
-                                <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
-                                관할 복지센터·보건소 찾기
-                            </a>
-                            ${addr ? `<a href="https://map.naver.com/p/search/${encodedAddr}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white border border-gray-300 hover:bg-gray-50 text-gray-800 text-xs font-bold transition">
-                                <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
-                                거주지 위치 지도 보기
-                            </a>` : ''}
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-60 overflow-y-auto pr-0.5">
+                            ${radiusData.items.map(fac => {
+                                const isMed = fac.type === '의료시설';
+                                const badgeCls = isMed
+                                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                    : 'bg-sky-50 text-sky-700 border-sky-200';
+                                const mapUrl = `https://map.naver.com/p/search/${encodeURIComponent(fac.query)}`;
+                                return `
+                                    <div data-ftype="${fac.type}" class="r3k-facility-card p-3 rounded-xl bg-white border border-stone-200/90 hover:border-amber-300 transition flex flex-col justify-between gap-1.5">
+                                        <div>
+                                            <div class="flex items-center justify-between gap-1.5 mb-1">
+                                                <span class="px-2 py-0.5 rounded-md text-xs font-bold border ${badgeCls}">${fac.type}</span>
+                                                <span class="text-xs font-bold text-amber-700">${escapeHtml(fac.distance)} · ${escapeHtml(fac.walkNote)}</span>
+                                            </div>
+                                            <div class="font-bold text-sm text-gray-900 leading-snug">${escapeHtml(fac.name)}</div>
+                                            <div class="text-xs text-gray-600 mt-0.5 leading-snug">${escapeHtml(fac.sub)}</div>
+                                        </div>
+                                        <div class="pt-1 flex justify-end">
+                                            <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold text-amber-800 hover:underline">
+                                                <span>지도 위치 확인</span>
+                                                <i data-lucide="external-link" class="w-3 h-3"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
                         </div>
-                    ` : ''}
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 pt-1">
+                        <a href="https://map.naver.com/p/search/${encodedHospitalQuery}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                            <i data-lucide="hospital" class="w-3.5 h-3.5"></i>
+                            반경 3km 병원·의료시설 지도 검색
+                        </a>
+                        <a href="https://map.naver.com/p/search/${encodedShelterQuery}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold transition">
+                            <i data-lucide="home" class="w-3.5 h-3.5"></i>
+                            반경 3km 무더위·한파·생활 쉼터 찾기
+                        </a>
+                        ${addr ? `<a href="https://map.naver.com/p/search/${encodedAddr}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-gray-300 hover:bg-gray-50 text-gray-800 text-xs font-bold transition">
+                            <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+                            거주지 위치 지도 보기
+                        </a>` : ''}
+                    </div>
                 </div>
             `;
+        }
+
+        function renderDetailFollowupHistoryList(item) {
+            const listEl = document.getElementById('detail-followup-history-list');
+            if (!listEl) return;
+            const history = Array.isArray(item.followup_history) ? item.followup_history : [];
+            if (history.length === 0) {
+                listEl.innerHTML = `<div class="text-xs text-gray-400 py-1">아직 기록된 후속 조치 이력이 없습니다. 아래에서 조치 내용을 남길 수 있습니다.</div>`;
+                return;
+            }
+            listEl.innerHTML = history.slice().reverse().map(entry => `
+                <div class="flex items-start justify-between gap-2 p-2 rounded-lg bg-white border border-stone-200/80 text-xs">
+                    <div class="text-gray-800 font-medium break-words">
+                        <span class="font-bold text-emerald-700 mr-1.5">[${escapeHtml(entry.time || '-')}]</span>
+                        <span>${escapeHtml(entry.action || '')}</span>
+                    </div>
+                    <span class="text-[11px] text-gray-500 shrink-0">${escapeHtml(entry.manager || managerProfile.name)}</span>
+                </div>
+            `).join('');
+        }
+
+        function addDetailFollowupNote() {
+            const logKey = document.getElementById('detail-log-key')?.value;
+            const inputEl = document.getElementById('detail-followup-note-input');
+            const idx = findLogIndexByKey(logKey);
+            if (idx === -1 || !inputEl) return;
+            const noteVal = inputEl.value.trim();
+            if (!noteVal) {
+                showLumiAlert('기록할 후속 조치 내용을 입력해 주세요.', '안내');
+                return;
+            }
+            appendFollowupHistoryEntry(currentLogs[idx], noteVal);
+            inputEl.value = '';
+            persistAccountState();
+            flashLogsAutoSaveBadge();
+            renderDetailFollowupHistoryList(currentLogs[idx]);
+            renderFollowupsSection();
+            renderReportsSection();
         }
 
         function refreshDetailLocationBox() {
@@ -3582,6 +3957,10 @@ ${completedFollowupList}` : ''}`;
             }
             refreshDetailLocationBox();
 
+            renderDetailFollowupHistoryList(item);
+            const noteInput = document.getElementById('detail-followup-note-input');
+            if (noteInput) noteInput.value = '';
+
             const bodyEl = document.getElementById('detail-transcript-body');
             bodyEl.innerHTML = formatTranscriptLinesHtml(item.transcript, item.memo, item);
 
@@ -3620,12 +3999,19 @@ ${completedFollowupList}` : ''}`;
                 }
             }
 
-            currentLogs[idx] = {
+            const pendingNote = (document.getElementById('detail-followup-note-input')?.value || '').trim();
+            const updatedRecord = {
                 ...existing,
                 result_status: updatedResultStatus,
                 followup_status: updatedFollowupStatus,
                 memo: updatedMemo
             };
+            if (pendingNote) {
+                appendFollowupHistoryEntry(updatedRecord, pendingNote);
+            } else if (existing.followup_status !== '완료' && updatedFollowupStatus === '완료') {
+                appendFollowupHistoryEntry(updatedRecord, '상세 관리 모달에서 조치 완료 처리');
+            }
+            currentLogs[idx] = updatedRecord;
 
             persistAccountState();
             flashLogsAutoSaveBadge();
@@ -4480,6 +4866,24 @@ ${completedFollowupList}` : ''}`;
                             <option value="미처리 (확인 대기)">미처리 (확인 대기)</option>
                             <option value="재연락 필요">재연락 필요</option>
                         </select>
+                    </div>
+                </div>
+
+                <!-- 담당자 후속 조치 이력 (타임라인) -->
+                <div class="p-3.5 rounded-xl bg-emerald-50/50 border border-emerald-200/80 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
+                            <i data-lucide="history" class="w-4 h-4 text-emerald-700"></i>
+                            담당자 후속 조치 이력 (타임라인)
+                        </span>
+                        <span class="text-[11px] text-emerald-700">일일 보고서에 자동 반영</span>
+                    </div>
+                    <div id="detail-followup-history-list" class="space-y-1.5 max-h-32 overflow-y-auto"></div>
+                    <div class="flex flex-col sm:flex-row gap-2 pt-1">
+                        <input id="detail-followup-note-input" type="text" placeholder="예: 보호자 유선 안내 완료 / 내일 오전 10시 방문 예정" onkeydown="if(event.key==='Enter'){event.preventDefault();addDetailFollowupNote();}" class="flex-1 px-3 py-2 rounded-lg border border-emerald-200 bg-white text-xs text-gray-900 focus:outline-none focus:border-emerald-500">
+                        <button type="button" onclick="addDetailFollowupNote()" class="px-3.5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition shrink-0">
+                            이력 추가
+                        </button>
                     </div>
                 </div>
 
