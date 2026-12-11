@@ -48,67 +48,6 @@
             border-radius: 32px !important;
             box-shadow: 0 25px 60px -15px rgba(0,0,0,0.3) !important;
         }
-        #dashboard-view.device-mode-tablet-portrait #main-container {
-            width: 820px !important;
-            max-width: 95vw !important;
-            height: 1060px !important;
-            max-height: 88vh !important;
-            border: 12px solid #292524 !important;
-            border-radius: 34px !important;
-            box-shadow: 0 25px 60px -15px rgba(0,0,0,0.3) !important;
-        }
-        #dashboard-view.device-mode-mobile-portrait #main-container {
-            width: 402px !important;
-            max-width: 95vw !important;
-            height: 844px !important;
-            max-height: 88vh !important;
-            border: 11px solid #1C1917 !important;
-            border-radius: 44px !important;
-            box-shadow: 0 25px 60px -15px rgba(0,0,0,0.35) !important;
-            flex-direction: column !important;
-        }
-        /* 모바일 세로 모드 선택 시 원본 사이드바를 상단 가로 탭으로 깔끔하게 정렬 */
-        #dashboard-view.device-mode-mobile-portrait #sidebar {
-            width: 100% !important;
-            padding: 0.75rem 1rem !important;
-            border-right: none !important;
-            border-bottom: 1px solid var(--lumi-border) !important;
-        }
-        #dashboard-view.device-mode-mobile-portrait #sidebar > div:first-child > div:first-child {
-            margin-bottom: 0.5rem !important;
-        }
-        #dashboard-view.device-mode-mobile-portrait #sidebar .uppercase.tracking-wider {
-            display: none !important;
-        }
-        #dashboard-view.device-mode-mobile-portrait #sidebar #nav-menu {
-            display: flex !important;
-            gap: 0.35rem !important;
-            overflow-x: auto !important;
-            padding-bottom: 0.2rem !important;
-        }
-        #dashboard-view.device-mode-mobile-portrait #sidebar #nav-menu .menu-btn {
-            width: auto !important;
-            flex-shrink: 0 !important;
-            padding: 0.45rem 0.7rem !important;
-            font-size: 0.8rem !important;
-        }
-        #dashboard-view.device-mode-mobile-portrait #sidebar-footer {
-            display: none !important;
-        }
-        #dashboard-view.device-mode-mobile-portrait #top-header {
-            padding-left: 1rem !important;
-            padding-right: 1rem !important;
-            height: auto !important;
-            min-height: 3.5rem !important;
-            padding-top: 0.5rem !important;
-            padding-bottom: 0.5rem !important;
-            flex-wrap: wrap !important;
-            gap: 0.5rem !important;
-        }
-        #dashboard-view.device-mode-mobile-portrait main {
-            padding: 1rem !important;
-        }
-
         /* iOS 스타일 휠 타임 피커 */
         .ios-wheel-container {
             position: relative;
@@ -483,6 +422,136 @@
                 padding-left: 0.65rem !important;
                 padding-right: 0.65rem !important;
                 font-size: 0.82rem;
+            }
+        }
+
+        .compact-menu-label, .portrait-home { display: none; }
+        #dashboard-view.device-mode-tablet-portrait {
+            --frame-width: 820px;
+            --frame-height: 1180px;
+            --bezel: 12px;
+            --radius: 34px;
+        }
+        #dashboard-view.device-mode-mobile-portrait {
+            --frame-width: 402px;
+            --frame-height: 874px;
+            --bezel: 8px;
+            --radius: 36px;
+        }
+        #dashboard-view:is(.device-mode-tablet-portrait, .device-mode-mobile-portrait) #main-container {
+            box-sizing: border-box;
+            width: var(--frame-width);
+            height: var(--frame-height);
+            flex-direction: column;
+            border: 0;
+            outline: var(--bezel) solid #292524;
+            border-radius: var(--radius);
+            box-shadow: 0 20px 50px -15px #0005;
+            container: portrait-frame / inline-size;
+        }
+        #dashboard-view:is(.device-mode-tablet-portrait, .device-mode-mobile-portrait) #main-container > .flex-1 { min-height: 0; }
+        #dashboard-view:is(.device-mode-tablet-portrait, .device-mode-mobile-portrait) main { min-height: 0; padding: clamp(10px, 3cqw, 24px); }
+        #dashboard-view:is(.device-mode-tablet-portrait, .device-mode-mobile-portrait) #sidebar {
+            order: 1;
+            width: 100% !important;
+            padding: 4px 6px !important;
+            border: 0;
+            border-top: 1px solid var(--lumi-border);
+        }
+        #dashboard-view:is(.device-mode-tablet-portrait, .device-mode-mobile-portrait) #sidebar > div:first-child > :not(nav),
+        #dashboard-view:is(.device-mode-tablet-portrait, .device-mode-mobile-portrait) #sidebar-footer,
+        #dashboard-view:is(.device-mode-tablet-portrait, .device-mode-mobile-portrait) .full-menu-label { display: none; }
+        #dashboard-view:is(.device-mode-tablet-portrait, .device-mode-mobile-portrait) .compact-menu-label,
+        #dashboard-view:is(.device-mode-tablet-portrait, .device-mode-mobile-portrait) .portrait-home { display: inline-flex; }
+        #dashboard-view:is(.device-mode-tablet-portrait, .device-mode-mobile-portrait) #sidebar #nav-menu {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 2px;
+            padding: 0;
+        }
+        #dashboard-view:is(.device-mode-tablet-portrait, .device-mode-mobile-portrait) #sidebar #nav-menu .menu-btn {
+            width: 100%;
+            min-width: 0;
+            min-height: 48px;
+            flex-direction: column;
+            justify-content: center;
+            gap: 3px;
+            margin: 0;
+            padding: 4px 0;
+            font-size: clamp(10px, 3cqw, 14px);
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+        #dashboard-view:is(.device-mode-tablet-portrait, .device-mode-mobile-portrait) #nav-menu [aria-current="page"] {
+            color: var(--lumi-accent) !important;
+            background: transparent !important;
+            box-shadow: none;
+        }
+        #dashboard-view:is(.device-mode-tablet-portrait, .device-mode-mobile-portrait) #nav-menu [aria-current="page"] svg { stroke-width: 2.6; }
+        #dashboard-view:is(.device-mode-tablet-portrait, .device-mode-mobile-portrait) #top-header {
+            height: auto;
+            padding: 7px clamp(8px, 3cqw, 20px);
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        #dashboard-view:is(.device-mode-tablet-portrait, .device-mode-mobile-portrait) .summary-grid {
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+            gap: 12px;
+        }
+        @container portrait-frame (max-width: 580px) {
+            #top-header #session-badge, #top-header button .text-left,
+            #top-header button[title] span { display: none; }
+            #top-header > div { gap: 4px; }
+            #main-container main .grid.grid-cols-1 { grid-template-columns: minmax(0, 1fr); }
+            #main-container main .grid.grid-cols-1 > [class*="col-span-"] { grid-column: auto; }
+        }
+
+        #preview-stage { display: contents; }
+        #dashboard-view.device-mode-tablet-landscape {
+            --frame-width: 1180px;
+            --frame-height: 820px;
+            --bezel: 12px;
+        }
+        #dashboard-view.device-mode-tablet-landscape #main-container {
+            width: var(--frame-width) !important;
+            height: var(--frame-height) !important;
+            max-width: none !important;
+            max-height: none !important;
+            border: 0 !important;
+            outline: var(--bezel) solid #292524;
+            flex-direction: row;
+        }
+        #dashboard-view:not(.device-mode-desktop) {
+            height: 100dvh;
+            min-height: 0;
+        }
+        #dashboard-view:not(.device-mode-desktop) #preview-stage {
+            display: grid;
+            place-items: center;
+            grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+            overflow: hidden;
+        }
+        #dashboard-view:not(.device-mode-desktop) #main-container {
+            max-width: none;
+            transform: scale(var(--preview-scale, 1));
+            transition: none;
+            animation: none;
+        }
+        /* On a matching touch device, use the available browser area at native scale. */
+        @media (pointer: coarse) {
+            #dashboard-view.native-size #main-container {
+                width: 100% !important;
+                height: 100% !important;
+                transform: none;
+                border-radius: 0 !important;
+                outline: 0;
+            }
+            #dashboard-view.native-size { padding: 0; }
+            #dashboard-view.native-size #sidebar {
+                padding-bottom: max(4px, env(safe-area-inset-bottom)) !important;
             }
         }
     </style>
@@ -889,7 +958,7 @@
     </div>
 
     <!-- ============================================================ -->
-    <!-- 1.8. 기기 선택 전용 화면 뷰 (데스크톱 / 태블릿(회전가능) / 휴대폰 세로 화면) -->
+    <!-- 1.8. 기기 선택 전용 화면 뷰 (데스크톱 / 태블릿(회전가능) / iPhone 16 Pro 세로 화면) -->
     <!-- ============================================================ -->
     <div id="device-select-view" class="hidden min-h-screen flex items-center justify-center p-4 bg-[#FAF8F5]">
         <div class="max-w-4xl w-full space-y-6">
@@ -931,7 +1000,7 @@
                         </div>
                     </button>
 
-                    <!-- 2. 태블릿 (회전가능) -->
+                    <!-- 2. iPad Air 4세대 -->
                     <button type="button" onclick="selectDeviceAndOpenDashboard('tablet-landscape')" class="text-left p-6 rounded-2xl border-2 border-[#B45309]/40 hover:border-[#B45309] bg-[#FAF8F5] hover:bg-white transition flex flex-col justify-between gap-6 group">
                         <div class="space-y-3">
                             <div class="flex items-center justify-between">
@@ -941,7 +1010,7 @@
                                 <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-[#B45309] text-[11px] font-bold">회전 가능</span>
                             </div>
                             <div>
-                                <div class="text-lg font-bold text-[#1C1917] group-hover:text-[#B45309] transition">태블릿 (회전가능)</div>
+                                <div class="text-lg font-bold text-[#1C1917] group-hover:text-[#B45309] transition">iPad Air 4세대</div>
                                 <div class="text-xs text-[#78716C] mt-0.5">가로 ↔ 세로 회전 전환 지원</div>
                             </div>
                             <p class="text-xs text-[#57534E] leading-relaxed">
@@ -954,14 +1023,14 @@
                         </div>
                     </button>
 
-                    <!-- 3. 휴대폰 세로 화면 -->
+                    <!-- 3. iPhone 16 Pro 세로 화면 -->
                     <button type="button" onclick="selectDeviceAndOpenDashboard('mobile-portrait')" class="text-left p-6 rounded-2xl border border-[#E6E1D8] hover:border-[#B45309] bg-[#FAF8F5] hover:bg-white transition flex flex-col justify-between gap-6 group">
                         <div class="space-y-3">
                             <div class="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200/80 text-[#B45309] flex items-center justify-center">
                                 <i data-lucide="smartphone" class="w-5 h-5"></i>
                             </div>
                             <div>
-                                <div class="text-lg font-bold text-[#1C1917] group-hover:text-[#B45309] transition">휴대폰 세로 화면</div>
+                                <div class="text-lg font-bold text-[#1C1917] group-hover:text-[#B45309] transition">iPhone 16 Pro 세로 화면</div>
                                 <div class="text-xs text-[#78716C] mt-0.5">스마트폰 전용 세로 화면</div>
                             </div>
                             <p class="text-xs text-[#57534E] leading-relaxed">
@@ -969,7 +1038,7 @@
                             </p>
                         </div>
                         <div class="pt-3 border-t border-[#E6E1D8] flex items-center justify-between text-xs font-bold text-[#B45309]">
-                            <span>휴대폰 세로 화면으로 열기</span>
+                            <span>iPhone 16 Pro 세로 화면으로 열기</span>
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </div>
                     </button>
@@ -991,15 +1060,16 @@
             </div>
             <div class="flex items-center gap-1.5 flex-wrap">
                 <button type="button" id="dev-btn-desktop" onclick="setDashboardDeviceMode('desktop')" class="px-2.5 py-1 rounded-lg bg-[#B45309] text-white font-bold transition">데스크톱</button>
-                <button type="button" id="dev-btn-tablet" onclick="setDashboardDeviceMode('tablet-landscape')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-stone-200 font-semibold transition">태블릿 (회전가능)</button>
+                <button type="button" id="dev-btn-tablet" onclick="setDashboardDeviceMode('tablet-landscape')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-stone-200 font-semibold transition">iPad Air 4세대</button>
                 <button type="button" id="dev-rotate-btn" onclick="rotateTabletOrientation()" class="hidden px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 font-bold transition flex items-center gap-1">
                     <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
                     <span id="dev-rotate-label">세로로 회전</span>
                 </button>
-                <button type="button" id="dev-btn-mobile" onclick="setDashboardDeviceMode('mobile-portrait')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-stone-200 font-semibold transition">휴대폰 세로 화면</button>
+                <button type="button" id="dev-btn-mobile" onclick="setDashboardDeviceMode('mobile-portrait')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-stone-200 font-semibold transition">iPhone 16 Pro 세로 화면</button>
             </div>
         </div>
 
+        <div id="preview-stage">
         <div id="main-container" class="w-full max-w-[1920px] h-screen md:h-[92vh] bg-[#FAF8F5] text-[#1F2937] flex overflow-hidden shadow-2xl md:rounded-2xl border border-[#E6E1D8] transition-[max-width,height] duration-200">
             
             <!-- 좌측 사이드바 -->
@@ -1020,8 +1090,8 @@
                     </div>
                     
                     <div class="text-sm font-semibold uppercase tracking-wider opacity-60 mb-4">업무 메뉴</div>
-                    <nav class="space-y-2" id="nav-menu">
-                        <button onclick="selectMenu('dashboard')" data-menu="dashboard" class="menu-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-xl text-base font-bold bg-[#B45309] text-white shadow-sm transition">
+                    <nav aria-label="업무 메뉴" class="space-y-2" id="nav-menu">
+                        <button onclick="selectMenu('dashboard')" aria-current="page" data-menu="dashboard" class="menu-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-xl text-base font-bold bg-[#B45309] text-white shadow-sm transition">
                             <i data-lucide="home" class="w-5 h-5"></i>
                             <span>홈페이지</span>
                         </button>
@@ -1031,11 +1101,11 @@
                         </button>
                         <button onclick="selectMenu('logs')" data-menu="logs" class="menu-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-xl text-base font-medium opacity-75 hover:opacity-100 transition">
                             <i data-lucide="phone-call" class="w-5 h-5"></i>
-                            <span>안부 확인 기록</span>
+                            <span class="full-menu-label">안부 확인 기록</span><span class="compact-menu-label">안부 기록</span>
                         </button>
                         <button onclick="selectMenu('followups')" data-menu="followups" class="menu-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-xl text-base font-medium opacity-75 hover:opacity-100 transition">
                             <i data-lucide="clipboard-check" class="w-5 h-5"></i>
-                            <span>후속 조치 관리</span>
+                            <span class="full-menu-label">후속 조치 관리</span><span class="compact-menu-label">후속 조치</span>
                         </button>
                         <button onclick="selectMenu('reports')" data-menu="reports" class="menu-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-xl text-base font-medium opacity-75 hover:opacity-100 transition">
                             <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
@@ -1059,6 +1129,7 @@
                 <!-- 상단 헤더 -->
                 <header id="top-header" class="h-20 border-b border-[#E6E1D8] px-8 flex items-center justify-between shrink-0 transition-theme">
                     <div class="flex items-center gap-3">
+                        <button type="button" class="portrait-home text-xs font-semibold" onclick="switchView('landing')">홈으로</button>
                         <div class="flex items-center gap-2.5">
                             <i data-lucide="calendar" class="w-4 h-4 opacity-60"></i>
                             <span id="realtime-date" class="text-base font-bold tracking-tight opacity-85">날짜 불러오는 중...</span>
@@ -1119,7 +1190,7 @@
 
                     <!-- 탭 1: 홈페이지 (메인 대시보드) -->
                     <div id="section-dashboard" class="space-y-8">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="summary-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                             <div class="card p-6 rounded-2xl border border-[#E6E1D8] bg-white/80 shadow-sm transition-theme">
                                 <div class="flex justify-between items-start mb-4">
                                     <span class="text-base font-medium opacity-80">오늘 챙길 어르신</span>
@@ -1400,6 +1471,7 @@
 
                 </main>
             </div>
+        </div>
         </div>
     </div>
 
@@ -1847,6 +1919,19 @@
             selectMenu(activeMenuName || 'dashboard', false);
         }
 
+        const previewStage = document.getElementById('preview-stage');
+        function fitDevicePreview() {
+            const dashboard = document.getElementById('dashboard-view');
+            if (!previewStage.clientWidth || dashboard.classList.contains('device-mode-desktop')) return;
+            const style = getComputedStyle(dashboard);
+            const width = parseFloat(style.getPropertyValue('--frame-width'));
+            const height = parseFloat(style.getPropertyValue('--frame-height'));
+            const margin = 2 * parseFloat(style.getPropertyValue('--bezel')) + 8;
+            const scale = Math.min(1, previewStage.clientWidth / (width + margin), previewStage.clientHeight / (height + margin));
+            dashboard.style.setProperty('--preview-scale', String(scale));
+            dashboard.classList.toggle('native-size', Math.abs(window.innerWidth - width) <= 24);
+        }
+        new ResizeObserver(fitDevicePreview).observe(previewStage);
         function setDashboardDeviceMode(mode) {
             currentDeviceMode = mode || 'desktop';
             const dashEl = document.getElementById('dashboard-view');
@@ -1860,6 +1945,7 @@
             );
             dashEl.classList.add(`device-mode-${currentDeviceMode}`);
 
+            fitDevicePreview();
             const badge = document.getElementById('current-device-badge');
             const btnDesk = document.getElementById('dev-btn-desktop');
             const btnTab = document.getElementById('dev-btn-tablet');
@@ -1878,15 +1964,15 @@
                 if (badge) badge.textContent = '현재 기기: 데스크톱';
                 if (btnRot) btnRot.classList.add('hidden');
             } else if (currentDeviceMode === 'tablet-landscape') {
-                if (badge) badge.textContent = '현재 기기: 태블릿 (가로)';
+                if (badge) badge.textContent = '현재 기기: iPad Air 4세대 (가로)';
                 if (btnRot) btnRot.classList.remove('hidden');
                 if (rotLabel) rotLabel.textContent = '세로로 회전';
             } else if (currentDeviceMode === 'tablet-portrait') {
-                if (badge) badge.textContent = '현재 기기: 태블릿 (세로)';
+                if (badge) badge.textContent = '현재 기기: iPad Air 4세대 (세로)';
                 if (btnRot) btnRot.classList.remove('hidden');
                 if (rotLabel) rotLabel.textContent = '가로로 회전';
             } else if (currentDeviceMode === 'mobile-portrait') {
-                if (badge) badge.textContent = '현재 기기: 휴대폰 세로 화면';
+                if (badge) badge.textContent = '현재 기기: iPhone 16 Pro 세로 화면';
                 if (btnRot) btnRot.classList.add('hidden');
             }
         }
@@ -2627,6 +2713,7 @@
         function selectMenu(menuName, shouldSave = true) {
             activeMenuName = menuName;
             document.querySelectorAll('.menu-btn').forEach(btn => {
+                btn.setAttribute('aria-current', btn.dataset.menu === menuName ? 'page' : 'false');
                 if (btn.dataset.menu === menuName) {
                     btn.classList.add('font-bold', 'shadow-sm');
                     btn.classList.remove('opacity-75');
