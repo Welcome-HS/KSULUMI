@@ -190,9 +190,67 @@
             background-color: var(--lumi-card-bg);
             border-color: var(--lumi-border);
         }
+        #dashboard-view {
+            background-color: var(--lumi-wrapper);
+        }
+        #dashboard-view #main-container {
+            background-color: var(--lumi-main-bg);
+            color: var(--lumi-main-text);
+            border-color: var(--lumi-border);
+        }
+        #dashboard-view #sidebar {
+            background-color: var(--lumi-sidebar-bg);
+            border-color: var(--lumi-border);
+        }
+        #dashboard-view #top-header,
+        #dashboard-view #sidebar-footer {
+            border-color: var(--lumi-border);
+        }
+        #dashboard-view #logo-text {
+            color: var(--lumi-accent);
+        }
+        #dashboard-view #avatar-bg {
+            background-color: var(--lumi-accent);
+        }
+        #dashboard-view .card {
+            background-color: var(--lumi-card-bg);
+            border-color: var(--lumi-border);
+        }
         #dashboard-view .accent-btn {
             background-color: var(--lumi-accent);
             color: var(--lumi-accent-fg);
+        }
+        #voice-record-btn.is-recording {
+            background-color: #111827 !important;
+        }
+        #voice-record-btn.is-recording:hover {
+            background-color: #1F2937 !important;
+        }
+        @media (max-width: 767px) {
+            #dashboard-view #main-container {
+                flex-direction: column;
+            }
+            #dashboard-view #sidebar {
+                width: 100% !important;
+                padding: 0.75rem 1rem !important;
+                border-right: none;
+                border-bottom: 1px solid var(--lumi-border);
+            }
+            #dashboard-view #sidebar #nav-menu {
+                display: flex;
+                gap: 0.4rem;
+                overflow-x: auto;
+                padding-bottom: 0.25rem;
+            }
+            #dashboard-view #sidebar #nav-menu .menu-btn {
+                width: auto;
+                flex-shrink: 0;
+                padding: 0.5rem 0.75rem;
+                font-size: 0.85rem;
+            }
+            #dashboard-view #sidebar-footer {
+                display: none;
+            }
         }
         #dashboard-view.theme-dark .card {
             color: #F1F5F9;
@@ -2180,11 +2238,12 @@
                     if (!hasSavedLocalState && logsRes.data.length > 0) {
                         currentLogs = logsRes.data.filter(l => !deletedSet.has((l.target_id || '').toUpperCase()));
                     } else {
+                        const existingLogIds = new Set(currentLogs.map(l => String(l.log_id)));
                         const existingKeys = new Set(currentLogs.map(l => `${(l.target_id || '').toUpperCase()}::${l.memo || ''}`));
                         logsRes.data.forEach(dbLog => {
                             const tid = (dbLog.target_id || '').toUpperCase();
                             const key = `${tid}::${dbLog.memo || ''}`;
-                            if (!deletedSet.has(tid) && !existingKeys.has(key)) {
+                            if (!deletedSet.has(tid) && !existingLogIds.has(String(dbLog.log_id)) && !existingKeys.has(key)) {
                                 currentLogs.push(dbLog);
                             }
                         });
@@ -2273,13 +2332,13 @@
                 const logKey = item.log_id !== undefined && item.log_id !== null ? String(item.log_id) : `idx_${idx}`;
 
                 return `
-                    <tr onclick="openTranscriptDetailModal('${logKey}')" title="클릭하여 대화내역 전문 및 상태 변경" class="hover:bg-amber-50/50 cursor-pointer transition">
-                        <td class="py-4 px-6 font-mono text-sm opacity-80 whitespace-nowrap">${item.target_id}</td>
-                        <td class="py-4 px-6 font-bold whitespace-nowrap">${item.target_name}</td>
+                    <tr onclick="openTranscriptDetailModal('${escapeHtml(logKey)}')" title="클릭하여 대화내역 전문 및 상태 변경" class="hover:bg-amber-50/50 cursor-pointer transition">
+                        <td class="py-4 px-6 font-mono text-sm opacity-80 whitespace-nowrap">${escapeHtml(item.target_id)}</td>
+                        <td class="py-4 px-6 font-bold whitespace-nowrap">${escapeHtml(item.target_name)}</td>
                         <td class="py-4 px-6 whitespace-nowrap">${getBadgeHtml(item.result_status)}</td>
-                        <td class="py-4 px-6 wrap-memo font-bold text-gray-900">${item.memo || '-'}</td>
-                        <td class="py-4 px-6 whitespace-nowrap">${item.manager_name || managerProfile.name}</td>
-                        <td class="py-4 px-6 whitespace-nowrap ${getFollowupColor(item.followup_status)}">${item.followup_status}</td>
+                        <td class="py-4 px-6 wrap-memo font-bold text-gray-900">${escapeHtml(item.memo || '-')}</td>
+                        <td class="py-4 px-6 whitespace-nowrap">${escapeHtml(item.manager_name || managerProfile.name)}</td>
+                        <td class="py-4 px-6 whitespace-nowrap ${getFollowupColor(item.followup_status)}">${escapeHtml(item.followup_status)}</td>
                     </tr>
                 `;
             }).join('');
@@ -2420,9 +2479,19 @@
         }
 
         async function editAddressFromDetailModal(targetId) {
-            const updated = await editTargetAddressInline(targetId);
-            if (updated) {
-                refreshDetailLocationBox();
+            const detailModal = document.getElementById('transcript-detail-modal');
+            if (detailModal) detailModal.classList.add('pointer-events-none');
+            try {
+                const updated = await editTargetAddressInline(targetId);
+                if (updated) {
+                    refreshDetailLocationBox();
+                }
+            } finally {
+                if (detailModal) {
+                    detailModal.classList.remove('pointer-events-none');
+                    const saveBtn = detailModal.querySelector('button[onclick="saveTranscriptDetailChanges()"]');
+                    if (saveBtn) saveBtn.focus();
+                }
             }
         }
 
@@ -2461,15 +2530,15 @@
 
                 return `
                     <tr class="hover:bg-black/5 transition">
-                        <td class="py-3.5 px-5 font-mono text-xs opacity-75 whitespace-nowrap">${t.target_id}</td>
-                        <td class="py-3.5 px-5 font-bold text-sm whitespace-nowrap">${t.name}</td>
-                        <td class="py-3.5 px-5 font-mono text-xs opacity-80 whitespace-nowrap">${phoneStr}</td>
+                        <td class="py-3.5 px-5 font-mono text-xs opacity-75 whitespace-nowrap">${escapeHtml(t.target_id)}</td>
+                        <td class="py-3.5 px-5 font-bold text-sm whitespace-nowrap">${escapeHtml(t.name)}</td>
+                        <td class="py-3.5 px-5 font-mono text-xs opacity-80 whitespace-nowrap">${escapeHtml(phoneStr)}</td>
                         <td class="py-3.5 px-5">${addrCellHtml}</td>
-                        <td class="py-3.5 px-5 opacity-85 text-sm whitespace-nowrap">${t.contact_schedule || '-'}</td>
+                        <td class="py-3.5 px-5 opacity-85 text-sm whitespace-nowrap">${escapeHtml(t.contact_schedule || '-')}</td>
                         <td class="py-3.5 px-5 whitespace-nowrap">${getTargetStatusBadge(t)}</td>
                         <td class="py-3.5 px-5 text-right whitespace-nowrap">
                             <div class="inline-flex items-center gap-1.5">
-                                <button onclick="dialTargetOnGovPhone('${t.target_id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold whitespace-nowrap shrink-0 transition inline-flex items-center gap-1">
+                                <button onclick="dialTargetOnGovPhone('${escapeHtml(t.target_id)}')" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold whitespace-nowrap shrink-0 transition inline-flex items-center gap-1">
                                     <i data-lucide="phone-outgoing" class="w-3.5 h-3.5"></i>
                                     전화 연결
                                 </button>
@@ -2603,19 +2672,19 @@
             tbody.innerHTML = filtered.map((item, idx) => {
                 const logKey = item.log_id !== undefined && item.log_id !== null ? String(item.log_id) : `idx_${idx}`;
                 return `
-                    <tr onclick="openTranscriptDetailModal('${logKey}')" title="클릭하여 대화내역 전문 및 상태 변경" class="hover:bg-amber-50/50 cursor-pointer transition group">
+                    <tr onclick="openTranscriptDetailModal('${escapeHtml(logKey)}')" title="클릭하여 대화내역 전문 및 상태 변경" class="hover:bg-amber-50/50 cursor-pointer transition group">
                         <td class="py-4 px-5 font-bold text-[15px] whitespace-nowrap">
-                            ${item.target_name}
-                            <span class="font-mono text-xs font-normal opacity-60 ml-1">${item.target_id}</span>
+                            ${escapeHtml(item.target_name)}
+                            <span class="font-mono text-xs font-normal opacity-60 ml-1">${escapeHtml(item.target_id)}</span>
                         </td>
                         <td class="py-4 px-5 whitespace-nowrap">${getBadgeHtml(item.result_status)}</td>
                         <td class="py-4 px-5 text-[15px]">
-                            <div class="font-bold text-gray-900 group-hover:text-amber-900 transition">${item.memo || '-'}</div>
+                            <div class="font-bold text-gray-900 group-hover:text-amber-900 transition">${escapeHtml(item.memo || '-')}</div>
                         </td>
-                        <td class="py-4 px-5 text-sm font-bold whitespace-nowrap ${getFollowupColor(item.followup_status)}">${item.followup_status}</td>
+                        <td class="py-4 px-5 text-sm font-bold whitespace-nowrap ${getFollowupColor(item.followup_status)}">${escapeHtml(item.followup_status)}</td>
                         <td class="py-4 px-5 text-right whitespace-nowrap" onclick="event.stopPropagation()">
                             <div class="inline-flex items-center gap-1.5">
-                                <button type="button" onclick="openEditLogModal('${logKey}')" class="px-3 py-1.5 rounded-lg border border-[#E6E1D8] bg-white hover:bg-amber-50 hover:border-amber-300 text-gray-800 text-xs font-bold transition inline-flex items-center gap-1">
+                                <button type="button" onclick="openEditLogModal('${escapeHtml(logKey)}')" class="px-3 py-1.5 rounded-lg border border-[#E6E1D8] bg-white hover:bg-amber-50 hover:border-amber-300 text-gray-800 text-xs font-bold transition inline-flex items-center gap-1">
                                     <i data-lucide="pencil" class="w-3.5 h-3.5 text-amber-700"></i>
                                     수정
                                 </button>
@@ -2823,13 +2892,13 @@
                             <div class="min-w-0">
                                 <div class="flex items-center justify-between gap-2 mb-3">
                                     <div class="flex items-center gap-2 min-w-0">
-                                        <span class="font-mono text-xs px-2 py-0.5 rounded bg-black/5 opacity-75 shrink-0">${item.target_id}</span>
-                                        <span class="font-bold text-base truncate text-gray-800">${item.target_name}</span>
+                                        <span class="font-mono text-xs px-2 py-0.5 rounded bg-black/5 opacity-75 shrink-0">${escapeHtml(item.target_id)}</span>
+                                        <span class="font-bold text-base truncate text-gray-800">${escapeHtml(item.target_name)}</span>
                                     </div>
                                     <div class="shrink-0">${getBadgeHtml(item.result_status)}</div>
                                 </div>
-                                <p class="text-[15px] font-bold text-gray-800 break-words leading-relaxed mb-2">${item.memo || '특이사항 메모 없음'}</p>
-                                <div class="text-xs text-stone-500">기록자: ${item.manager_name || managerProfile.name} · 삭제 시각: ${item.deleted_at || '방금 전'}</div>
+                                <p class="text-[15px] font-bold text-gray-800 break-words leading-relaxed mb-2">${escapeHtml(item.memo || '특이사항 메모 없음')}</p>
+                                <div class="text-xs text-stone-500">기록자: ${escapeHtml(item.manager_name || managerProfile.name)} · 삭제 시각: ${escapeHtml(item.deleted_at || '방금 전')}</div>
                             </div>
                             <div class="pt-3 border-t border-rose-200/60 flex items-center justify-between gap-2">
                                 <span class="text-xs font-bold text-rose-600">삭제됨</span>
@@ -3117,8 +3186,8 @@ ${completedFollowupList}` : ''}`;
                 const itemHtml = `
                     <div class="flex items-center justify-between px-4 py-3 hover:bg-gray-50 transition">
                         <div class="flex items-center gap-3">
-                            <span class="font-mono text-xs text-gray-500">${t.target_id || '-'}</span>
-                            <span class="font-bold text-sm text-gray-900">${t.name || '(이름 없음)'}</span>
+                            <span class="font-mono text-xs text-gray-500">${escapeHtml(t.target_id || '-')}</span>
+                            <span class="font-bold text-sm text-gray-900">${escapeHtml(t.name || '(이름 없음)')}</span>
                             ${badge}
                         </div>
                         <button type="button" onclick="deleteTargetByIndex(${idx})" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition flex items-center gap-1">
@@ -3496,38 +3565,13 @@ ${completedFollowupList}` : ''}`;
             rootStyle.setProperty('--lumi-card-bg', t.cardBg);
 
             const dashEl = document.getElementById('dashboard-view');
-            dashEl.style.backgroundColor = t.wrapper;
             dashEl.classList.toggle('theme-dark', normalizedKey === 'dark');
             document.body.classList.toggle('theme-dark', normalizedKey === 'dark');
-            const main = document.getElementById('main-container');
-            main.style.backgroundColor = t.mainBg;
-            main.style.color = t.mainText;
-            main.style.borderColor = t.border;
-
-            const sidebar = document.getElementById('sidebar');
-            sidebar.style.backgroundColor = t.sidebarBg;
-            sidebar.style.borderColor = t.border;
-
-            document.getElementById('top-header').style.borderColor = t.border;
-            document.getElementById('sidebar-footer').style.borderColor = t.border;
-            document.getElementById('logo-text').style.color = t.accent;
-            document.getElementById('avatar-bg').style.backgroundColor = t.accent;
-
-            document.querySelectorAll('.accent-btn').forEach(btn => {
-                btn.style.backgroundColor = t.accent;
-                btn.style.color = (normalizedKey === 'dark') ? '#0F172A' : '#FFFFFF';
-            });
-
-            document.querySelectorAll('.card').forEach(el => {
-                el.style.backgroundColor = t.cardBg;
-                el.style.borderColor = t.border;
-            });
 
             document.querySelectorAll('.menu-btn').forEach(btn => {
-                if (btn.classList.contains('font-bold')) {
-                    btn.style.backgroundColor = t.accent;
-                    btn.style.color = (normalizedKey === 'dark') ? '#0F172A' : '#FFFFFF';
-                }
+                const isActive = btn.classList.contains('font-bold');
+                btn.style.backgroundColor = isActive ? t.accent : '';
+                btn.style.color = isActive ? (normalizedKey === 'dark' ? '#0F172A' : '#FFFFFF') : '';
             });
 
             // 테마 옵션 UI 활성 상태 동기화
@@ -4643,7 +4687,7 @@ ${completedFollowupList}` : ''}`;
                     try { speechRecognition.stop(); } catch (e) {}
                 }
                 if (label) label.innerText = '실시간 녹음';
-                if (btn) btn.className = 'w-full py-2 px-3.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold transition flex items-center justify-center gap-1.5 shadow-sm';
+                if (btn) btn.classList.remove('is-recording');
                 if (indicator) indicator.innerText = '녹음 완료';
                 processVoiceTranscriptAuto();
                 return;
@@ -4665,7 +4709,7 @@ ${completedFollowupList}` : ''}`;
             voiceRecTurnCount = 0;
 
             if (label) label.innerText = '녹음 중지';
-            if (btn) btn.className = 'w-full py-2 px-3.5 rounded-xl bg-gray-900 hover:bg-gray-800 text-white text-sm font-bold transition flex items-center justify-center gap-1.5 shadow-sm';
+            if (btn) btn.classList.add('is-recording');
             if (indicator) indicator.innerText = '녹음 중...';
 
             const transcriptEl = document.getElementById('voice-transcript-input');
@@ -5050,6 +5094,44 @@ ${completedFollowupList}` : ''}`;
             if (savedActiveId) {
                 // 이미 로그인된 상태가 남아있다면 즉시 마지막 화면으로 복원
                 completeLoginSession(savedActiveId, true);
+            }
+        });
+    
+        // ============================================================
+        // 전역 모달 Esc 키 닫기 및 포커스 복귀 접근성 보강
+        // ============================================================
+        let lastFocusedBeforeModal = null;
+
+        document.addEventListener('focusin', (e) => {
+            const insideModal = e.target && e.target.closest('#transcript-detail-modal, #address-edit-modal, #input-modal, #manage-modal, #settings-modal, #info-modal, #consult-modal');
+            if (!insideModal && e.target !== document.body) {
+                lastFocusedBeforeModal = e.target;
+            }
+        });
+
+        function restoreLastModalFocus() {
+            if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function' && document.contains(lastFocusedBeforeModal)) {
+                try { lastFocusedBeforeModal.focus(); } catch (err) {}
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+
+            const addressModal = document.getElementById('address-edit-modal');
+            if (addressModal && !addressModal.classList.contains('hidden')) {
+                const closeBtn = document.getElementById('address-modal-close-btn');
+                if (closeBtn) closeBtn.click();
+                return;
+            }
+
+            const activeModals = ['transcript-detail-modal', 'input-modal', 'manage-modal', 'settings-modal', 'info-modal', 'consult-modal']
+                .map(id => document.getElementById(id))
+                .filter(el => el && !el.classList.contains('hidden'));
+
+            if (activeModals.length > 0) {
+                closeModals();
+                restoreLastModalFocus();
             }
         });
     </script>
