@@ -28,7 +28,7 @@
             box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
         }
         .transition-theme { transition: background-color 0.15s ease, border-color 0.15s ease; }
-        #main-container { contain: layout style; will-change: max-width, height; }
+        #main-container { contain: layout style; }
         .card { contain: layout style; }
 
         /* ============================================================ */
@@ -166,14 +166,14 @@
         }
     
         :root {
-            --lumi-wrapper: #EBEDEF;
-            --lumi-main-bg: #FFFFFF;
-            --lumi-main-text: #202327;
-            --lumi-sidebar-bg: #F6F7F8;
-            --lumi-border: #DEDFE2;
-            --lumi-accent: #17181A;
+            --lumi-wrapper: #D4D4D4;
+            --lumi-main-bg: #E6E6E6;
+            --lumi-main-text: #303030;
+            --lumi-sidebar-bg: #DDDDDD;
+            --lumi-border: #C4C4C4;
+            --lumi-accent: #515151;
             --lumi-accent-fg: #FFFFFF;
-            --lumi-card-bg: #FFFFFF;
+            --lumi-card-bg: #F1F1F1;
         }
 
         #dashboard-view .card {
@@ -784,6 +784,28 @@ body [id$="-modal"] :is(input:not([type="radio"]):not([type="checkbox"]),select,
 body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);box-shadow:0 16px 60px #101b1526}
 
 
+
+        #dashboard-view :is(input,select,textarea),
+        body [id$="-modal"] :is(input:not([type=color]),select,textarea) {
+            background-color:var(--lumi-main-bg)!important;color:var(--lumi-main-text)!important;border-color:var(--lumi-border)!important
+        }
+        body [id$="-modal"]>div:not(.absolute),#dashboard-view #profile-dropdown {
+            background-color:var(--lumi-card-bg)!important;color:var(--lumi-main-text)!important;border-color:var(--lumi-border)!important
+        }
+        #dashboard-view.theme-dark :is(.card,[class*="bg-white"]) {background-color:var(--lumi-card-bg)!important;border-color:var(--lumi-border)!important}
+        #dashboard-view.theme-dark #section-dashboard .summary-grid .card:nth-child(3) {background-color:var(--lumi-accent)!important}
+        #dashboard-view #avatar-bg {color:var(--lumi-accent-fg)}
+        #settings-modal :is(#theme-opt-light,#theme-opt-dark) {background:var(--lumi-card-bg);color:var(--lumi-main-text);border:1px solid var(--lumi-border)}
+        #settings-modal button[aria-pressed="true"] {outline:2px solid var(--lumi-accent);outline-offset:-2px}
+        #settings-modal :is(#theme-check-light,#theme-check-dark) {color:var(--lumi-main-text)}
+        #theme-opt-light .rounded-full {background:#e6e6e6;border:1px solid #999}
+        #theme-opt-dark .rounded-full {background:#404040;border:1px solid #999}
+        #settings-modal .lumi-stagger-item {opacity:1;animation:none}
+        #settings-modal .lumi-drawer-panel {animation-duration:160ms}
+        #settings-modal .lumi-drawer-backdrop {animation-duration:120ms}
+        @media (prefers-reduced-motion:reduce) {
+            #settings-modal, #settings-modal .lumi-drawer-panel {animation:none}
+        }
     </style>
 </head>
 <body class="bg-gradient-mint min-h-screen text-gray-800">
@@ -1777,7 +1799,7 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
     </div>
 
     <!-- 우측 슬라이드 드로어 설정 패널 -->
-    <div id="settings-modal" onclick="if(event.target===this) closeModals()" class="hidden fixed inset-0 bg-black/40 backdrop-blur-[1px] flex justify-end z-50">
+    <div id="settings-modal" onclick="if(event.target===this) closeModals()" class="hidden fixed inset-0 bg-black/40 flex justify-end z-50">
         <div id="settings-drawer-panel" class="bg-white text-gray-800 w-full max-w-md h-full shadow-2xl border-l border-gray-200 flex flex-col justify-between overflow-hidden">
             <div class="px-6 py-5 border-b border-gray-100 flex justify-between items-center shrink-0">
                 <div class="flex items-center gap-2">
@@ -2040,7 +2062,7 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
         const previewStage = document.getElementById('preview-stage');
         function fitDevicePreview() {
             const dashboard = document.getElementById('dashboard-view');
-            if (!previewStage.clientWidth || dashboard.classList.contains('device-mode-desktop')) return;
+            if (dashboard.classList.contains('device-mode-desktop') || !previewStage.clientWidth) return;
             const style = getComputedStyle(dashboard);
             const width = parseFloat(style.getPropertyValue('--frame-width'));
             const height = parseFloat(style.getPropertyValue('--frame-height'));
@@ -2049,7 +2071,15 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
             dashboard.style.setProperty('--preview-scale', String(scale));
             dashboard.classList.toggle('native-size', Math.abs(window.innerWidth - width) <= 24);
         }
-        new ResizeObserver(fitDevicePreview).observe(previewStage);
+        let fitFrame = 0;
+        function requestPreviewFit() {
+            if (fitFrame) return;
+            fitFrame = requestAnimationFrame(() => {
+                fitFrame = 0;
+                fitDevicePreview();
+            });
+        }
+        new ResizeObserver(requestPreviewFit).observe(previewStage);
         function setDashboardDeviceMode(mode) {
             currentDeviceMode = mode || 'desktop';
             const dashEl = document.getElementById('dashboard-view');
@@ -2063,7 +2093,7 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
             );
             dashEl.classList.add(`device-mode-${currentDeviceMode}`);
 
-            fitDevicePreview();
+            requestPreviewFit();
             const badge = document.getElementById('current-device-badge');
             const btnDesk = document.getElementById('dev-btn-desktop');
             const btnTab = document.getElementById('dev-btn-tablet');
@@ -2185,14 +2215,16 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
         let lastFormattedClock = '';
         function updateRealtimeClock() {
             const dash = document.getElementById('dashboard-view');
-            if (dash && dash.classList.contains('hidden')) return;
+            if (document.hidden || dash?.classList.contains('hidden')) return;
             const now = new Date();
             const formatted = `${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일 (${DAYS_KO[now.getDay()]}) ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
             if (formatted === lastFormattedClock) return;
             lastFormattedClock = formatted;
             if (!cachedDateEl) cachedDateEl = document.getElementById('realtime-date');
             if (cachedDateEl) cachedDateEl.textContent = formatted;
-            document.getElementById('device-clock').textContent = now.getHours() + ':' + String(now.getMinutes()).padStart(2, '0');
+            const clock = document.getElementById('device-clock');
+            const minute = now.getHours() + ':' + String(now.getMinutes()).padStart(2, '0');
+            if (clock.textContent !== minute) clock.textContent = minute;
         }
         updateRealtimeClock();
         setInterval(updateRealtimeClock, 1000);
@@ -2295,17 +2327,22 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
             org: '부산 남구 복지관'
         };
 
+        // Appearance and navigation changes need only a small, per-account record.
+        function accountPreferences() {
+            return {lastMenu: activeMenuName, lastFilter: activeLogFilter, themeKey: currentThemeKey,
+                themeLabel: currentThemeLabel, fontSize: currentFontSize, customTheme: customThemeConfig,
+                resolution: currentResolution};
+        }
+        const PREFS_PREFIX = 'lumi_preferences_v1:';
+        function savePreferences() {
+            if (currentUserId) localStorage.setItem(PREFS_PREFIX + currentUserId, JSON.stringify(accountPreferences()));
+        }
+
         function persistAccountState() {
             if (!currentUserId) return;
             const stateObj = {
                 userId: currentUserId,
-                lastMenu: activeMenuName,
-                lastFilter: activeLogFilter,
-                themeKey: currentThemeKey,
-                themeLabel: currentThemeLabel,
-                fontSize: currentFontSize,
-                customTheme: customThemeConfig,
-                resolution: currentResolution,
+                ...accountPreferences(),
                 profile: managerProfile,
                 localLogs: currentLogs,
                 localTargets: currentTargets,
@@ -2314,12 +2351,19 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
                 savedAt: new Date().toISOString()
             };
             localStorage.setItem(STORAGE_PREFIX + currentUserId, JSON.stringify(stateObj));
+            localStorage.removeItem(PREFS_PREFIX + currentUserId);
         }
 
         function loadAccountState(userId) {
             const raw = localStorage.getItem(STORAGE_PREFIX + userId);
             if (!raw) return null;
-            try { return JSON.parse(raw); } catch (e) { return null; }
+            let state;
+            try { state = JSON.parse(raw); } catch { return null; }
+            try {
+                const prefs = JSON.parse(localStorage.getItem(PREFS_PREFIX + userId));
+                if (prefs && state) Object.assign(state, prefs);
+            } catch { /* An intact account snapshot still works on its own. */ }
+            return state;
         }
 
         function recordRecentAccount(userId) {
@@ -2478,33 +2522,17 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
             showSettingsSubView('menu');
         }
 
-        function triggerSettingsStagger(containerEl) {
-            if (!containerEl) return;
-            containerEl.querySelectorAll('.lumi-stagger-item').forEach((item) => {
-                item.style.animation = 'none';
-                void item.offsetWidth;
-                item.style.animation = '';
-            });
-        }
-
         function showSettingsSubView(viewName) {
-            const views = ['menu', 'theme', 'fontsize', 'resolution', 'profile'];
-            views.forEach(v => {
-                const el = document.getElementById(`settings-view-${v}`);
-                if (el) el.classList.add('hidden');
-            });
-            const activeView = document.getElementById(`settings-view-${viewName}`);
-            if (activeView) {
-                activeView.classList.remove('hidden');
-                triggerSettingsStagger(activeView);
+            for (const name of ['menu','theme','fontsize','resolution','profile']) {
+                document.getElementById('settings-view-' + name).classList.toggle('hidden', name !== viewName);
             }
-
             const backBtn = document.getElementById('settings-back-btn');
             const titleEl = document.getElementById('settings-modal-title');
 
             if (viewName === 'menu') {
                 backBtn.classList.add('hidden');
-                titleEl.innerHTML = '<i data-lucide="settings" class="w-5 h-5 text-amber-600"></i><span>설정</span>';
+                titleEl.firstElementChild.classList.remove('hidden');
+                titleEl.lastElementChild.textContent = '설정';
             } else {
                 backBtn.classList.remove('hidden');
                 const subTitles = {
@@ -2513,14 +2541,15 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
                     resolution: '해상도',
                     profile: '개인정보'
                 };
-                titleEl.innerHTML = `<span>${subTitles[viewName] || '설정'}</span>`;
+                titleEl.firstElementChild.classList.add('hidden');
+                titleEl.lastElementChild.textContent = subTitles[viewName] || '설정';
                 if (viewName === 'profile') {
                     document.getElementById('edit-profile-name').value = managerProfile.name;
                     document.getElementById('edit-profile-role').value = managerProfile.role;
                     document.getElementById('edit-profile-org').value = managerProfile.org;
                 }
             }
-            lucide.createIcons({ root: document.getElementById('settings-modal-title') });
+
         }
 
         async function fetchAllData() {
@@ -2763,8 +2792,6 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
 
         function replayAnimClass(el, className) {
             if (!el) return;
-            el.classList.remove(className);
-            void el.offsetWidth;
             el.classList.add(className);
         }
 
@@ -2793,13 +2820,12 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
                 landing.classList.remove('hidden');
                 replayAnimClass(landing, 'lumi-view-anim');
             }
-            window.lucide?.createIcons();
             window.scrollTo(0, 0);
         }
 
         const themes = {
-            light: { wrapper: '#E7EBE7', mainBg: '#F7F8F4', mainText: '#1C2923', sidebarBg: '#EEF1EB', border: '#D7DED6', accent: '#295A48', cardBg: '#FFFFFF' },
-            dark:  { wrapper: '#151918', mainBg: '#202523', mainText: '#F1F5F2', sidebarBg: '#282E2B', border: '#444D47', accent: '#AED9BB', cardBg: '#292F2C' }
+            light: {"wrapper":"#D4D4D4","mainBg":"#E6E6E6","mainText":"#303030","sidebarBg":"#DDDDDD","border":"#C4C4C4","accent":"#515151","cardBg":"#F1F1F1"},
+            dark: {"wrapper":"#313131","mainBg":"#404040","mainText":"#F1F1F1","sidebarBg":"#464646","border":"#656565","accent":"#D2D2D2","cardBg":"#4D4D4D"}
         };
         let currentAccent = '#17181A';
 
@@ -2817,13 +2843,17 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
             rootStyle.setProperty('--lumi-sidebar-bg', t.sidebarBg);
             rootStyle.setProperty('--lumi-border', t.border);
             rootStyle.setProperty('--lumi-accent', t.accent);
-            rootStyle.setProperty('--lumi-accent-fg', normalizedKey === 'dark' ? '#0F172A' : '#FFFFFF');
+            rootStyle.setProperty('--lumi-accent-fg', normalizedKey === 'dark' ? '#303030' : '#FAFAFA');
             rootStyle.setProperty('--lumi-card-bg', t.cardBg);
 
             const dashEl = document.getElementById('dashboard-view');
             dashEl.classList.toggle('theme-dark', normalizedKey === 'dark');
             document.body.classList.toggle('theme-dark', normalizedKey === 'dark');
-            if (shouldSave) persistAccountState();
+            for (const mode of ['light','dark']) {
+                document.getElementById('theme-opt-' + mode).setAttribute('aria-pressed', String(mode === normalizedKey));
+                document.getElementById('theme-check-' + mode).textContent = mode === normalizedKey ? '선택됨' : '';
+            }
+            if (shouldSave) savePreferences();
         }
 
         function updateCustomThemeColors() {}
@@ -2831,12 +2861,12 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
         function applyFontSize(sizePx, shouldSave = true) {
             currentFontSize = Number(sizePx) || 16;
             document.documentElement.style.fontSize = `${currentFontSize}px`;
-            if (shouldSave) persistAccountState();
+            if (shouldSave) savePreferences();
         }
 
         function applyResolution(res, shouldSave = true) {
             currentResolution = res || '1920x1080';
-            if (shouldSave) persistAccountState();
+            if (shouldSave) savePreferences();
         }
 
         function selectMenu(menuName, shouldSave = true) {
@@ -2846,8 +2876,8 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
                 if (btn.dataset.menu === menuName) {
                     btn.classList.add('font-bold', 'shadow-sm');
                     btn.classList.remove('opacity-75');
-                    btn.style.backgroundColor = currentAccent;
-                    btn.style.color = (currentThemeKey === 'dark') ? '#0F172A' : '#FFFFFF';
+                    btn.style.backgroundColor = 'var(--lumi-accent)';
+                    btn.style.color = 'var(--lumi-accent-fg)';
                 } else {
                     btn.classList.remove('font-bold', 'shadow-sm');
                     btn.classList.add('opacity-75');
@@ -2859,7 +2889,7 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
                 document.getElementById(`section-${sec}`).classList.add('hidden');
             });
             document.getElementById(`section-${menuName}`).classList.remove('hidden');
-            if (shouldSave) persistAccountState();
+            if (shouldSave) savePreferences();
             renderAllSections();
         }
 
