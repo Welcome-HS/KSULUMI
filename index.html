@@ -14,17 +14,17 @@
             font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
             -webkit-font-smoothing: antialiased;
             letter-spacing: -0.015em;
-            color: #1F2937;
-            background-color: #FAF8F5;
+            color: #202327;
+            background-color: #FFFFFF;
         }
         .dashboard-font {
             font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
             letter-spacing: -0.015em;
         }
-        .bg-gradient-mint { background-color: #FAF8F5; }
+        .bg-gradient-mint { background-color: #FFFFFF; }
         .human-paper {
             background-color: #FFFFFF;
-            border: 1px solid #E6E1D8;
+            border: 1px solid #DEDFE2;
             box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
         }
         .transition-theme { transition: background-color 0.15s ease, border-color 0.15s ease; }
@@ -44,7 +44,7 @@
             max-width: 96vw !important;
             height: 820px !important;
             max-height: 88vh !important;
-            border: 12px solid #292524 !important;
+            border: 12px solid #242629 !important;
             border-radius: 32px !important;
             box-shadow: 0 25px 60px -15px rgba(0,0,0,0.3) !important;
         }
@@ -166,12 +166,12 @@
         }
     
         :root {
-            --lumi-wrapper: #ECE7DF;
-            --lumi-main-bg: #FAF8F5;
-            --lumi-main-text: #1F2937;
-            --lumi-sidebar-bg: #F3EFEA;
-            --lumi-border: #E6E1D8;
-            --lumi-accent: #B45309;
+            --lumi-wrapper: #EBEDEF;
+            --lumi-main-bg: #FFFFFF;
+            --lumi-main-text: #202327;
+            --lumi-sidebar-bg: #F6F7F8;
+            --lumi-border: #DEDFE2;
+            --lumi-accent: #17181A;
             --lumi-accent-fg: #FFFFFF;
             --lumi-card-bg: #FFFFFF;
         }
@@ -210,7 +210,7 @@
             background-color: #111827 !important;
         }
         #voice-record-btn.is-recording:hover {
-            background-color: #1F2937 !important;
+            background-color: #202327 !important;
         }
         @media (max-width: 767px) {
             #dashboard-view #main-container {
@@ -444,7 +444,7 @@
             height: var(--frame-height);
             flex-direction: column;
             border: 0;
-            outline: var(--bezel) solid #292524;
+            outline: var(--bezel) solid #242629;
             border-radius: var(--radius);
             box-shadow: 0 20px 50px -15px #0005;
             container: portrait-frame / inline-size;
@@ -518,7 +518,7 @@
             max-width: none !important;
             max-height: none !important;
             border: 0 !important;
-            outline: var(--bezel) solid #292524;
+            outline: var(--bezel) solid #242629;
             flex-direction: row;
         }
         #dashboard-view:not(.device-mode-desktop) {
@@ -582,31 +582,128 @@
         @media (pointer: coarse) {
             #dashboard-view.native-size:is(.device-mode-mobile-portrait,.device-mode-tablet-portrait) .device-status { display: none; }
         }
+        /* A tab becomes visible after its hidden class is removed. */
+        @media (prefers-reduced-motion: no-preference) {
+            #dashboard-view main [id^="section-"]:not(.hidden) {
+                animation: lumiTabEnter 220ms cubic-bezier(.22, 1, .36, 1);
+            }
+            #dashboard-view:not(.hidden) {
+                animation: lumiBackdropFade 180ms ease-out;
+            }
+            button:enabled:active {
+                scale: .975;
+            }
+            button:enabled {
+                transition-property: color, background-color, border-color, box-shadow, opacity, transform, scale;
+                transition-duration: 140ms;
+                transition-timing-function: ease-out;
+            }
+            .menu-btn:enabled:active { transform: none; }
+        }
+/* LUMI workspace and public pages */
+body {font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+:where(h1,h2,h3,p,button,label) {word-break:keep-all;overflow-wrap:break-word}
+:where(button,a,input,select,textarea):focus-visible {outline:2px solid #476fa3;outline-offset:3px}
+.lumi-mark {width:27px;height:27px;border-radius:8px;background:#17181a;color:white;display:inline-grid;place-items:center;font-size:17px}
+#landing-view header {background:rgb(255 255 255 / .96)}
+#landing-view main {padding-block:clamp(3rem,7vw,6.75rem)}
+.intro-copy h1 {margin:0;font-size:clamp(2.25rem,4.7vw,4.25rem);line-height:1.15;letter-spacing:-.067em;font-weight:750}
+.intro-copy p {max-width:33rem;margin:1.3rem 0 1.75rem;color:#555b63;line-height:1.8}
+.intro-actions {display:flex;flex-wrap:wrap;gap:8px}
+.intro-actions button {border-radius:8px;border:1px solid #d7d9dc;padding:.7rem 1.1rem;font-weight:650;background:#fff}
+.intro-actions button:first-child {background:#18191b;border-color:#18191b;color:white}
+.intro-actions button span {margin-left:12px}
+.agenda-preview {border:1px solid #d8dade;border-radius:14px;background:white;box-shadow:0 5px 20px #16191e0a;overflow:hidden}
+.agenda-heading {display:flex;align-items:center;justify-content:space-between;padding:20px 24px;background:#f7f8f9;border-bottom:1px solid #e3e4e6;font-size:1.1rem}
+.agenda-heading small,.agenda-list small {font-size:.8rem;color:#626870}
+.agenda-list {list-style:none;margin:0;padding:0 24px}
+.agenda-list li {display:grid;grid-template-columns:3.25rem 1fr auto;gap:14px;align-items:center;padding:20px 0}
+.agenda-list li+li {border-top:1px solid #e5e6e8}
+.agenda-list time {font-size:.88rem;font-weight:650;font-variant-numeric:tabular-nums}
+.agenda-list strong,.agenda-list small {display:block}
+.agenda-list li>div {border-left:2px solid #b4b9bf;padding-left:12px}
+.agenda-list small {margin-top:3px}
+.agenda-list li>span {border:1px solid #dedfe1;border-radius:6px;padding:3px 7px;font-size:.72rem;color:#515760}
+.agenda-list .priority {color:#87520c;background:#fff8e8;border-color:#efdfb8}
+#landing-view section {scroll-margin-top:5rem}
+#landing-view section h2,#login-view h2,#device-select-view h2 {letter-spacing:-.045em;line-height:1.25}
+#landing-view section .rounded-2xl,#device-select-view .rounded-2xl {border-radius:12px}
+#landing-view footer {background:#171b23;border-color:#171b23}
+#landing-view footer>div {color:#e0e1e5}
+#login-view,#device-select-view {background:#f6f7f8}
+#login-view>div,#device-select-view>div>.bg-white {border-radius:14px;box-shadow:0 8px 36px #181b2109}
+#login-view input,#device-select-view button.group {background:#fff;border-color:#d9dbde;border-radius:9px}
+#login-view input:focus,#device-select-view button.group:hover {border-color:#44484f}
+#device-select-view button.group:hover {box-shadow:0 3px 10px #17191c0a}
+#device-select-view button.group .w-11 {background:#f3f4f5;border-color:#e0e2e4;color:#30353a}
+#dashboard-view {--rule:var(--lumi-border);--wash:var(--lumi-sidebar-bg)}
+#dashboard-view main {background:var(--lumi-main-bg)}
+#dashboard-view #top-header {background:var(--lumi-main-bg)}
+#top-header button[onclick="toggleGovPhoneWidget()"] {background:var(--wash);border:1px solid var(--rule);color:var(--lumi-main-text);border-radius:8px;box-shadow:none}
+#dashboard-view #logo-text::after {content:"루미";margin-left:9px;font-size:1.2rem;font-weight:750;letter-spacing:-.06em}
+#logo-text>div {width:31px;height:31px;border-radius:9px;background:var(--lumi-accent);color:var(--lumi-accent-fg)}
+#dashboard-view #nav-menu .menu-btn {border-radius:8px;box-shadow:none}
+#dashboard-view:not(.device-mode-mobile-portrait):not(.device-mode-tablet-portrait) #nav-menu .menu-btn {padding:.65rem .8rem;font-size:.95rem}
+#dashboard-view #main-container main :is(h1,h2) {letter-spacing:-.045em;line-height:1.25}
+.work-title,#dashboard-view main section h2 {font-size:1.65rem;font-weight:700}
+#dashboard-view .card {border-radius:12px;box-shadow:none}
+#dashboard-view #section-dashboard .summary-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--rule)}
+#dashboard-view .summary-grid .card {border:0;border-radius:0;padding:clamp(12px,1.6vw,23px)}
+#dashboard-view .summary-grid .card>div:first-child {align-items:center;gap:4px;margin-bottom:12px}
+#dashboard-view .summary-grid .card>div:first-child>div {color:inherit;background:transparent;padding:0;opacity:.55}
+#dashboard-view .summary-grid .card>div:first-child>span {font-size:.88rem}
+#dashboard-view .summary-grid .card [id^="stat-"] {font-variant-numeric:tabular-nums;font-size:1.9rem;letter-spacing:-.055em;color:inherit}
+#dashboard-view .summary-grid .card>div:last-child {font-size:.78rem;color:inherit;opacity:.65}
+#dashboard-view table {font-variant-numeric:tabular-nums}
+#dashboard-view thead {background:var(--wash)}
+#dashboard-view th {font-size:.8rem;letter-spacing:0}
+#dashboard-view td {font-size:.93rem}
+#dashboard-view tbody tr:hover {background:var(--wash)}
+#dashboard-view button.accent-btn,body [id$="-modal"] button[type="submit"] {border-radius:8px}
+body [id$="-modal"]>div:not(.absolute) {border-radius:14px}
+body [id$="-modal"] :is(input:not([type="radio"]):not([type="checkbox"]),select,textarea),#dashboard-view main :is(input,select,textarea) {border-radius:8px}
+#dashboard-view #current-device-badge {color:#e5e7eb}
+#dashboard-view #dev-rotate-btn {color:#fff;background:#45494e;border-color:#74777b}
+#dashboard-view.device-mode-mobile-portrait #section-dashboard .summary-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+#dashboard-view.device-mode-mobile-portrait main {padding:12px !important}
+#dashboard-view.device-mode-mobile-portrait main h2 {font-size:1.24rem}
+#dashboard-view.device-mode-mobile-portrait #section-reports>.grid {grid-template-columns:minmax(0,1fr)}
+@media(max-width:620px){
+    #landing-view header>div {padding-inline:14px}
+    #landing-view header span.border-l {display:none}
+    #landing-view header button {font-size:.8rem;padding:.5rem .65rem}
+    #landing-view main {padding-inline:18px}
+    .agenda-list {padding-inline:15px}
+    .agenda-list li {gap:7px}
+    #dashboard-view.device-mode-desktop #section-dashboard .summary-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+
     </style>
 </head>
 <body class="bg-gradient-mint min-h-screen text-gray-800">
 
     <!-- 1. 랜딩 페이지 뷰 (원본 그대로 유지) -->
-    <div id="landing-view" class="block bg-[#FAF8F5] text-[#1F2937]">
+    <div id="landing-view" class="block bg-[#FFFFFF] text-[#202327]">
         <!-- 상단 네비게이션 -->
-        <header class="border-b border-[#E6E1D8] bg-[#FAF8F5]/90 backdrop-blur-md sticky top-0 z-20">
+        <header class="border-b border-[#DEDFE2] bg-[#FFFFFF]/90 backdrop-blur-md sticky top-0 z-20">
             <div class="max-w-6xl mx-auto px-6 h-16 flex justify-between items-center">
-                <div class="flex items-center gap-2.5 text-[#1F2937] font-bold text-xl tracking-tight">
-                    <span class="w-2.5 h-2.5 rounded-full bg-[#B45309]"></span>
+                <div class="flex items-center gap-2.5 text-[#202327] font-bold text-xl tracking-tight">
+                    <span class="lumi-mark" aria-hidden="true">✦</span>
                     <span>루미</span>
-                    <span class="text-xs font-medium text-[#78716C] border-l border-[#D6D3D1] pl-2.5">복지 현장 안부 기록</span>
+                    <span class="text-xs font-medium text-[#666B72] border-l border-[#D5D7DA] pl-2.5">복지 현장 안부 기록</span>
                 </div>
-                <nav class="hidden md:flex gap-8 text-sm text-[#57534E] font-medium">
-                    <a href="#before-after" class="hover:text-[#1F2937] transition">현장 변화</a>
-                    <a href="#workflow" class="hover:text-[#1F2937] transition">주요 기능</a>
-                    <a href="#faq" class="hover:text-[#1F2937] transition">자주 묻는 질문</a>
-                    <a href="#contact" class="hover:text-[#1F2937] transition">도입 문의</a>
+                <nav class="hidden md:flex gap-8 text-sm text-[#50555C] font-medium">
+                    <a href="#before-after" class="hover:text-[#202327] transition">현장 변화</a>
+                    <a href="#workflow" class="hover:text-[#202327] transition">주요 기능</a>
+                    <a href="#faq" class="hover:text-[#202327] transition">자주 묻는 질문</a>
+                    <a href="#contact" class="hover:text-[#202327] transition">도입 문의</a>
                 </nav>
                 <div class="flex items-center gap-2.5">
-                    <button onclick="openLoginView()" class="text-[#44403C] hover:bg-[#F3EFEA] px-3.5 py-2 rounded-lg font-medium transition text-sm">
+                    <button onclick="openLoginView()" class="text-[#363A40] hover:bg-[#F6F7F8] px-3.5 py-2 rounded-lg font-medium transition text-sm">
                         로그인
                     </button>
-                    <button onclick="handleDashboardEntry()" class="bg-[#292524] hover:bg-[#1C1917] text-white px-4 py-2 rounded-lg font-medium transition text-sm">
+                    <button onclick="handleDashboardEntry()" class="bg-[#242629] hover:bg-[#17181A] text-white px-4 py-2 rounded-lg font-medium transition text-sm">
                         업무 화면 열기
                     </button>
                 </div>
@@ -616,181 +713,74 @@
         <!-- 히어로 섹션 -->
         <main class="max-w-6xl mx-auto px-6 pt-16 pb-20 md:pt-24 md:pb-28">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <!-- 좌측 카피 영역 -->
-                <div class="lg:col-span-6">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F3EFEA] border border-[#E6E1D8] text-xs font-semibold text-[#B45309] mb-5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#B45309]"></span>
-                        사회복지사 · 생활지원사를 위한 안부 확인 수첩
-                    </div>
 
-                    <h1 class="text-3xl sm:text-4xl md:text-[44px] font-bold text-[#1C1917] mb-6 leading-[1.24] tracking-tight">
-                        전화 한 통의 안부가<br/>
-                        다음 돌봄으로 이어지도록.
-                    </h1>
-
-                    <p class="text-base md:text-lg text-[#57534E] mb-8 leading-relaxed">
-                        수첩에 적고 엑셀에 다시 옮기던 번거로움을 줄였습니다.<br/>
-                        통화 내용을 녹음하거나 간단히 남기면, 다시 연락해야 할 어르신과<br class="hidden sm:inline"/>
-                        방문이 필요한 분들만 차분하게 추려드립니다.
-                    </p>
-
-                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-8">
-                        <button onclick="handleDashboardEntry()" class="bg-[#B45309] hover:bg-[#92400E] text-white px-6 py-3.5 rounded-xl font-semibold text-base transition flex items-center justify-center gap-2 shadow-sm">
-                            <span>업무 화면 바로 체험하기</span>
-                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                        </button>
-
-                        <button onclick="openConsultModal()" class="bg-white hover:bg-[#F5F2ED] text-[#292524] border border-[#D6D3D1] px-6 py-3.5 rounded-xl font-semibold text-base transition flex items-center justify-center gap-2">
-                            <i data-lucide="building-2" class="w-4 h-4 text-[#78716C]"></i>
-                            <span>복지관 시범 도입 문의</span>
-                        </button>
-                    </div>
-
-                    <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#78716C] pt-4 border-t border-[#E6E1D8]">
-                        <span class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-[#B45309]"></i>별도 프로그램 설치 불필요</span>
-                        <span class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-[#B45309]"></i>통화 음성 자동 요약·분류</span>
-                        <span class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-[#B45309]"></i>일일 보고서 원클릭 복사</span>
+                <div class="lg:col-span-6 intro-copy">
+                    <h1>안부를 묻고,<br>다음 돌봄을 준비하세요.</h1>
+                    <p>오늘 연락할 어르신을 확인하고 통화 내용을 남겨 보세요. 다시 연락할 분과 필요한 조치를 한곳에서 확인할 수 있어요.</p>
+                    <div class="intro-actions">
+                        <button type="button" onclick="handleDashboardEntry()">업무 화면 열기 <span aria-hidden="true">↗</span></button>
+                        <button type="button" onclick="openConsultModal()">기관 도입 문의</button>
                     </div>
                 </div>
-
-                <!-- 우측 실제 업무 수첩 미리보기 카드 -->
-                <div class="lg:col-span-6">
-                    <div class="bg-white rounded-2xl border border-[#E6E1D8] shadow-[0_12px_32px_-8px_rgba(28,25,23,0.08)] overflow-hidden">
-                        <div class="px-5 py-3.5 bg-[#F3EFEA] border-b border-[#E6E1D8] flex items-center justify-between">
-                            <div class="flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-[#D6D3D1]"></span>
-                                <span class="w-2.5 h-2.5 rounded-full bg-[#D6D3D1]"></span>
-                                <span class="w-2.5 h-2.5 rounded-full bg-[#D6D3D1]"></span>
-                                <span class="text-xs font-semibold text-[#57534E] ml-1.5">오늘의 안부 확인 수첩 · 미리보기</span>
-                            </div>
-                            <span class="text-[11px] font-medium text-[#B45309] bg-amber-50 border border-amber-200/80 px-2.5 py-0.5 rounded-full">
-                                자동 정리됨
-                            </span>
-                        </div>
-
-                        <div class="p-5 sm:p-6 space-y-4">
-                            <div class="grid grid-cols-3 gap-2.5 text-center">
-                                <div class="p-3 rounded-xl bg-[#FAF8F5] border border-[#E6E1D8]">
-                                    <div class="text-[11px] text-[#78716C] font-medium">오늘 대상</div>
-                                    <div class="text-lg font-bold text-[#1C1917] mt-0.5">12명</div>
-                                </div>
-                                <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200/70">
-                                    <div class="text-[11px] text-emerald-700 font-medium">안부 완료</div>
-                                    <div class="text-lg font-bold text-emerald-800 mt-0.5">9건</div>
-                                </div>
-                                <div class="p-3 rounded-xl bg-rose-50/80 border border-rose-200/80">
-                                    <div class="text-[11px] text-rose-700 font-medium">다시 살펴볼 분</div>
-                                    <div class="text-lg font-bold text-rose-700 mt-0.5">3건</div>
-                                </div>
-                            </div>
-
-                            <div class="space-y-2.5">
-                                <div class="p-3.5 rounded-xl border border-rose-200/80 bg-rose-50/30 flex items-start justify-between gap-3">
-                                    <div>
-                                        <div class="flex items-center gap-2">
-                                            <span class="font-bold text-sm text-[#1C1917]">이순자 어르신</span>
-                                            <span class="text-[11px] font-mono text-[#78716C]">2</span>
-                                        </div>
-                                        <p class="text-xs text-[#44403C] mt-1 leading-relaxed">
-                                            “어제부터 허리가 뻐근해서 병원 동행이 필요할 것 같아요.”
-                                        </p>
-                                    </div>
-                                    <span class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">
-                                        도움 요청
-                                    </span>
-                                </div>
-
-                                <div class="p-3.5 rounded-xl border border-amber-200/80 bg-amber-50/30 flex items-start justify-between gap-3">
-                                    <div>
-                                        <div class="flex items-center gap-2">
-                                            <span class="font-bold text-sm text-[#1C1917]">박영수 어르신</span>
-                                            <span class="text-[11px] font-mono text-[#78716C]">1</span>
-                                        </div>
-                                        <p class="text-xs text-[#44403C] mt-1 leading-relaxed">
-                                            오전 10:00 1차 통화 미응답 · 오후 재연락 목록 자동 등록
-                                        </p>
-                                    </div>
-                                    <span class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">
-                                        재연락 필요
-                                    </span>
-                                </div>
-
-                                <div class="p-3.5 rounded-xl border border-[#E6E1D8] bg-[#FAF8F5] flex items-start justify-between gap-3">
-                                    <div>
-                                        <div class="flex items-center gap-2">
-                                            <span class="font-bold text-sm text-[#1C1917]">최정숙 어르신</span>
-                                            <span class="text-[11px] font-mono text-[#78716C]">3</span>
-                                        </div>
-                                        <p class="text-xs text-[#57534E] mt-1 leading-relaxed">
-                                            아침 식사 및 혈압약 복용 완료, 컨디션 양호하였음
-                                        </p>
-                                    </div>
-                                    <span class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">
-                                        응답 완료
-                                    </span>
-                                </div>
-                            </div>
-
-                            <div class="pt-2 flex items-center justify-between text-xs text-[#78716C]">
-                                <span>실제 대시보드에서 직접 입력하고 테스트할 수 있습니다</span>
-                                <button onclick="handleDashboardEntry()" class="font-bold text-[#B45309] hover:underline flex items-center gap-1">
-                                    직접 써보기 <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
+                <div class="lg:col-span-6 agenda-preview">
+                    <div class="agenda-heading"><strong>오늘의 연락 일정</strong><small>미리보기</small></div>
+                    <ol class="agenda-list">
+                        <li><time>09:30</time><div><strong>대상자 A</strong><small>정기 안부 전화</small></div><span>연락 예정</span></li>
+                        <li><time>10:00</time><div><strong>대상자 B</strong><small>병원 동행 요청 확인</small></div><span class="priority">후속 조치</span></li>
+                        <li><time>14:00</time><div><strong>대상자 C</strong><small>지난 통화 이후 안부 확인</small></div><span>재연락</span></li>
+                    </ol>
                 </div>
             </div>
         </main>
 
         <!-- 현장 공감 섹션 -->
-        <section id="before-after" class="bg-[#F3EFEA] border-y border-[#E6E1D8] py-20">
+        <section id="before-after" class="bg-[#F6F7F8] border-y border-[#DEDFE2] py-20">
             <div class="max-w-6xl mx-auto px-6">
                 <div class="max-w-2xl mb-12">
-                    <p class="text-xs font-bold text-[#B45309] uppercase tracking-wider mb-2">현장의 고민에서 출발했습니다</p>
-                    <h2 class="text-2xl md:text-3xl font-bold text-[#1C1917] tracking-tight">
+                    <p class="text-xs font-bold text-[#17181A] uppercase tracking-wider mb-2">현장의 고민에서 출발했습니다</p>
+                    <h2 class="text-2xl md:text-3xl font-bold text-[#17181A] tracking-tight">
                         어르신과 대화하는 시간보다<br class="sm:hidden"/> 서류 정리하는 시간이 더 길지 않으셨나요?
                     </h2>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="p-7 rounded-2xl bg-[#FAF8F5] border border-[#E6E1D8]">
-                        <div class="inline-flex items-center gap-1.5 text-xs font-bold text-[#78716C] bg-[#EAE4DC] px-3 py-1 rounded-full mb-4">
+                    <div class="p-7 rounded-2xl bg-[#FFFFFF] border border-[#DEDFE2]">
+                        <div class="inline-flex items-center gap-1.5 text-xs font-bold text-[#666B72] bg-[#E7E8EA] px-3 py-1 rounded-full mb-4">
                             기존 업무 방식
                         </div>
-                        <h3 class="text-lg font-bold text-[#44403C] mb-4">수첩 메모와 엑셀 이중 작업</h3>
-                        <ul class="space-y-3 text-sm text-[#57534E]">
+                        <h3 class="text-lg font-bold text-[#363A40] mb-4">수첩 메모와 엑셀 이중 작업</h3>
+                        <ul class="space-y-3 text-sm text-[#50555C]">
                             <li class="flex items-start gap-2.5">
-                                <i data-lucide="minus-circle" class="w-4 h-4 text-[#A8A29E] shrink-0 mt-0.5"></i>
+                                <i data-lucide="minus-circle" class="w-4 h-4 text-[#999DA2] shrink-0 mt-0.5"></i>
                                 <span>통화하면서 종이 수첩에 급히 적고, 사무실에 돌아와 엑셀에 다시 입력</span>
                             </li>
                             <li class="flex items-start gap-2.5">
-                                <i data-lucide="minus-circle" class="w-4 h-4 text-[#A8A29E] shrink-0 mt-0.5"></i>
+                                <i data-lucide="minus-circle" class="w-4 h-4 text-[#999DA2] shrink-0 mt-0.5"></i>
                                 <span>전화를 안 받으신 분을 따로 표시해 두지 않으면 퇴근 전 재연락 누락 우려</span>
                             </li>
                             <li class="flex items-start gap-2.5">
-                                <i data-lucide="minus-circle" class="w-4 h-4 text-[#A8A29E] shrink-0 mt-0.5"></i>
+                                <i data-lucide="minus-circle" class="w-4 h-4 text-[#999DA2] shrink-0 mt-0.5"></i>
                                 <span>하루 일과가 끝날 때마다 팀장님 보고용 일일 현황을 일일이 집계</span>
                             </li>
                         </ul>
                     </div>
 
-                    <div class="p-7 rounded-2xl bg-white border-2 border-[#B45309]/30 shadow-sm">
-                        <div class="inline-flex items-center gap-1.5 text-xs font-bold text-[#B45309] bg-amber-50 border border-amber-200 px-3 py-1 rounded-full mb-4">
+                    <div class="p-7 rounded-2xl bg-white border-2 border-[#17181A]/30 shadow-sm">
+                        <div class="inline-flex items-center gap-1.5 text-xs font-bold text-[#17181A] bg-amber-50 border border-amber-200 px-3 py-1 rounded-full mb-4">
                             루미와 함께할 때
                         </div>
-                        <h3 class="text-lg font-bold text-[#1C1917] mb-4">통화 한 번으로 기록부터 보고 초안까지</h3>
-                        <ul class="space-y-3 text-sm text-[#292524]">
+                        <h3 class="text-lg font-bold text-[#17181A] mb-4">통화 한 번으로 기록부터 보고 초안까지</h3>
+                        <ul class="space-y-3 text-sm text-[#242629]">
                             <li class="flex items-start gap-2.5">
-                                <i data-lucide="check-circle-2" class="w-4 h-4 text-[#B45309] shrink-0 mt-0.5"></i>
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-[#17181A] shrink-0 mt-0.5"></i>
                                 <span><strong>음성 녹음·간단 메모</strong>만으로 핵심 내용을 요약하고 안부 상태를 자동 분류</span>
                             </li>
                             <li class="flex items-start gap-2.5">
-                                <i data-lucide="check-circle-2" class="w-4 h-4 text-[#B45309] shrink-0 mt-0.5"></i>
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-[#17181A] shrink-0 mt-0.5"></i>
                                 <span><strong>미응답·도움 요청</strong> 대상자만 후속 조치함에 자동 분리되어 끝까지 추적 관리</span>
                             </li>
                             <li class="flex items-start gap-2.5">
-                                <i data-lucide="check-circle-2" class="w-4 h-4 text-[#B45309] shrink-0 mt-0.5"></i>
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-[#17181A] shrink-0 mt-0.5"></i>
                                 <span><strong>일일 업무 보고 초안</strong>이 실시간으로 완성되어 버튼 한 번으로 복사·제출</span>
                             </li>
                         </ul>
@@ -803,110 +793,110 @@
         <section id="workflow" class="max-w-6xl mx-auto px-6 py-20">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
                 <div>
-                    <p class="text-xs font-bold text-[#B45309] uppercase tracking-wider mb-2">업무 흐름 그대로 설계</p>
-                    <h2 class="text-2xl md:text-3xl font-bold text-[#1C1917] tracking-tight">아침 출근부터 퇴근 보고까지, 세 단계면 충분합니다</h2>
+                    <p class="text-xs font-bold text-[#17181A] uppercase tracking-wider mb-2">업무 흐름 그대로 설계</p>
+                    <h2 class="text-2xl md:text-3xl font-bold text-[#17181A] tracking-tight">아침 출근부터 퇴근 보고까지, 세 단계면 충분합니다</h2>
                 </div>
-                <button onclick="handleDashboardEntry()" class="text-sm font-bold text-[#B45309] hover:text-[#92400E] flex items-center gap-1 self-start md:self-auto">
+                <button onclick="handleDashboardEntry()" class="text-sm font-bold text-[#17181A] hover:text-[#35373A] flex items-center gap-1 self-start md:self-auto">
                     전체 기능 직접 둘러보기 <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </button>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="p-7 rounded-2xl bg-white border border-[#E6E1D8] flex flex-col justify-between">
+                <div class="p-7 rounded-2xl bg-white border border-[#DEDFE2] flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-5">
-                            <span class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/70 text-[#B45309] flex items-center justify-center">
+                            <span class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/70 text-[#17181A] flex items-center justify-center">
                                 <i data-lucide="calendar-clock" class="w-5 h-5"></i>
                             </span>
-                            <span class="text-xs font-bold text-[#78716C]">STEP 01</span>
+                            <span class="text-xs font-bold text-[#666B72]">STEP 01</span>
                         </div>
-                        <h3 class="text-lg font-bold text-[#1C1917] mb-2">요일별 정기 연락 일정</h3>
-                        <p class="text-sm text-[#57534E] leading-relaxed mb-5">
+                        <h3 class="text-lg font-bold text-[#17181A] mb-2">요일별 정기 연락 일정</h3>
+                        <p class="text-sm text-[#50555C] leading-relaxed mb-5">
                             월·수·금 오전, 매일 집중 관리 등 어르신마다 다른 연락 주기와 시간대를 한눈에 확인하고 간편하게 등록합니다.
                         </p>
                     </div>
-                    <div class="pt-4 border-t border-[#F3EFEA] flex flex-wrap gap-1.5">
-                        <span class="px-2.5 py-1 rounded-md bg-[#FAF8F5] border border-[#E6E1D8] text-xs font-medium text-[#57534E]">매주 월·수·금 09:30</span>
-                        <span class="px-2.5 py-1 rounded-md bg-amber-50 text-xs font-medium text-[#B45309]">매일 집중 관리</span>
+                    <div class="pt-4 border-t border-[#F6F7F8] flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-md bg-[#FFFFFF] border border-[#DEDFE2] text-xs font-medium text-[#50555C]">매주 월·수·금 09:30</span>
+                        <span class="px-2.5 py-1 rounded-md bg-amber-50 text-xs font-medium text-[#17181A]">매일 집중 관리</span>
                     </div>
                 </div>
 
-                <div class="p-7 rounded-2xl bg-white border border-[#E6E1D8] flex flex-col justify-between">
+                <div class="p-7 rounded-2xl bg-white border border-[#DEDFE2] flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-5">
                             <span class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-700 flex items-center justify-center">
                                 <i data-lucide="mic" class="w-5 h-5"></i>
                             </span>
-                            <span class="text-xs font-bold text-[#78716C]">STEP 02</span>
+                            <span class="text-xs font-bold text-[#666B72]">STEP 02</span>
                         </div>
-                        <h3 class="text-lg font-bold text-[#1C1917] mb-2">통화 녹음 자동 요약·분류</h3>
-                        <p class="text-sm text-[#57534E] leading-relaxed mb-5">
+                        <h3 class="text-lg font-bold text-[#17181A] mb-2">통화 녹음 자동 요약·분류</h3>
+                        <p class="text-sm text-[#50555C] leading-relaxed mb-5">
                             통화 내용을 음성으로 남기거나 적으면 핵심 문장만 추려 기록하고, 통증·병원 요청 등 특이사항을 자동으로 구분합니다.
                         </p>
                     </div>
-                    <div class="pt-4 border-t border-[#F3EFEA] flex flex-wrap gap-1.5">
+                    <div class="pt-4 border-t border-[#F6F7F8] flex flex-wrap gap-1.5">
                         <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">응답 완료</span>
                         <span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">도움 요청</span>
                         <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">미응답</span>
                     </div>
                 </div>
 
-                <div class="p-7 rounded-2xl bg-white border border-[#E6E1D8] flex flex-col justify-between">
+                <div class="p-7 rounded-2xl bg-white border border-[#DEDFE2] flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-5">
                             <span class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200/70 text-blue-700 flex items-center justify-center">
                                 <i data-lucide="clipboard-check" class="w-5 h-5"></i>
                             </span>
-                            <span class="text-xs font-bold text-[#78716C]">STEP 03</span>
+                            <span class="text-xs font-bold text-[#666B72]">STEP 03</span>
                         </div>
-                        <h3 class="text-lg font-bold text-[#1C1917] mb-2">후속 조치와 일일 요약 보고</h3>
-                        <p class="text-sm text-[#57534E] leading-relaxed mb-5">
+                        <h3 class="text-lg font-bold text-[#17181A] mb-2">후속 조치와 일일 요약 보고</h3>
+                        <p class="text-sm text-[#50555C] leading-relaxed mb-5">
                             재연락이 필요한 어르신만 따로 모아 조치를 완료 처리하고, 퇴근 전 일일 보고서 초안을 복사해 바로 활용할 수 있습니다.
                         </p>
                     </div>
-                    <div class="pt-4 border-t border-[#F3EFEA] flex items-center justify-between text-xs text-[#57534E]">
+                    <div class="pt-4 border-t border-[#F6F7F8] flex items-center justify-between text-xs text-[#50555C]">
                         <span>미처리 건수 실시간 추적</span>
-                        <span class="font-bold text-[#1C1917]">보고서 원클릭 복사</span>
+                        <span class="font-bold text-[#17181A]">보고서 원클릭 복사</span>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- 자주 묻는 질문 -->
-        <section id="faq" class="bg-[#F3EFEA] border-t border-[#E6E1D8] py-20">
+        <section id="faq" class="bg-[#F6F7F8] border-t border-[#DEDFE2] py-20">
             <div class="max-w-4xl mx-auto px-6">
                 <div class="mb-10">
-                    <p class="text-xs font-bold text-[#B45309] uppercase tracking-wider mb-2">자주 묻는 질문</p>
-                    <h2 class="text-2xl md:text-3xl font-bold text-[#1C1917] tracking-tight">도입 전 궁금한 점을 확인해 보세요</h2>
+                    <p class="text-xs font-bold text-[#17181A] uppercase tracking-wider mb-2">자주 묻는 질문</p>
+                    <h2 class="text-2xl md:text-3xl font-bold text-[#17181A] tracking-tight">도입 전 궁금한 점을 확인해 보세요</h2>
                 </div>
 
                 <div class="space-y-3">
-                    <details class="group bg-white rounded-2xl border border-[#E6E1D8] p-5 open:shadow-sm transition" open>
-                        <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-base text-[#1C1917]">
+                    <details class="group bg-white rounded-2xl border border-[#DEDFE2] p-5 open:shadow-sm transition" open>
+                        <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-base text-[#17181A]">
                             <span>별도 프로그램이나 앱을 컴퓨터에 설치해야 하나요?</span>
-                            <i data-lucide="chevron-down" class="w-4 h-4 text-[#78716C] group-open:rotate-180 transition-transform"></i>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-[#666B72] group-open:rotate-180 transition-transform"></i>
                         </summary>
-                        <p class="mt-3 text-sm text-[#57534E] leading-relaxed pt-3 border-t border-[#F3EFEA]">
+                        <p class="mt-3 text-sm text-[#50555C] leading-relaxed pt-3 border-t border-[#F6F7F8]">
                             아니요, 별도 설치가 필요 없습니다. 크롬이나 엣지 등 기존에 쓰시는 인터넷 브라우저에서 바로 접속해 담당자 이름으로 로그인하시면 즉시 사용하실 수 있습니다.
                         </p>
                     </details>
 
-                    <details class="group bg-white rounded-2xl border border-[#E6E1D8] p-5 open:shadow-sm transition">
-                        <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-base text-[#1C1917]">
+                    <details class="group bg-white rounded-2xl border border-[#DEDFE2] p-5 open:shadow-sm transition">
+                        <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-base text-[#17181A]">
                             <span>스마트폰이나 태블릿, 작은 모니터에서도 화면이 잘 보이나요?</span>
-                            <i data-lucide="chevron-down" class="w-4 h-4 text-[#78716C] group-open:rotate-180 transition-transform"></i>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-[#666B72] group-open:rotate-180 transition-transform"></i>
                         </summary>
-                        <p class="mt-3 text-sm text-[#57534E] leading-relaxed pt-3 border-t border-[#F3EFEA]">
+                        <p class="mt-3 text-sm text-[#50555C] leading-relaxed pt-3 border-t border-[#F6F7F8]">
                             네, 글자 크기와 여백을 넉넉하게 설계했으며 상단 설정 메뉴에서 모니터 크기에 맞춰 <strong>1920×1080 표준 화면</strong>과 <strong>1280×720 컴팩트 화면</strong>, 야간 근무용 다크 모드까지 자유롭게 전환할 수 있습니다.
                         </p>
                     </details>
 
-                    <details class="group bg-white rounded-2xl border border-[#E6E1D8] p-5 open:shadow-sm transition">
-                        <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-base text-[#1C1917]">
+                    <details class="group bg-white rounded-2xl border border-[#DEDFE2] p-5 open:shadow-sm transition">
+                        <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-base text-[#17181A]">
                             <span>복지관 시범 도입(테스트 운영)은 어떻게 진행되나요?</span>
-                            <i data-lucide="chevron-down" class="w-4 h-4 text-[#78716C] group-open:rotate-180 transition-transform"></i>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-[#666B72] group-open:rotate-180 transition-transform"></i>
                         </summary>
-                        <p class="mt-3 text-sm text-[#57534E] leading-relaxed pt-3 border-t border-[#F3EFEA]">
+                        <p class="mt-3 text-sm text-[#50555C] leading-relaxed pt-3 border-t border-[#F6F7F8]">
                             상단 또는 하단의 <strong>‘복지관 시범 도입 문의’</strong>를 남겨주시면 담당 팀 규모와 기존 명단 양식에 맞춰 6~8주간 현장 시범 운영 환경을 구성해 드립니다.
                         </p>
                     </details>
@@ -915,17 +905,17 @@
         </section>
 
         <!-- 하단 행동 유도(CTA) 배너 -->
-        <section class="bg-[#292524] text-white py-16">
+        <section class="bg-[#242629] text-white py-16">
             <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                 <div>
                     <h2 class="text-2xl font-bold mb-2">복잡한 설명보다, 직접 한 번 눌러보시는 게 가장 빠릅니다</h2>
-                    <p class="text-sm text-[#D6D3D1]">회원가입 절차 없이 담당자 성함만 입력하면 샘플 명단으로 바로 체험할 수 있습니다.</p>
+                    <p class="text-sm text-[#D5D7DA]">회원가입 절차 없이 담당자 성함만 입력하면 샘플 명단으로 바로 체험할 수 있습니다.</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-3 shrink-0">
                     <button onclick="openLoginView()" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold transition">
                         담당자 로그인
                     </button>
-                    <button onclick="handleDashboardEntry()" class="px-6 py-3 rounded-xl bg-[#B45309] hover:bg-[#D97706] text-white text-sm font-bold transition flex items-center gap-1.5">
+                    <button onclick="handleDashboardEntry()" class="px-6 py-3 rounded-xl bg-[#17181A] hover:bg-[#D97706] text-white text-sm font-bold transition flex items-center gap-1.5">
                         <span>업무 화면 바로 시작하기</span>
                         <i data-lucide="arrow-right" class="w-4 h-4"></i>
                     </button>
@@ -933,8 +923,8 @@
             </div>
         </section>
 
-        <footer id="contact" class="bg-[#FAF8F5] border-t border-[#E6E1D8] py-8">
-            <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center text-xs text-[#78716C] gap-2">
+        <footer id="contact" class="bg-[#FFFFFF] border-t border-[#DEDFE2] py-8">
+            <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center text-xs text-[#666B72] gap-2">
                 <span>루미(LUMI) · 복지 현장 안부 확인 업무 지원 서비스</span>
                 <span>© 2026 LUMI. All rights reserved.</span>
             </div>
@@ -942,20 +932,20 @@
     </div>
 
     <!-- 1.5. 로그인 화면 뷰 (원본 그대로 유지) -->
-    <div id="login-view" class="hidden min-h-screen flex items-center justify-center p-4 bg-[#FAF8F5]">
-        <div class="bg-white rounded-2xl border border-[#E6E1D8] shadow-sm max-w-md w-full p-8 md:p-10 relative">
-            <button onclick="switchView('landing')" class="text-xs text-[#78716C] hover:text-[#1C1917] flex items-center gap-1 font-medium mb-6">
+    <div id="login-view" class="hidden min-h-screen flex items-center justify-center p-4 bg-[#FFFFFF]">
+        <div class="bg-white rounded-2xl border border-[#DEDFE2] shadow-sm max-w-md w-full p-8 md:p-10 relative">
+            <button onclick="switchView('landing')" class="text-xs text-[#666B72] hover:text-[#17181A] flex items-center gap-1 font-medium mb-6">
                 <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
                 첫 화면으로
             </button>
 
             <div class="mb-7">
-                <div class="flex items-center gap-2 text-sm font-semibold text-[#B45309] mb-2">
-                    <span class="w-2 h-2 rounded-full bg-[#B45309]"></span>
+                <div class="flex items-center gap-2 text-sm font-semibold text-[#17181A] mb-2">
+                    <span class="w-2 h-2 rounded-full bg-[#17181A]"></span>
                     <span>루미 업무 수첩</span>
                 </div>
-                <h2 class="text-2xl font-bold text-[#1C1917]">담당자 로그인</h2>
-                <p class="text-xs text-[#78716C] mt-1.5 leading-relaxed">
+                <h2 class="text-2xl font-bold text-[#17181A]">담당자 로그인</h2>
+                <p class="text-xs text-[#666B72] mt-1.5 leading-relaxed">
                     성함이나 아이디를 입력하시면 바로 시작할 수 있습니다.<br/>
                     같은 이름으로 다시 들어오시면 보시던 화면과 기록이 그대로 이어집니다.
                 </p>
@@ -963,22 +953,22 @@
 
             <form onsubmit="submitLogin(event)" class="space-y-4 text-sm">
                 <div>
-                    <label class="block font-semibold text-[#292524] mb-1.5">담당자 성함 (또는 아이디)</label>
-                    <input id="login-id-input" type="text" required placeholder="예: 김복지" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D6D3D1] bg-[#FAF8F5] focus:bg-white focus:outline-none focus:border-[#B45309] transition">
+                    <label class="block font-semibold text-[#242629] mb-1.5">담당자 성함 (또는 아이디)</label>
+                    <input id="login-id-input" type="text" required placeholder="예: 김복지" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D5D7DA] bg-[#FFFFFF] focus:bg-white focus:outline-none focus:border-[#17181A] transition">
                 </div>
 
                 <div>
-                    <label class="block font-semibold text-[#292524] mb-1.5">비밀번호</label>
-                    <input id="login-pw-input" type="password" required placeholder="비밀번호 입력" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D6D3D1] bg-[#FAF8F5] focus:bg-white focus:outline-none focus:border-[#B45309] transition">
+                    <label class="block font-semibold text-[#242629] mb-1.5">비밀번호</label>
+                    <input id="login-pw-input" type="password" required placeholder="비밀번호 입력" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D5D7DA] bg-[#FFFFFF] focus:bg-white focus:outline-none focus:border-[#17181A] transition">
                 </div>
 
                 <!-- 최근 로그인 계정 빠른 선택 영역 -->
                 <div id="recent-accounts-box" class="hidden pt-1">
-                    <div class="text-xs text-[#78716C] mb-1.5">최근 접속한 담당자</div>
+                    <div class="text-xs text-[#666B72] mb-1.5">최근 접속한 담당자</div>
                     <div id="recent-accounts-list" class="flex flex-wrap gap-1.5"></div>
                 </div>
 
-                <button type="submit" class="w-full py-3 rounded-xl bg-[#B45309] hover:bg-[#92400E] text-white font-semibold text-sm transition mt-2">
+                <button type="submit" class="w-full py-3 rounded-xl bg-[#17181A] hover:bg-[#35373A] text-white font-semibold text-sm transition mt-2">
                     업무 시작하기
                 </button>
             </form>
@@ -988,84 +978,84 @@
     <!-- ============================================================ -->
     <!-- 1.8. 기기 선택 전용 화면 뷰 (데스크톱 / 태블릿(회전가능) / iPhone 16 Pro 세로 화면) -->
     <!-- ============================================================ -->
-    <div id="device-select-view" class="hidden min-h-screen flex items-center justify-center p-4 bg-[#FAF8F5]">
+    <div id="device-select-view" class="hidden min-h-screen flex items-center justify-center p-4 bg-[#FFFFFF]">
         <div class="max-w-4xl w-full space-y-6">
             <div class="flex items-center justify-between">
-                <button type="button" onclick="switchView('landing')" class="text-xs text-[#78716C] hover:text-[#1C1917] flex items-center gap-1 font-medium">
+                <button type="button" onclick="switchView('landing')" class="text-xs text-[#666B72] hover:text-[#17181A] flex items-center gap-1 font-medium">
                     <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
                     첫 화면으로
                 </button>
-                <div class="flex items-center gap-2 text-xs font-semibold text-[#B45309]">
-                    <span class="w-2 h-2 rounded-full bg-[#B45309]"></span>
+                <div class="flex items-center gap-2 text-xs font-semibold text-[#17181A]">
+                    <span class="w-2 h-2 rounded-full bg-[#17181A]"></span>
                     <span>루미 업무 수첩 · 기기 화면 선택</span>
                 </div>
             </div>
 
-            <div class="bg-white rounded-2xl border border-[#E6E1D8] p-7 md:p-8 shadow-sm">
-                <h2 class="text-2xl font-bold text-[#1C1917]">사용하실 기기 화면을 선택해 주세요</h2>
-                <p class="text-sm text-[#57534E] mt-1.5">
-                    선택하신 기기 화면 크기로 기존 루미 업무 대시보드가 그대로 열립니다.
+            <div class="bg-white rounded-2xl border border-[#DEDFE2] p-7 md:p-8 shadow-sm">
+                <h2 class="text-2xl font-bold text-[#17181A]">업무 화면 선택</h2>
+                <p class="text-sm text-[#50555C] mt-1.5">
+                    사용할 화면 크기를 선택하세요. 태블릿은 업무 중에도 회전할 수 있어요.
                 </p>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
                     <!-- 1. 데스크톱 -->
-                    <button type="button" onclick="selectDeviceAndOpenDashboard('desktop')" class="text-left p-6 rounded-2xl border border-[#E6E1D8] hover:border-[#B45309] bg-[#FAF8F5] hover:bg-white transition flex flex-col justify-between gap-6 group">
+                    <button type="button" onclick="selectDeviceAndOpenDashboard('desktop')" class="text-left p-6 rounded-2xl border border-[#DEDFE2] hover:border-[#17181A] bg-[#FFFFFF] hover:bg-white transition flex flex-col justify-between gap-6 group">
                         <div class="space-y-3">
-                            <div class="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200/80 text-[#B45309] flex items-center justify-center">
+                            <div class="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200/80 text-[#17181A] flex items-center justify-center">
                                 <i data-lucide="monitor" class="w-5 h-5"></i>
                             </div>
                             <div>
-                                <div class="text-lg font-bold text-[#1C1917] group-hover:text-[#B45309] transition">데스크톱</div>
-                                <div class="text-xs text-[#78716C] mt-0.5">복지관 사무실 PC 표준 화면</div>
+                                <div class="text-lg font-bold text-[#17181A] group-hover:text-[#17181A] transition">데스크톱</div>
+                                <div class="text-xs text-[#666B72] mt-0.5">복지관 사무실 PC 표준 화면</div>
                             </div>
-                            <p class="text-xs text-[#57534E] leading-relaxed">
+                            <p class="text-xs text-[#50555C] leading-relaxed">
                                 기존 데스크톱 전체 화면 그대로 업무 대시보드를 실행합니다.
                             </p>
                         </div>
-                        <div class="pt-3 border-t border-[#E6E1D8] flex items-center justify-between text-xs font-bold text-[#B45309]">
+                        <div class="pt-3 border-t border-[#DEDFE2] flex items-center justify-between text-xs font-bold text-[#17181A]">
                             <span>데스크톱으로 열기</span>
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </div>
                     </button>
 
                     <!-- 2. iPad Air 4세대 -->
-                    <button type="button" onclick="selectDeviceAndOpenDashboard('tablet-landscape')" class="text-left p-6 rounded-2xl border-2 border-[#B45309]/40 hover:border-[#B45309] bg-[#FAF8F5] hover:bg-white transition flex flex-col justify-between gap-6 group">
+                    <button type="button" onclick="selectDeviceAndOpenDashboard('tablet-landscape')" class="text-left p-6 rounded-2xl border-2 border-[#17181A]/40 hover:border-[#17181A] bg-[#FFFFFF] hover:bg-white transition flex flex-col justify-between gap-6 group">
                         <div class="space-y-3">
                             <div class="flex items-center justify-between">
-                                <div class="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200/80 text-[#B45309] flex items-center justify-center">
+                                <div class="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200/80 text-[#17181A] flex items-center justify-center">
                                     <i data-lucide="tablet" class="w-5 h-5"></i>
                                 </div>
-                                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-[#B45309] text-[11px] font-bold">회전 가능</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-[#17181A] text-[11px] font-bold">회전 가능</span>
                             </div>
                             <div>
-                                <div class="text-lg font-bold text-[#1C1917] group-hover:text-[#B45309] transition">iPad Air 4세대</div>
-                                <div class="text-xs text-[#78716C] mt-0.5">가로 ↔ 세로 회전 전환 지원</div>
+                                <div class="text-lg font-bold text-[#17181A] group-hover:text-[#17181A] transition">iPad Air 4세대</div>
+                                <div class="text-xs text-[#666B72] mt-0.5">가로 ↔ 세로 회전 전환 지원</div>
                             </div>
-                            <p class="text-xs text-[#57534E] leading-relaxed">
+                            <p class="text-xs text-[#50555C] leading-relaxed">
                                 태블릿 화면 비율로 실행되며, 상단 회전 버튼으로 가로·세로 방향을 전환할 수 있습니다.
                             </p>
                         </div>
-                        <div class="pt-3 border-t border-[#E6E1D8] flex items-center justify-between text-xs font-bold text-[#B45309]">
+                        <div class="pt-3 border-t border-[#DEDFE2] flex items-center justify-between text-xs font-bold text-[#17181A]">
                             <span>태블릿으로 열기</span>
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </div>
                     </button>
 
                     <!-- 3. iPhone 16 Pro 세로 화면 -->
-                    <button type="button" onclick="selectDeviceAndOpenDashboard('mobile-portrait')" class="text-left p-6 rounded-2xl border border-[#E6E1D8] hover:border-[#B45309] bg-[#FAF8F5] hover:bg-white transition flex flex-col justify-between gap-6 group">
+                    <button type="button" onclick="selectDeviceAndOpenDashboard('mobile-portrait')" class="text-left p-6 rounded-2xl border border-[#DEDFE2] hover:border-[#17181A] bg-[#FFFFFF] hover:bg-white transition flex flex-col justify-between gap-6 group">
                         <div class="space-y-3">
-                            <div class="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200/80 text-[#B45309] flex items-center justify-center">
+                            <div class="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200/80 text-[#17181A] flex items-center justify-center">
                                 <i data-lucide="smartphone" class="w-5 h-5"></i>
                             </div>
                             <div>
-                                <div class="text-lg font-bold text-[#1C1917] group-hover:text-[#B45309] transition">iPhone 16 Pro 세로 화면</div>
-                                <div class="text-xs text-[#78716C] mt-0.5">스마트폰 전용 세로 화면</div>
+                                <div class="text-lg font-bold text-[#17181A] group-hover:text-[#17181A] transition">iPhone 16 Pro 세로 화면</div>
+                                <div class="text-xs text-[#666B72] mt-0.5">스마트폰 전용 세로 화면</div>
                             </div>
-                            <p class="text-xs text-[#57534E] leading-relaxed">
+                            <p class="text-xs text-[#50555C] leading-relaxed">
                                 스마트폰 세로 비율(402×844)로 기존 업무 대시보드를 실행합니다.
                             </p>
                         </div>
-                        <div class="pt-3 border-t border-[#E6E1D8] flex items-center justify-between text-xs font-bold text-[#B45309]">
+                        <div class="pt-3 border-t border-[#DEDFE2] flex items-center justify-between text-xs font-bold text-[#17181A]">
                             <span>iPhone 16 Pro 세로 화면으로 열기</span>
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </div>
@@ -1076,9 +1066,9 @@
     </div>
 
     <!-- 2. 대시보드 뷰 (원본 #main-container 내부 구조 100% 그대로 유지 + 상단 기기 전환 바만 추가) -->
-    <div id="dashboard-view" class="hidden dashboard-font bg-[#ECE7DF] min-h-screen flex flex-col items-center justify-center p-0 md:p-3 transition-theme device-mode-desktop">
+    <div id="dashboard-view" class="hidden dashboard-font bg-[#EBEDEF] min-h-screen flex flex-col items-center justify-center p-0 md:p-3 transition-theme device-mode-desktop">
         <!-- 상단 기기 선택/회전 바 -->
-        <div class="w-full max-w-[1920px] mb-2 px-3 py-1.5 rounded-xl bg-[#292524] text-white flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm">
+        <div class="w-full max-w-[1920px] mb-2 px-3 py-1.5 rounded-xl bg-[#242629] text-white flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm">
             <div class="flex items-center gap-2">
                 <button type="button" onclick="openDeviceSelectView()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 font-semibold transition flex items-center gap-1">
                     <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
@@ -1087,7 +1077,7 @@
                 <span id="current-device-badge" class="text-amber-300 font-bold">현재 기기: 데스크톱</span>
             </div>
             <div class="flex items-center gap-1.5 flex-wrap">
-                <button type="button" id="dev-btn-desktop" onclick="setDashboardDeviceMode('desktop')" class="px-2.5 py-1 rounded-lg bg-[#B45309] text-white font-bold transition">데스크톱</button>
+                <button type="button" id="dev-btn-desktop" onclick="setDashboardDeviceMode('desktop')" class="px-2.5 py-1 rounded-lg bg-white text-zinc-900 font-bold transition">데스크톱</button>
                 <button type="button" id="dev-btn-tablet" onclick="setDashboardDeviceMode('tablet-landscape')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-stone-200 font-semibold transition">iPad Air 4세대</button>
                 <button type="button" id="dev-rotate-btn" onclick="rotateTabletOrientation()" class="hidden px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 font-bold transition flex items-center gap-1">
                     <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
@@ -1098,13 +1088,13 @@
         </div>
 
         <div id="preview-stage">
-        <div id="main-container" class="w-full max-w-[1920px] h-screen md:h-[92vh] bg-[#FAF8F5] text-[#1F2937] flex overflow-hidden shadow-2xl md:rounded-2xl border border-[#E6E1D8] transition-[max-width,height] duration-200">
+        <div id="main-container" class="w-full max-w-[1920px] h-screen md:h-[92vh] bg-[#FFFFFF] text-[#202327] flex overflow-hidden shadow-2xl md:rounded-2xl border border-[#DEDFE2] transition-[max-width,height] duration-200">
             
             <!-- 좌측 사이드바 -->
-            <aside id="sidebar" class="w-64 bg-[#F3EFEA] border-r border-[#E6E1D8] flex flex-col justify-between p-6 transition-theme shrink-0">
+            <aside id="sidebar" class="w-64 bg-[#F6F7F8] border-r border-[#DEDFE2] flex flex-col justify-between p-6 transition-theme shrink-0">
                 <div>
                     <div class="flex items-center justify-between mb-8">
-                        <div class="flex items-center text-[#B45309]" id="logo-text" title="루미(LUMI)">
+                        <div class="flex items-center text-[#17181A]" id="logo-text" title="루미(LUMI)">
                             <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-sm border border-current/20 bg-current/10 transition-colors">
                                 <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="LUMI 브랜드 심볼">
                                     <path d="M14 3.5C15.1 9.2 18.8 12.9 24.5 14C18.8 15.1 15.1 18.8 14 24.5C12.9 18.8 9.2 15.1 3.5 14C9.2 12.9 12.9 9.2 14 3.5Z" fill="currentColor"/>
@@ -1119,9 +1109,9 @@
                     
                     <div class="text-sm font-semibold uppercase tracking-wider opacity-60 mb-4">업무 메뉴</div>
                     <nav aria-label="업무 메뉴" class="space-y-2" id="nav-menu">
-                        <button onclick="selectMenu('dashboard')" aria-current="page" data-menu="dashboard" class="menu-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-xl text-base font-bold bg-[#B45309] text-white shadow-sm transition">
+                        <button onclick="selectMenu('dashboard')" aria-current="page" data-menu="dashboard" class="menu-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-xl text-base font-bold bg-[#17181A] text-white shadow-sm transition">
                             <i data-lucide="home" class="w-5 h-5"></i>
-                            <span>홈페이지</span>
+                            <span>업무 개요</span>
                         </button>
                         <button onclick="selectMenu('targets')" data-menu="targets" class="menu-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-xl text-base font-medium opacity-75 hover:opacity-100 transition">
                             <i data-lucide="users" class="w-5 h-5"></i>
@@ -1142,7 +1132,7 @@
                     </nav>
                 </div>
                 
-                <div class="pt-4 border-t border-[#E6E1D8] flex items-center justify-end" id="sidebar-footer">
+                <div class="pt-4 border-t border-[#DEDFE2] flex items-center justify-end" id="sidebar-footer">
                     <div class="relative group flex items-center justify-center">
                         <span id="db-status-dot" class="w-3 h-3 rounded-full bg-amber-500 cursor-pointer ring-4 ring-amber-500/20 transition-all"></span>
                         <div id="db-status-tooltip" class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute bottom-full right-0 mb-2 px-2.5 py-1.5 rounded-lg bg-gray-900 text-white text-[11px] font-medium whitespace-nowrap shadow-lg z-40">
@@ -1163,7 +1153,7 @@
                         <span>5G</span><span class="device-battery">83</span>
                     </span>
                 </div>
-                <header id="top-header" class="h-20 border-b border-[#E6E1D8] px-8 flex items-center justify-between shrink-0 transition-theme">
+                <header id="top-header" class="h-20 border-b border-[#DEDFE2] px-8 flex items-center justify-between shrink-0 transition-theme">
                     <div class="flex items-center gap-3">
                         <button type="button" class="portrait-home text-xs font-semibold" onclick="switchView('landing')">홈으로</button>
                         <div class="flex items-center gap-2.5">
@@ -1178,18 +1168,18 @@
                     <div class="flex items-center gap-2.5">
                         <button type="button" onclick="toggleGovPhoneWidget()" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200/90 text-xs sm:text-sm font-bold transition flex items-center gap-2 shadow-xs">
                             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                            <i data-lucide="phone-call" class="w-4 h-4 text-[#B45309]"></i>
+                            <i data-lucide="phone-call" class="w-4 h-4 text-[#17181A]"></i>
                             <span>지자체 가상 전화기</span>
                         </button>
 
-                        <button type="button" onclick="openSettingsModal()" title="화면 및 환경 설정" class="p-2.5 rounded-xl border border-[#E6E1D8] bg-white/80 hover:bg-black/5 transition flex items-center gap-1.5 text-sm font-bold">
+                        <button type="button" onclick="openSettingsModal()" title="화면 및 환경 설정" class="p-2.5 rounded-xl border border-[#DEDFE2] bg-white/80 hover:bg-black/5 transition flex items-center gap-1.5 text-sm font-bold">
                             <i data-lucide="settings" class="w-4 h-4 opacity-80"></i>
                             <span class="hidden md:inline">설정</span>
                         </button>
 
                     <div class="relative">
                         <button aria-label="프로필 메뉴" onclick="toggleProfileDropdown()" class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-black/5 transition">
-                            <div class="w-9 h-9 rounded-full bg-[#B45309] text-white flex items-center justify-center font-bold text-sm" id="avatar-bg">
+                            <div class="w-9 h-9 rounded-full bg-[#17181A] text-white flex items-center justify-center font-bold text-sm" id="avatar-bg">
                                 김
                             </div>
                             <div class="text-left">
@@ -1199,7 +1189,7 @@
                             <i data-lucide="chevron-down" class="w-4 h-4 opacity-60"></i>
                         </button>
                         
-                        <div id="profile-dropdown" class="hidden absolute right-0 mt-2 w-48 rounded-xl shadow-lg border border-[#E6E1D8] bg-white text-gray-800 py-2 z-30">
+                        <div id="profile-dropdown" class="hidden absolute right-0 mt-2 w-48 rounded-xl shadow-lg border border-[#DEDFE2] bg-white text-gray-800 py-2 z-30">
                             <div class="px-4 py-1.5 text-[11px] text-gray-400 border-b border-gray-100">
                                 ID: <span id="dropdown-account-id" class="font-mono font-bold text-gray-600">-</span>
                             </div>
@@ -1226,10 +1216,11 @@
 
                     <!-- 탭 1: 홈페이지 (메인 대시보드) -->
                     <div id="section-dashboard" class="space-y-8">
+                        <h1 class="work-title">업무 개요</h1>
                         <div class="summary-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                            <div class="card p-6 rounded-2xl border border-[#E6E1D8] bg-white/80 shadow-sm transition-theme">
+                            <div class="card p-6 rounded-2xl border border-[#DEDFE2] bg-white/80 shadow-sm transition-theme">
                                 <div class="flex justify-between items-start mb-4">
-                                    <span class="text-base font-medium opacity-80">오늘 챙길 어르신</span>
+                                    <span class="text-base font-medium opacity-80">관리 대상자</span>
                                     <div class="p-2 rounded-lg bg-amber-100 text-amber-700">
                                         <i data-lucide="calendar-clock" class="w-5 h-5"></i>
                                     </div>
@@ -1238,7 +1229,7 @@
                                 <div class="text-sm opacity-65 mt-2">현재 관리 중인 명단</div>
                             </div>
 
-                            <div class="card p-6 rounded-2xl border border-[#E6E1D8] bg-white/80 shadow-sm transition-theme">
+                            <div class="card p-6 rounded-2xl border border-[#DEDFE2] bg-white/80 shadow-sm transition-theme">
                                 <div class="flex justify-between items-start mb-4">
                                     <span class="text-base font-medium opacity-80">통화 기록 완료</span>
                                     <div class="p-2 rounded-lg bg-emerald-100 text-emerald-700">
@@ -1249,7 +1240,7 @@
                                 <div class="text-sm text-emerald-600 font-medium mt-2">오늘 기록된 안부 건수</div>
                             </div>
 
-                            <div class="card p-6 rounded-2xl border border-[#E6E1D8] bg-white/80 shadow-sm transition-theme">
+                            <div class="card p-6 rounded-2xl border border-[#DEDFE2] bg-white/80 shadow-sm transition-theme">
                                 <div class="flex justify-between items-start mb-4">
                                     <span class="text-base font-medium opacity-80">다시 살펴볼 분</span>
                                     <div class="p-2 rounded-lg bg-rose-100 text-rose-700">
@@ -1260,7 +1251,7 @@
                                 <div class="text-sm opacity-65 mt-2">미응답 및 도움 요청 건</div>
                             </div>
 
-                            <div class="card p-6 rounded-2xl border border-[#E6E1D8] bg-white/80 shadow-sm transition-theme">
+                            <div class="card p-6 rounded-2xl border border-[#DEDFE2] bg-white/80 shadow-sm transition-theme">
                                 <div class="flex justify-between items-start mb-4">
                                     <span class="text-base font-medium opacity-80">확인 마친 건수</span>
                                     <div class="p-2 rounded-lg bg-blue-100 text-blue-700">
@@ -1272,13 +1263,13 @@
                             </div>
                         </div>
 
-                        <div class="card rounded-2xl border border-[#E6E1D8] bg-white/80 shadow-sm overflow-hidden transition-theme">
-                            <div class="px-6 py-5 border-b border-[#E6E1D8] flex items-center justify-between">
+                        <div class="card rounded-2xl border border-[#DEDFE2] bg-white/80 shadow-sm overflow-hidden transition-theme">
+                            <div class="px-6 py-5 border-b border-[#DEDFE2] flex items-center justify-between">
                                 <div>
                                     <h2 class="text-xl font-bold">오늘의 안부 확인 현황</h2>
                                     <p class="text-sm opacity-65 mt-0.5">통화가 연결되지 않거나 도움이 필요한 어르신은 후속 조치 탭에 따로 모아둡니다.</p>
                                 </div>
-                                <button onclick="openInputModal()" class="accent-btn px-4 py-2 rounded-xl bg-[#B45309] text-white text-sm font-bold hover:opacity-90 transition flex items-center gap-2">
+                                <button onclick="openInputModal()" class="accent-btn px-4 py-2 rounded-xl bg-[#17181A] text-white text-sm font-bold hover:opacity-90 transition flex items-center gap-2">
                                     <i data-lucide="plus" class="w-4 h-4"></i>
                                     결과 입력하기
                                 </button>
@@ -1287,7 +1278,7 @@
                             <div class="overflow-x-auto">
                                 <table class="w-full text-left border-collapse">
                                     <thead>
-                                        <tr class="border-b border-[#E6E1D8] text-sm uppercase opacity-70 bg-black/5">
+                                        <tr class="border-b border-[#DEDFE2] text-sm uppercase opacity-70 bg-black/5">
                                             <th class="py-3.5 px-6 whitespace-nowrap">관리번호</th>
                                             <th class="py-3.5 px-6 whitespace-nowrap">대상자</th>
                                             <th class="py-3.5 px-6 whitespace-nowrap">안부 결과</th>
@@ -1296,7 +1287,7 @@
                                             <th class="py-3.5 px-6 whitespace-nowrap">후속 상태</th>
                                         </tr>
                                     </thead>
-                                    <tbody id="logs-table-body" class="divide-y divide-[#EADBC8] text-base">
+                                    <tbody id="logs-table-body" class="divide-y divide-[#DEE0E2] text-base">
                                     </tbody>
                                 </table>
                             </div>
@@ -1316,19 +1307,19 @@
                                 <p class="text-sm opacity-70 mt-1">안부 확인 대상자 명단과 정기 연락 일정을 관리합니다.</p>
                             </div>
                             <div class="flex items-center gap-2.5 shrink-0">
-                                <input id="target-search-input" oninput="debouncedRenderTargets()" type="text" placeholder="이름·번호·주소 검색" class="w-48 px-3.5 py-2.5 rounded-xl border border-[#E6E1D8] bg-white/95 text-sm text-gray-800 focus:outline-none focus:border-amber-500">
-                                <button onclick="openManageModal()" class="accent-btn px-4 py-2.5 rounded-xl bg-[#B45309] text-white text-sm font-bold hover:opacity-90 transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                                <input id="target-search-input" oninput="debouncedRenderTargets()" type="text" placeholder="이름·번호·주소 검색" class="w-48 px-3.5 py-2.5 rounded-xl border border-[#DEDFE2] bg-white/95 text-sm text-gray-800 focus:outline-none focus:border-amber-500">
+                                <button onclick="openManageModal()" class="accent-btn px-4 py-2.5 rounded-xl bg-[#17181A] text-white text-sm font-bold hover:opacity-90 transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
                                     <i data-lucide="user-plus" class="w-4 h-4"></i>
                                     인원 추가·삭제
                                 </button>
                             </div>
                         </div>
 
-                        <div class="card rounded-2xl border border-[#E6E1D8] bg-white/95 shadow-sm overflow-hidden transition-theme">
+                        <div class="card rounded-2xl border border-[#DEDFE2] bg-white/95 shadow-sm overflow-hidden transition-theme">
                             <div class="overflow-x-auto">
                                 <table class="w-full text-left border-collapse">
                                     <thead>
-                                        <tr class="border-b border-[#E6E1D8] text-xs font-bold opacity-75 bg-black/[0.03]">
+                                        <tr class="border-b border-[#DEDFE2] text-xs font-bold opacity-75 bg-black/[0.03]">
                                             <th class="py-4 px-5 whitespace-nowrap">관리번호</th>
                                             <th class="py-4 px-5 whitespace-nowrap">성명</th>
                                             <th class="py-4 px-5 whitespace-nowrap">연락처</th>
@@ -1338,7 +1329,7 @@
                                             <th class="py-4 px-5 text-right whitespace-nowrap">안부 기록</th>
                                         </tr>
                                     </thead>
-                                    <tbody id="targets-table-body" class="divide-y divide-[#EADBC8] text-sm">
+                                    <tbody id="targets-table-body" class="divide-y divide-[#DEE0E2] text-sm">
                                     </tbody>
                                 </table>
                             </div>
@@ -1358,23 +1349,23 @@
                                 <p class="text-sm opacity-70 mt-0.5">녹취 분석 또는 직접 입력으로 안부 기록을 추가·수정·삭제합니다.</p>
                             </div>
                             <div class="flex items-center gap-2 self-start sm:self-auto shrink-0">
-                                <button type="button" onclick="openInputModal()" class="accent-btn px-4 py-2.5 rounded-xl bg-[#B45309] text-white text-sm font-bold hover:opacity-90 transition flex items-center gap-1.5">
+                                <button type="button" onclick="openInputModal()" class="accent-btn px-4 py-2.5 rounded-xl bg-[#17181A] text-white text-sm font-bold hover:opacity-90 transition flex items-center gap-1.5">
                                     <i data-lucide="plus" class="w-4 h-4"></i>
                                     기록 추가
                                 </button>
                             </div>
                         </div>
 
-                        <div class="card p-5 rounded-2xl border border-[#E6E1D8] bg-white/95 shadow-sm space-y-4 transition-theme">
+                        <div class="card p-5 rounded-2xl border border-[#DEDFE2] bg-white/95 shadow-sm space-y-4 transition-theme">
                             <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
                                 <div class="md:col-span-5">
                                     <label class="block text-xs font-bold opacity-75 mb-1">대상자</label>
-                                    <select id="voice-target-select" onchange="syncVoiceTargetFields()" class="w-full px-3 py-2 rounded-xl border border-[#E6E1D8] bg-white text-gray-900 text-sm font-bold focus:outline-none focus:border-amber-500">
+                                    <select id="voice-target-select" onchange="syncVoiceTargetFields()" class="w-full px-3 py-2 rounded-xl border border-[#DEDFE2] bg-white text-gray-900 text-sm font-bold focus:outline-none focus:border-amber-500">
                                     </select>
                                 </div>
                                 <div class="md:col-span-4">
                                     <label class="block text-xs font-bold opacity-75 mb-1">자동 판별 결과</label>
-                                    <div id="voice-auto-status-box" class="w-full px-3 py-2 rounded-xl border border-[#E6E1D8] bg-black/5 text-sm font-bold flex items-center justify-between">
+                                    <div id="voice-auto-status-box" class="w-full px-3 py-2 rounded-xl border border-[#DEDFE2] bg-black/5 text-sm font-bold flex items-center justify-between">
                                         <span id="voice-detected-status">응답 완료</span>
                                         <span class="text-[11px] font-normal opacity-60">자동 분류</span>
                                     </div>
@@ -1393,7 +1384,7 @@
                                         <label class="text-xs font-bold opacity-75">통화 녹취 전문 (참여자 2인 · 타임스탬프)</label>
                                         <span id="voice-rec-indicator" class="text-[11px] font-medium text-gray-500">대기 중</span>
                                     </div>
-                                    <textarea id="voice-transcript-input" rows="4" oninput="processVoiceTranscriptAuto()" placeholder="[00:00:05] 담당자: 여보세요, 복지관입니다. 오늘 식사는 잘 하셨어요?&#10;[00:00:18] 대상자: 네, 아침 먹고 약도 챙겨 먹었어요.&#10;[00:00:30] 담당자: 다행입니다. 내일 다시 연락드리겠습니다." class="w-full px-3 py-2 rounded-xl border border-[#E6E1D8] bg-white text-gray-900 text-xs font-mono leading-relaxed focus:outline-none focus:border-amber-500"></textarea>
+                                    <textarea id="voice-transcript-input" rows="4" oninput="processVoiceTranscriptAuto()" placeholder="[00:00:05] 담당자: 여보세요, 복지관입니다. 오늘 식사는 잘 하셨어요?&#10;[00:00:18] 대상자: 네, 아침 먹고 약도 챙겨 먹었어요.&#10;[00:00:30] 담당자: 다행입니다. 내일 다시 연락드리겠습니다." class="w-full px-3 py-2 rounded-xl border border-[#DEDFE2] bg-white text-gray-900 text-xs font-mono leading-relaxed focus:outline-none focus:border-amber-500"></textarea>
                                 </div>
                                 <div class="flex flex-col justify-between">
                                     <div>
@@ -1401,13 +1392,13 @@
                                             <label class="text-xs font-bold opacity-75">요약 메모</label>
                                             <span class="text-[11px] text-amber-700 font-medium">수정 가능</span>
                                         </div>
-                                        <textarea id="voice-summary-output" rows="4" placeholder="대화 핵심 요약이 자동으로 채워집니다." class="w-full px-3 py-2 rounded-xl border border-[#E6E1D8] bg-amber-50/40 text-gray-900 text-sm font-medium leading-relaxed focus:outline-none focus:border-amber-500"></textarea>
+                                        <textarea id="voice-summary-output" rows="4" placeholder="대화 핵심 요약이 자동으로 채워집니다." class="w-full px-3 py-2 rounded-xl border border-[#DEDFE2] bg-amber-50/40 text-gray-900 text-sm font-medium leading-relaxed focus:outline-none focus:border-amber-500"></textarea>
                                     </div>
                                 </div>
                             </div>
 
                             <div class="flex justify-end">
-                                <button type="button" onclick="saveVoiceAutoLog()" class="accent-btn px-4 py-2 rounded-xl bg-[#B45309] text-white text-sm font-bold hover:opacity-90 transition flex items-center gap-1.5">
+                                <button type="button" onclick="saveVoiceAutoLog()" class="accent-btn px-4 py-2 rounded-xl bg-[#17181A] text-white text-sm font-bold hover:opacity-90 transition flex items-center gap-1.5">
                                     <i data-lucide="check-circle" class="w-4 h-4"></i>
                                     안부 기록 저장
                                 </button>
@@ -1417,19 +1408,19 @@
                         <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
                             <div class="flex flex-wrap items-center gap-2">
                                 <button onclick="setLogFilter('ALL')" class="log-filter-btn px-4 py-2 rounded-xl text-[15px] font-bold tracking-tight bg-gray-900 text-white shadow-xs transition" data-filter="ALL">전체</button>
-                                <button onclick="setLogFilter('응답 완료')" class="log-filter-btn px-4 py-2 rounded-xl text-[15px] font-semibold tracking-tight border border-[#E6E1D8] bg-white text-gray-700 hover:bg-amber-50/60 transition" data-filter="응답 완료">응답 완료</button>
-                                <button onclick="setLogFilter('미응답')" class="log-filter-btn px-4 py-2 rounded-xl text-[15px] font-semibold tracking-tight border border-[#E6E1D8] bg-white text-gray-700 hover:bg-amber-50/60 transition" data-filter="미응답">미응답</button>
-                                <button onclick="setLogFilter('도움 요청')" class="log-filter-btn px-4 py-2 rounded-xl text-[15px] font-semibold tracking-tight border border-[#E6E1D8] bg-white text-gray-700 hover:bg-amber-50/60 transition" data-filter="도움 요청">도움 요청</button>
-                                <button onclick="setLogFilter('연결 오류')" class="log-filter-btn px-4 py-2 rounded-xl text-[15px] font-semibold tracking-tight border border-[#E6E1D8] bg-white text-gray-700 hover:bg-amber-50/60 transition" data-filter="연결 오류">연결 오류</button>
+                                <button onclick="setLogFilter('응답 완료')" class="log-filter-btn px-4 py-2 rounded-xl text-[15px] font-semibold tracking-tight border border-[#DEDFE2] bg-white text-gray-700 hover:bg-amber-50/60 transition" data-filter="응답 완료">응답 완료</button>
+                                <button onclick="setLogFilter('미응답')" class="log-filter-btn px-4 py-2 rounded-xl text-[15px] font-semibold tracking-tight border border-[#DEDFE2] bg-white text-gray-700 hover:bg-amber-50/60 transition" data-filter="미응답">미응답</button>
+                                <button onclick="setLogFilter('도움 요청')" class="log-filter-btn px-4 py-2 rounded-xl text-[15px] font-semibold tracking-tight border border-[#DEDFE2] bg-white text-gray-700 hover:bg-amber-50/60 transition" data-filter="도움 요청">도움 요청</button>
+                                <button onclick="setLogFilter('연결 오류')" class="log-filter-btn px-4 py-2 rounded-xl text-[15px] font-semibold tracking-tight border border-[#DEDFE2] bg-white text-gray-700 hover:bg-amber-50/60 transition" data-filter="연결 오류">연결 오류</button>
                             </div>
                             <span id="logs-total-count" class="text-sm opacity-75 font-bold">총 0건</span>
                         </div>
 
-                        <div class="card rounded-2xl border border-[#E6E1D8] bg-white/90 shadow-sm overflow-hidden transition-theme">
+                        <div class="card rounded-2xl border border-[#DEDFE2] bg-white/90 shadow-sm overflow-hidden transition-theme">
                             <div class="overflow-x-auto">
                                 <table class="w-full text-left border-collapse">
                                     <thead>
-                                        <tr class="border-b border-[#E6E1D8] text-xs font-bold uppercase opacity-75 bg-black/5">
+                                        <tr class="border-b border-[#DEDFE2] text-xs font-bold uppercase opacity-75 bg-black/5">
                                             <th class="py-3.5 px-5 whitespace-nowrap">대상자</th>
                                             <th class="py-3.5 px-5 whitespace-nowrap">안부 결과</th>
                                             <th class="py-3.5 px-5">요약 내용</th>
@@ -1437,7 +1428,7 @@
                                             <th class="py-3.5 px-5 text-right whitespace-nowrap">관리</th>
                                         </tr>
                                     </thead>
-                                    <tbody id="all-logs-table-body" class="divide-y divide-[#EADBC8] text-sm">
+                                    <tbody id="all-logs-table-body" class="divide-y divide-[#DEE0E2] text-sm">
                                     </tbody>
                                 </table>
                             </div>
@@ -1448,7 +1439,7 @@
                     <div id="section-followups" class="hidden space-y-6">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div>
-                                <h2 class="text-2xl font-bold">후속 조치 관리 (미응답 및 도움 요청 건)</h2>
+                                <h2 class="text-2xl font-bold">후속 조치 관리</h2>
                                 <p class="text-sm opacity-65 mt-1">카드를 클릭해 대화내역 전문을 확인하거나, 수정·삭제·조치 완료 처리를 할 수 있습니다.</p>
                             </div>
                             <span id="followup-pending-badge" class="px-4 py-1.5 rounded-full bg-rose-100 text-rose-700 text-sm font-bold self-start sm:self-auto">미완료 3건</span>
@@ -1457,8 +1448,8 @@
                         <div class="flex flex-wrap items-center justify-between gap-3">
                             <div class="flex flex-wrap items-center gap-2">
                                 <button type="button" onclick="setFollowupTab('pending')" data-ftab="pending" class="followup-tab-btn px-4 py-2 rounded-xl text-[15px] font-bold tracking-tight bg-gray-900 text-white transition">미처리 조치</button>
-                                <button type="button" onclick="setFollowupTab('completed')" data-ftab="completed" class="followup-tab-btn px-4 py-2 rounded-xl text-[15px] font-semibold tracking-tight border border-[#E6E1D8] bg-white text-gray-700 hover:bg-amber-50/60 transition">조치 완료</button>
-                                <button type="button" onclick="setFollowupTab('all')" data-ftab="all" class="followup-tab-btn px-4 py-2 rounded-xl text-[15px] font-semibold tracking-tight border border-[#E6E1D8] bg-white text-gray-700 hover:bg-amber-50/60 transition">전체 내역</button>
+                                <button type="button" onclick="setFollowupTab('completed')" data-ftab="completed" class="followup-tab-btn px-4 py-2 rounded-xl text-[15px] font-semibold tracking-tight border border-[#DEDFE2] bg-white text-gray-700 hover:bg-amber-50/60 transition">조치 완료</button>
+                                <button type="button" onclick="setFollowupTab('all')" data-ftab="all" class="followup-tab-btn px-4 py-2 rounded-xl text-[15px] font-semibold tracking-tight border border-[#DEDFE2] bg-white text-gray-700 hover:bg-amber-50/60 transition">전체 내역</button>
                                 <button type="button" onclick="setFollowupTab('deleted')" data-ftab="deleted" class="followup-tab-btn px-4 py-2 rounded-xl text-[15px] font-semibold tracking-tight border border-rose-200 bg-rose-50/60 text-rose-700 hover:bg-rose-100/70 transition flex items-center gap-1.5">
                                     <span>삭제됨</span>
                                     <span id="followup-deleted-count" class="px-1.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-700">0</span>
@@ -1480,20 +1471,20 @@
                                 <h2 class="text-2xl font-bold">일일 안부 확인 정리</h2>
                                 <p class="text-sm opacity-65 mt-1">오늘 기록한 안부 내역을 기관 보고 양식에 맞춰 정리했습니다.</p>
                             </div>
-                            <button onclick="copyReportSummary()" class="accent-btn px-4 py-2 rounded-xl bg-[#B45309] text-white text-sm font-bold hover:opacity-90 transition flex items-center gap-2 self-start">
+                            <button onclick="copyReportSummary()" class="accent-btn px-4 py-2 rounded-xl bg-[#17181A] text-white text-sm font-bold hover:opacity-90 transition flex items-center gap-2 self-start">
                                 <i data-lucide="copy" class="w-4 h-4"></i>
                                 보고서 텍스트 복사
                             </button>
                         </div>
 
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                            <div class="card p-6 rounded-2xl border border-[#E6E1D8] bg-white/80 shadow-sm space-y-5 transition-theme">
+                            <div class="card p-6 rounded-2xl border border-[#DEDFE2] bg-white/80 shadow-sm space-y-5 transition-theme">
                                 <h3 class="font-bold text-base">연락 결과 유형별 분포</h3>
                                 <div id="report-bars-container" class="space-y-4">
                                 </div>
                             </div>
 
-                            <div class="card p-6 rounded-2xl border border-[#E6E1D8] bg-white/80 shadow-sm flex flex-col justify-between transition-theme">
+                            <div class="card p-6 rounded-2xl border border-[#DEDFE2] bg-white/80 shadow-sm flex flex-col justify-between transition-theme">
                                 <div>
                                     <div class="flex items-center justify-between mb-4">
                                         <h3 class="font-bold text-base">일일 업무 보고 초안</h3>
@@ -1770,7 +1761,7 @@
                 <div id="settings-view-theme" class="hidden space-y-3">
                     <button style="--stagger-idx: 0" id="theme-opt-light" onclick="applyTheme('light', '라이트 모드')" class="lumi-stagger-item w-full flex items-center justify-between px-4 py-4 rounded-xl border-2 border-amber-500 bg-amber-50/70 transition text-sm font-bold">
                         <span class="flex items-center gap-3">
-                            <span class="w-4 h-4 rounded-full bg-[#FAF8F5] border border-amber-600"></span>
+                            <span class="w-4 h-4 rounded-full bg-[#FFFFFF] border border-amber-600"></span>
                             <span>라이트 모드</span>
                         </span>
                         <span class="text-xs text-amber-700 font-semibold" id="theme-check-light">선택됨</span>
@@ -1787,7 +1778,7 @@
                     <div style="--stagger-idx: 2" id="theme-opt-custom" class="lumi-stagger-item rounded-xl border border-gray-200 p-4 space-y-3 transition">
                         <button type="button" onclick="applyTheme('custom', '사용자 설정')" class="w-full flex items-center justify-between text-sm font-medium text-left">
                             <span class="flex items-center gap-3">
-                                <span id="custom-theme-dot" class="w-4 h-4 rounded-full bg-[#B45309]"></span>
+                                <span id="custom-theme-dot" class="w-4 h-4 rounded-full bg-[#17181A]"></span>
                                 <span>사용자 설정</span>
                             </span>
                             <span class="text-xs text-gray-400" id="theme-check-custom"></span>
@@ -1795,11 +1786,11 @@
                         <div class="pt-2.5 border-t border-gray-100 grid grid-cols-2 gap-3 text-xs">
                             <label class="flex items-center justify-between gap-2 p-2 rounded-lg bg-gray-50 border border-gray-200 cursor-pointer">
                                 <span class="font-semibold text-gray-700">강조 색상</span>
-                                <input id="custom-accent-picker" type="color" value="#B45309" oninput="updateCustomThemeColors()" class="w-7 h-7 rounded cursor-pointer border-0 bg-transparent p-0">
+                                <input id="custom-accent-picker" type="color" value="#17181A" oninput="updateCustomThemeColors()" class="w-7 h-7 rounded cursor-pointer border-0 bg-transparent p-0">
                             </label>
                             <label class="flex items-center justify-between gap-2 p-2 rounded-lg bg-gray-50 border border-gray-200 cursor-pointer">
                                 <span class="font-semibold text-gray-700">배경 톤</span>
-                                <input id="custom-bg-picker" type="color" value="#FAF8F5" oninput="updateCustomThemeColors()" class="w-7 h-7 rounded cursor-pointer border-0 bg-transparent p-0">
+                                <input id="custom-bg-picker" type="color" value="#FFFFFF" oninput="updateCustomThemeColors()" class="w-7 h-7 rounded cursor-pointer border-0 bg-transparent p-0">
                             </label>
                         </div>
                     </div>
@@ -1899,23 +1890,23 @@
     <div id="consult-modal" class="hidden fixed inset-0 bg-black/45 flex items-center justify-center z-50 p-4">
         <div class="bg-white text-gray-800 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-200">
             <div class="flex justify-between items-center pb-4 border-b border-gray-100">
-                <h3 class="text-lg font-bold text-teal-700">LUMI 기관 도입 문의</h3>
+                <h3 class="text-lg font-bold text-zinc-800">LUMI 기관 도입 문의</h3>
                 <button onclick="closeModals()" class="p-1 rounded-lg hover:bg-gray-100"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
             <div class="py-5 space-y-4 text-sm">
                 <p class="text-gray-600">지자체 및 복지기관의 실증 도입(6~8주 시범 운영)을 지원합니다.</p>
                 <div>
                     <label class="block font-bold mb-1">기관명</label>
-                    <input type="text" placeholder="예: 부산 남구 노인복지관" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:border-teal-500">
+                    <input type="text" placeholder="예: 부산 남구 노인복지관" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:border-zinc-600">
                 </div>
                 <div>
                     <label class="block font-bold mb-1">담당자 연락처</label>
-                    <input type="text" placeholder="010-0000-0000" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:border-teal-500">
+                    <input type="text" placeholder="010-0000-0000" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:border-zinc-600">
                 </div>
             </div>
             <div class="pt-3 border-t border-gray-100 flex justify-end gap-2">
                 <button onclick="closeModals()" class="px-4 py-2 rounded-xl border border-gray-200 text-sm font-medium">취소</button>
-                <button onclick="showLumiAlert('상담 신청이 접수되었습니다.', '도입 문의 완료').then(() => closeModals());" class="px-5 py-2 rounded-xl bg-teal-600 text-white text-sm font-bold hover:bg-teal-700">신청하기</button>
+                <button onclick="showLumiAlert('상담 신청이 접수되었습니다.', '도입 문의 완료').then(() => closeModals());" class="px-5 py-2 rounded-xl bg-zinc-900 text-white text-sm font-bold hover:bg-zinc-700">신청하기</button>
             </div>
         </div>
     </div>
@@ -1938,7 +1929,7 @@
     </div>
 
     <script>
-        lucide.createIcons();
+        window.lucide?.createIcons();
 
         // ============================================================
         // 기기 선택 화면 및 회전 전환 컨트롤 (원본 대시보드는 그대로 유지)
@@ -1989,7 +1980,7 @@
             const rotLabel = document.getElementById('dev-rotate-label');
             const btnMob = document.getElementById('dev-btn-mobile');
 
-            const activeCls = 'px-2.5 py-1 rounded-lg bg-[#B45309] text-white font-bold transition';
+            const activeCls = 'px-2.5 py-1 rounded-lg bg-white text-zinc-900 font-bold transition';
             const normalCls = 'px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-stone-200 font-semibold transition';
 
             if (btnDesk) btnDesk.className = currentDeviceMode === 'desktop' ? activeCls : normalCls;
@@ -2122,7 +2113,7 @@
         const SUPABASE_ANON_KEY = 'sb_publishable_bQUGUnAEmtsGAEQ6-vILDQ_YJW9GH91';
 
         let supabaseClient = null;
-        if (SUPABASE_URL && SUPABASE_ANON_KEY) {
+        if (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY) {
             supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
             const dot = document.getElementById('db-status-dot');
             const tooltip = document.getElementById('db-status-tooltip');
@@ -2200,7 +2191,7 @@
         let currentThemeLabel = '라이트 모드';
         let currentFontSize = 16;
         let currentResolution = '1920x1080';
-        let customThemeConfig = { accent: '#B45309', mainBg: '#FAF8F5' };
+        let customThemeConfig = { accent: '#17181A', mainBg: '#FFFFFF' };
 
         let currentLogs = JSON.parse(JSON.stringify(DEFAULT_LOGS));
         let currentTargets = JSON.parse(JSON.stringify(DEFAULT_TARGETS));
@@ -2264,7 +2255,7 @@
             list.forEach(id => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = 'px-2.5 py-1 rounded-lg bg-[#F5F2ED] hover:bg-[#EAE4DC] text-[#44403C] text-xs font-medium border border-[#D6D3D1] transition';
+                btn.className = 'px-2.5 py-1 rounded-lg bg-[#F4F5F6] hover:bg-[#E7E8EA] text-[#363A40] text-xs font-medium border border-[#D5D7DA] transition';
                 btn.innerText = id;
                 btn.onclick = () => {
                     document.getElementById('login-id-input').value = id;
@@ -2520,7 +2511,7 @@
                     <td class="py-3.5 px-5 opacity-85 text-sm whitespace-nowrap">${escapeHtml(t.contact_schedule || '-')}</td>
                     <td class="py-3.5 px-5 whitespace-nowrap"><span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm font-bold bg-emerald-100 text-emerald-700">완료</span></td>
                     <td class="py-3.5 px-5 text-right whitespace-nowrap">
-                        <button onclick="openInputModalWithTarget('${t.target_id}', '${t.name}')" class="px-3 py-1.5 rounded-lg border border-[#E6E1D8] bg-white/90 hover:bg-black/5 text-xs font-bold transition">결과 입력</button>
+                        <button onclick="openInputModalWithTarget('${t.target_id}', '${t.name}')" class="px-3 py-1.5 rounded-lg border border-[#DEDFE2] bg-white/90 hover:bg-black/5 text-xs font-bold transition">결과 입력</button>
                     </td>
                 </tr>
             `).join('');
@@ -2578,11 +2569,11 @@
             else if (activeFollowupTab === 'completed') items = allFollowups.filter(l => l.followup_status === '완료');
 
             if (items.length === 0) {
-                grid.innerHTML = `<div class="col-span-2 p-10 text-center opacity-60 text-sm bg-white/60 rounded-2xl border border-[#E6E1D8]">표시할 후속 조치 내역이 없습니다.</div>`;
+                grid.innerHTML = `<div class="col-span-2 p-10 text-center opacity-60 text-sm bg-white/60 rounded-2xl border border-[#DEDFE2]">표시할 후속 조치 내역이 없습니다.</div>`;
                 return;
             }
             grid.innerHTML = items.map(item => `
-                <div class="card p-6 rounded-2xl border border-[#E6E1D8] bg-white/95 shadow-sm flex flex-col justify-between gap-4">
+                <div class="card p-6 rounded-2xl border border-[#DEDFE2] bg-white/95 shadow-sm flex flex-col justify-between gap-4">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-3">
                             <span class="font-bold text-base">${escapeHtml(item.target_name)} (${escapeHtml(item.target_id)})</span>
@@ -2590,7 +2581,7 @@
                         </div>
                         <p class="text-[15px] font-bold text-gray-900">${escapeHtml(item.memo || '-')}</p>
                     </div>
-                    <div class="pt-3 border-t border-[#E6E1D8] flex items-center justify-between">
+                    <div class="pt-3 border-t border-[#DEDFE2] flex items-center justify-between">
                         <span class="text-xs ${getFollowupColor(item.followup_status)}">상태: ${escapeHtml(item.followup_status)}</span>
                         ${item.followup_status !== '완료' ? `<button type="button" onclick="completeFollowupSimple('${escapeHtml(item.target_id)}')" class="px-3.5 py-1.5 rounded-xl bg-gray-900 text-white text-xs font-bold">조치 완료 처리</button>` : '<span class="text-xs font-bold text-emerald-600">조치 완료됨</span>'}
                     </div>
@@ -2701,15 +2692,15 @@
                 landing.classList.remove('hidden');
                 replayAnimClass(landing, 'lumi-view-anim');
             }
-            lucide.createIcons();
+            window.lucide?.createIcons();
             window.scrollTo(0, 0);
         }
 
         const themes = {
-            light: { wrapper: '#ECE7DF', mainBg: '#FAF8F5', mainText: '#1F2937', sidebarBg: '#F3EFEA', border: '#E6E1D8', accent: '#B45309', cardBg: '#FFFFFF' },
+            light: { wrapper: '#EBEDEF', mainBg: '#FFFFFF', mainText: '#202327', sidebarBg: '#F6F7F8', border: '#DEDFE2', accent: '#17181A', cardBg: '#FFFFFF' },
             dark:  { wrapper: '#090D16', mainBg: '#0F172A', mainText: '#F1F5F9', sidebarBg: '#1E293B', border: '#334155', accent: '#38BDF8', cardBg: '#1E293B' }
         };
-        let currentAccent = '#B45309';
+        let currentAccent = '#17181A';
 
         function applyTheme(key, label, shouldSave = true) {
             const normalizedKey = (key === 'dark') ? 'dark' : 'light';
