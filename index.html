@@ -806,6 +806,14 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
         @media (prefers-reduced-motion:reduce) {
             #settings-modal, #settings-modal .lumi-drawer-panel {animation:none}
         }
+
+.record-tools {display:grid; gap:9px; font-size:.84rem;line-height:1.5}
+.record-tools button,.record-tools input[type=password] {border:1px solid var(--lumi-border);padding:7px 10px;border-radius:8px}
+.record-tools audio {width:100%;height:38px}
+#section-logs button:disabled {opacity:.5;cursor:default}
+#voice-feedback {font-weight:600}
+#voice-rec-indicator {color:inherit}
+#section-logs .card {min-width:0}
     </style>
 </head>
 <body class="bg-gradient-mint min-h-screen text-gray-800">
@@ -1477,11 +1485,9 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
                                     </select>
                                 </div>
                                 <div class="md:col-span-4">
-                                    <label class="block text-xs font-bold opacity-75 mb-1">자동 판별 결과</label>
-                                    <div id="voice-auto-status-box" class="w-full px-3 py-2 rounded-xl border border-[#DEDFE2] bg-black/5 text-sm font-bold flex items-center justify-between">
-                                        <span id="voice-detected-status">응답 완료</span>
-                                        <span class="text-[11px] font-normal opacity-60">자동 분류</span>
-                                    </div>
+                                    <label class="block text-xs font-bold opacity-75 mb-1">안부 결과 · 수정 가능</label>
+                                    <select id="voice-detected-status" aria-label="안부 결과" class="w-full px-3 py-2 rounded-xl border text-sm">
+            <option value="">직접 확인</option><option>응답 완료</option><option>미응답</option><option>도움 요청</option><option>연결 오류</option></select>
                                 </div>
                                 <div class="md:col-span-3">
                                     <button type="button" id="voice-record-btn" onclick="toggleVoiceRecording()" class="w-full py-2 px-3.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold transition flex items-center justify-center gap-1.5 shadow-sm">
@@ -1491,10 +1497,21 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
                                 </div>
                             </div>
 
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                            <div class="record-tools">
+    <p>참여자 동의 후 마이크로 녹음하세요. 저장 시 이 브라우저에 녹취문과 요약이 남고 녹음 파일은 지워집니다.</p>
+    <label><input id="voice-browser" type="checkbox"> 브라우저 실시간 받아쓰기 · 음성이 브라우저 제공사에 전송될 수 있어요.</label>
+    <label><input id="voice-online" type="checkbox"> OpenAI 전사·요약 사용 · 종료 시 음성 또는 입력한 녹취를 전송합니다.</label>
+    <input id="voice-code" autocomplete="off" type="password" placeholder="서버 접속 코드 (API 키 입력 금지)" aria-label="서버 접속 코드" hidden>
+    <audio id="voice-playback" controls hidden></audio>
+    <div><button type="button" id="voice-sample">예시 대화</button>
+    <button type="button" id="voice-analyze" onclick="analyzeVoice()">규칙 분석</button>
+    <button type="button" onclick="resetVoice()">초기화</button></div>
+    <p role="status" id="voice-feedback"></p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                                 <div>
                                     <div class="flex items-center justify-between mb-1">
-                                        <label class="text-xs font-bold opacity-75">통화 녹취 전문 (참여자 2인 · 타임스탬프)</label>
+                                        <label class="text-xs font-bold opacity-75">통화 녹취 · 직접 입력 가능</label>
                                         <span id="voice-rec-indicator" class="text-[11px] font-medium text-gray-500">대기 중</span>
                                     </div>
                                     <textarea id="voice-transcript-input" rows="4" oninput="processVoiceTranscriptAuto()" placeholder="[00:00:05] 담당자: 여보세요, 복지관입니다. 오늘 식사는 잘 하셨어요?&#10;[00:00:18] 대상자: 네, 아침 먹고 약도 챙겨 먹었어요.&#10;[00:00:30] 담당자: 다행입니다. 내일 다시 연락드리겠습니다." class="w-full px-3 py-2 rounded-xl border border-[#DEDFE2] bg-white text-gray-900 text-xs font-mono leading-relaxed focus:outline-none focus:border-amber-500"></textarea>
@@ -1511,7 +1528,7 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
                             </div>
 
                             <div class="flex justify-end">
-                                <button type="button" onclick="saveVoiceAutoLog()" class="accent-btn px-4 py-2 rounded-xl bg-[#17181A] text-white text-sm font-bold hover:opacity-90 transition flex items-center gap-1.5">
+                                <button type="button" id="voice-save" onclick="saveVoiceAutoLog()" class="accent-btn px-4 py-2 rounded-xl bg-[#17181A] text-white text-sm font-bold hover:opacity-90 transition flex items-center gap-1.5">
                                     <i data-lucide="check-circle" class="w-4 h-4"></i>
                                     안부 기록 저장
                                 </button>
@@ -2422,6 +2439,12 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
         }
 
         function completeLoginSession(userId, isAutoRestore) {
+            if (userId !== currentUserId) {
+                resetVoice();
+                person.value = '';
+                voice('code').value = '';
+                voice('online').checked = voice('browser').checked = false;
+            }
             currentUserId = userId;
             localStorage.setItem(ACTIVE_USER_KEY, userId);
             recordRecentAccount(userId);
@@ -2483,6 +2506,7 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
         }
 
         function logoutAccount() {
+            resetVoice(); voice('code').value = '';
             persistAccountState();
             localStorage.removeItem(ACTIVE_USER_KEY);
             currentUserId = null;
@@ -2657,16 +2681,19 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
             const countEl = document.getElementById('logs-total-count');
             const sel = document.getElementById('voice-target-select');
             if (sel) {
-                sel.innerHTML = currentTargets.map((t, idx) => `<option value="${t.target_id}|${t.name}|${getTargetPhone(t, idx)}">${t.name} (${t.target_id})</option>`).join('');
+                const selected = draftTarget ?? sel.value;
+                sel.replaceChildren(...currentTargets.map(t=>new Option(t.name+' ('+t.target_id+')',String(t.target_id))));
+                if (selected && (draftTarget !== null && draftTarget !== undefined || currentTargets.some(t=>String(t.target_id)===selected))) sel.value = selected;
+                syncVoiceTargetFields();
             }
             if (!tbody) return;
-            const filtered = activeLogFilter === 'ALL' ? currentLogs : currentLogs.filter(l => l.result_status === activeLogFilter);
+            const filtered = currentLogs.map((item,index)=>({item,index})).filter(({item})=>activeLogFilter === 'ALL' || item.result_status === activeLogFilter);
             if (countEl) countEl.textContent = `총 ${filtered.length}건`;
-            tbody.innerHTML = filtered.map((item, idx) => `
+            tbody.innerHTML = filtered.map(({item,index:idx}) => `
                 <tr class="hover:bg-amber-50/50 transition">
                     <td class="py-4 px-5 font-bold text-[15px] whitespace-nowrap">${escapeHtml(item.target_name)} <span class="font-mono text-xs font-normal opacity-60 ml-1">${escapeHtml(item.target_id)}</span></td>
                     <td class="py-4 px-5 whitespace-nowrap">${getBadgeHtml(item.result_status)}</td>
-                    <td class="py-4 px-5 text-[15px] font-bold text-gray-900">${escapeHtml(item.memo || '-')}</td>
+                    <td class="py-4 px-5 text-[15px] font-bold text-gray-900">${escapeHtml(item.memo || '-')}${item.transcript ? '<details class="text-xs mt-2 font-normal"><summary class="cursor-pointer">녹취 보기</summary><p class="whitespace-pre-wrap">'+escapeHtml(item.transcript)+'</p></details>' : ''}</td>
                     <td class="py-4 px-5 text-sm font-bold whitespace-nowrap ${getFollowupColor(item.followup_status)}">${escapeHtml(item.followup_status)}</td>
                     <td class="py-4 px-5 text-right whitespace-nowrap">
                         <button type="button" onclick="deleteLogByIndex(${idx})" class="px-3 py-1.5 rounded-lg border border-rose-200 bg-rose-50/70 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">삭제</button>
@@ -2689,6 +2716,7 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
         function renderFollowupsSection() {
             const grid = document.getElementById('followup-cards-grid');
             if (!grid) return;
+            const positions = new Map(currentLogs.map((log,index)=>[log,index]));
             const allFollowups = currentLogs.filter(l => l.result_status !== '응답 완료');
             const pendingCount = allFollowups.filter(l => l.followup_status !== '완료').length;
             const badgeEl = document.getElementById('followup-pending-badge');
@@ -2713,14 +2741,14 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
                     </div>
                     <div class="pt-3 border-t border-[#DEDFE2] flex items-center justify-between">
                         <span class="text-xs ${getFollowupColor(item.followup_status)}">상태: ${escapeHtml(item.followup_status)}</span>
-                        ${item.followup_status !== '완료' ? `<button type="button" onclick="completeFollowupSimple('${escapeHtml(item.target_id)}')" class="px-3.5 py-1.5 rounded-xl bg-gray-900 text-white text-xs font-bold">조치 완료 처리</button>` : '<span class="text-xs font-bold text-emerald-600">조치 완료됨</span>'}
+                        ${item.followup_status !== '완료' ? `<button type="button" onclick="completeFollowupSimple(${positions.get(item)})" class="px-3.5 py-1.5 rounded-xl bg-gray-900 text-white text-xs font-bold">조치 완료 처리</button>` : '<span class="text-xs font-bold text-emerald-600">조치 완료됨</span>'}
                     </div>
                 </div>
             `).join('');
         }
 
-        function completeFollowupSimple(targetId) {
-            const target = currentLogs.find(l => l.target_id === targetId && l.followup_status !== '완료');
+        function completeFollowupSimple(index) {
+            const target = currentLogs[index];
             if (target) target.followup_status = '완료';
             persistAccountState();
             renderAllSections();
@@ -2796,6 +2824,7 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
         }
 
         function switchView(view) {
+            if (view !== 'dashboard' && (recorder || acquiring || request)) resetVoice();
             const landing = document.getElementById('landing-view');
             const login = document.getElementById('login-view');
             const deviceSel = document.getElementById('device-select-view');
@@ -2870,6 +2899,10 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
         }
 
         function selectMenu(menuName, shouldSave = true) {
+            if (menuName !== 'logs' && (recorder || acquiring)) {
+                if (recorder) toggleVoiceRecording();
+                else resetVoice();
+            }
             activeMenuName = menuName;
             document.querySelectorAll('.menu-btn').forEach(btn => {
                 btn.setAttribute('aria-current', btn.dataset.menu === menuName ? 'page' : 'false');
@@ -2930,17 +2963,212 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
         }
         function openConsultModal() { document.getElementById('consult-modal').classList.remove('hidden'); }
         function toggleGovPhoneWidget() { openInputModal(); }
-        function toggleVoiceRecording() {}
-        function processVoiceTranscriptAuto() {}
-        function syncVoiceTargetFields() {}
-        function saveVoiceAutoLog() {
-            const sel = document.getElementById('voice-target-select');
-            const [tid, tname] = (sel && sel.value ? sel.value : '1|대상자 A').split('|');
-            const memo = (document.getElementById('voice-summary-output')?.value || '').trim() || '통화 안부 확인 완료';
-            currentLogs.unshift({ log_id: Date.now(), target_id: tid, target_name: tname, result_status: '응답 완료', memo, manager_name: managerProfile.name, followup_status: '완료' });
-            persistAccountState();
-            renderAllSections();
+const voice = id => document.getElementById('voice-' + id);
+const transcriptBox = voice('transcript-input');
+const memoBox = voice('summary-output');
+const outcome = voice('detected-status');
+const person = voice('target-select');
+let audioClip, recorder, ticker, request, recognizing, draftTarget;
+let acquiring = false;
+let generation = 0;
+
+function feedback(message) { voice('feedback').textContent = message; }
+function syncVoiceTargetFields() {
+    const busy = Boolean(recorder || request || acquiring);
+    const draft = Boolean(audioClip || transcriptBox.value || memoBox.value);
+    if (!busy && !draft) draftTarget = null;
+    if ((busy || draft) && draftTarget == null) draftTarget = person.value;
+    person.disabled = busy || draft;
+    voice('record-btn').disabled = acquiring || Boolean(request) || (!recorder && (draft || !person.value));
+    voice('record-label').textContent = recorder ? '녹음 종료' : acquiring ? '권한 확인 중' : '실시간 녹음';
+    voice('record-btn').classList.toggle('is-recording', Boolean(recorder));
+    voice('save').disabled = busy || !person.value || !memoBox.value.trim() || !outcome.value;
+    voice('analyze').disabled = busy || !(audioClip || transcriptBox.value.trim());
+    voice('sample').disabled = busy || draft || !person.value;
+    voice('browser').disabled = busy || voice('online').checked || !(window.SpeechRecognition || window.webkitSpeechRecognition);
+    for (const box of [transcriptBox,memoBox,outcome,voice('online'),voice('code')]) box.disabled = busy || !person.value;
+    voice('code').hidden = !voice('online').checked;
+    voice('analyze').textContent = voice('online').checked ? 'AI 분석' : '규칙 분석';
+}
+
+function resetVoice() {
+    generation++;
+    request?.abort();
+    request = null;
+    clearInterval(ticker);
+    acquiring = false;
+    if (recorder) {
+        recorder.onstop = null;
+        if (recorder.state !== 'inactive') recorder.stop();
+        recorder.stream.getTracks().forEach(track=>track.stop());
+        recorder = null;
+    }
+    recognizing?.abort();
+    recognizing = null;
+    const player = voice('playback');
+    if (player.src) URL.revokeObjectURL(player.src);
+    player.removeAttribute('src');
+    player.hidden = true;
+    audioClip = null;
+    transcriptBox.value = memoBox.value = outcome.value = '';
+    voice('rec-indicator').textContent = '대기 중';
+    feedback('');
+    syncVoiceTargetFields();
+}
+
+function processVoiceTranscriptAuto() {
+    const text = transcriptBox.value.trim();
+    const compact = text.replace(/\s/g,'');
+    let result = '';
+    if (/도움(이)?(좀)?(필요해|필요합|요청|주세)|도와주|도와줘|동행(이)?필요|같이가주|방문해주|도움이필요하/.test(compact)) result = '도움 요청';
+    else if (/수신불량|연결오류|통신장애|소리.{0,6}끊|안들려/.test(compact)) result = '연결 오류';
+    else if (/부재중|미응답|응답없|전화를?받지않|연결되지않/.test(compact)) result = '미응답';
+    else if (/잘지내|괜찮|먹었|먹고|식사했|이상없/.test(compact)) result = '응답 완료';
+    const lines = text.replace(/\[\d\d:\d\d:\d\d\]/g,'').split(/\n|(?<=[.!?])\s+/)
+        .map(line=>line.trim()).filter(Boolean);
+    const key = lines.filter(line=>/대상자|도움|부재중|미응답|동행|재연락|수신|끊기|방문|어지|식사했|괜찮/.test(line));
+    memoBox.value = (key.length ? key : lines).slice(0,3).join(' ').slice(0,320);
+    outcome.value = result;
+    feedback(text ? '규칙 기반 초안 · 요약과 분류를 확인해 주세요.' : '');
+    syncVoiceTargetFields();
+}
+
+async function analyzeVoice() {
+    if (request || recorder) return;
+    if (!voice('online').checked) {
+        if (!transcriptBox.value.trim()) return feedback('녹음을 듣고 녹취를 입력하거나 AI 전사를 켜세요.');
+        return processVoiceTranscriptAuto();
+    }
+    const code = voice('code').value.trim();
+    if (!code || location.protocol === 'file:') return feedback('서버에서 페이지를 열고 AI 접속 코드를 입력하세요.');
+    const controller = new AbortController();
+    request = controller;
+    const timeout = setTimeout(()=>controller.abort(),95000);
+    feedback('한국어 녹취와 요약을 처리하고 있어요.');
+    syncVoiceTargetFields();
+    try {
+        let body = {text:transcriptBox.value.trim()};
+        if (!body.text && audioClip) {
+            if (audioClip.size > 3000000) throw Error('3MB를 초과했습니다. 녹취문을 입력해 주세요.');
+            const base64 = await new Promise((resolve,reject)=>{
+                const reader = new FileReader();
+                reader.onload = ()=>resolve(reader.result.split(',')[1]);
+                reader.onerror = ()=>reject(Error('녹음을 읽을 수 없습니다.'));
+                reader.readAsDataURL(audioClip);
+            });
+            body = {audio:base64,type:audioClip.type.split(';')[0]};
         }
+        const response = await fetch('/api/voice',{method:'POST',headers:{'Content-Type':'application/json','X-Lumi-Code':code},body:JSON.stringify(body),signal:controller.signal});
+        const data = await response.json().catch(()=>({error:'AI 서버 설정 또는 녹음 용량을 확인하세요.'}));
+        if (request !== controller) return;
+        if (data.transcript) transcriptBox.value = data.transcript;
+        if (!response.ok || !data.summary) throw Error(data.error || '분석 결과를 확인하세요.');
+        memoBox.value = data.summary;
+        outcome.value = data.status === '확인 필요' ? '' : data.status;
+        feedback(outcome.value ? 'AI 초안 · 원문과 비교한 뒤 저장하세요.' : '판단이 어려워요. 직접 분류를 선택하세요.');
+    } catch (error) {
+        if (request === controller) feedback(controller.signal.aborted ? '시간 초과. 다시 시도하세요.' : error.message);
+    } finally {
+        clearTimeout(timeout);
+        if (request === controller) { request = null; syncVoiceTargetFields(); }
+    }
+}
+
+async function toggleVoiceRecording() {
+    if (recorder) {
+        if (recorder.state !== 'inactive') recorder.stop();
+        return;
+    }
+    if (acquiring || request || !person.value) return;
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return feedback('HTTPS 또는 localhost에서 Chrome이나 Edge로 열어 주세요.');
+    const token = ++generation;
+    let stream;
+    acquiring = true;
+    syncVoiceTargetFields();
+    try {
+        stream = await navigator.mediaDevices.getUserMedia({audio:true});
+        if (generation !== token) { stream.getTracks().forEach(track=>track.stop()); return; }
+        const chunks = [];
+        const capture = new MediaRecorder(stream,{audioBitsPerSecond:48000});
+        recorder = capture;
+        capture.ondataavailable = event=>{ if (event.data.size) chunks.push(event.data); };
+        capture.onerror = ()=>{ if (generation === token) { resetVoice(); feedback('녹음 장치를 확인해 주세요.'); } };
+        capture.onstop = ()=>{
+            stream.getTracks().forEach(track=>track.stop());
+            if (token !== generation) return;
+            clearInterval(ticker);
+            recorder = null;
+            recognizing?.stop();
+            recognizing = null;
+            voice('rec-indicator').textContent = '녹음 종료';
+            audioClip = new Blob(chunks,{type:capture.mimeType || chunks[0]?.type || 'audio/webm'});
+            if (!audioClip.size) { resetVoice(); feedback('녹음된 소리가 없습니다.'); return; }
+            voice('playback').src = URL.createObjectURL(audioClip);
+            voice('playback').hidden = false;
+            syncVoiceTargetFields();
+            if (voice('online').checked) analyzeVoice();
+            else if (transcriptBox.value.trim()) processVoiceTranscriptAuto();
+            else feedback('재생 후 녹취를 입력하거나 AI 전사를 켜고 분석하세요.');
+        };
+        capture.start();
+        voice('rec-indicator').textContent = '녹음 중 00:00';
+        feedback('마이크 녹음 중 · 최대 5분');
+        const start = Date.now();
+        ticker = setInterval(()=>{
+            const elapsed = Math.floor((Date.now()-start)/1000);
+            voice('rec-indicator').textContent = '녹음 중 ' + [Math.floor(elapsed/60),elapsed%60].map(n=>String(n).padStart(2,'0')).join(':');
+            if (elapsed >= 300 && capture.state === 'recording') capture.stop();
+        },500);
+        if (voice('browser').checked && !voice('online').checked) {
+            try {
+                const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+                recognizing = recognition;
+                recognition.lang = 'ko-KR';
+                recognition.continuous = true;
+                recognition.interimResults = true;
+                recognition.onresult = event=>{
+                    if (token !== generation || recorder !== capture) return;
+                    transcriptBox.value = Array.from(event.results,r=>r[0].transcript).join(' ');
+                };
+                recognition.onerror = ()=>{ if (recorder === capture) feedback('브라우저 인식 중단 · 녹음은 계속됩니다.'); };
+                recognition.start();
+            } catch { feedback('브라우저 인식을 사용할 수 없어 녹음만 진행합니다.'); }
+        }
+    } catch {
+        stream?.getTracks().forEach(track=>track.stop());
+        if (generation === token) {resetVoice(); feedback('마이크 권한과 입력 장치를 확인하세요.');}
+    } finally {
+        if (generation === token) {acquiring = false;syncVoiceTargetFields();}
+    }
+}
+
+function saveVoiceAutoLog() {
+    if (voice('save').disabled) return;
+    const target = currentTargets.find(t=>String(t.target_id)===person.value);
+    if (!target || draftTarget !== person.value || !currentUserId) return feedback('대상자를 다시 확인하세요.');
+    const status = outcome.value;
+    const followup = status === '응답 완료' ? '완료' : status === '도움 요청' ? '미처리 (확인 대기)' : '재연락 필요';
+    currentLogs.unshift({log_id:Date.now(),target_id:target.target_id,target_name:target.name,
+        result_status:status,followup_status:followup,manager_name:managerProfile.name,
+        transcript:transcriptBox.value.trim(),memo:memoBox.value.trim()});
+    const previous = activeLogFilter;
+    activeLogFilter = 'ALL';
+    try {persistAccountState();}
+    catch {currentLogs.shift(); activeLogFilter = previous; feedback('저장 실패. 브라우저 저장 공간을 확인하세요.');return;}
+    resetVoice();
+    renderAllSections();
+    feedback(target.name + ' · ' + status + ' 저장 완료');
+}
+window.addEventListener('pagehide',resetVoice);
+voice('sample').onclick = ()=>{
+    transcriptBox.value = DEFAULT_LOGS[0].transcript;
+    processVoiceTranscriptAuto();
+};
+voice('online').onchange = syncVoiceTargetFields;
+memoBox.oninput = outcome.onchange = syncVoiceTargetFields;
+voice('browser').disabled = !(window.SpeechRecognition || window.webkitSpeechRecognition);
+syncVoiceTargetFields();
+
         function closeModals() {
             document.getElementById('input-modal').classList.add('hidden');
             document.getElementById('manage-modal').classList.add('hidden');
