@@ -1280,7 +1280,7 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
                     <div class="relative group flex items-center justify-center">
                         <span id="db-status-dot" class="w-3 h-3 rounded-full bg-amber-500 cursor-pointer ring-4 ring-amber-500/20 transition-all"></span>
                         <div id="db-status-tooltip" class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute bottom-full right-0 mb-2 px-2.5 py-1.5 rounded-lg bg-gray-900 text-white text-[11px] font-medium whitespace-nowrap shadow-lg z-40">
-                            로컬 데모 모드 (DB 미연결)
+                            브라우저 자동 저장 · 설정에서 Supabase 백업
                         </div>
                     </div>
                 </div>
@@ -1849,6 +1849,19 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
 
             <div class="flex-1 overflow-y-auto px-6 py-5">
                 <div id="settings-view-menu" class="space-y-3">
+<details class="rounded-xl border p-4 text-sm" style="color:var(--lumi-main-text);border-color:var(--lumi-border)">
+<summary style="cursor:pointer;font-weight:700">Supabase 백업</summary>
+<div class="mt-3 space-y-3">
+<p class="text-xs leading-relaxed">현재 루미 프로필의 명단과 통화 기록을 저장합니다. 녹취 텍스트와 요약, 후속 상태가 포함되며 녹음 파일은 제외됩니다. 변경 후 다시 저장하세요.</p>
+<input id="lumi-cloud-email" class="w-full rounded-lg border p-2" type="email" placeholder="Supabase Auth 시연 계정 이메일" aria-label="시연 계정 이메일" autocomplete="off">
+<input id="lumi-cloud-password" class="w-full rounded-lg border p-2" type="password" placeholder="시연 계정 비밀번호" aria-label="시연 계정 비밀번호" autocomplete="off">
+<label class="block text-xs"><input type="checkbox" id="lumi-cloud-ok"> 가상 데이터만 사용합니다.</label>
+<fieldset id="lumi-cloud-buttons" class="grid grid-cols-2 gap-2">
+<button class="rounded-lg p-2 font-bold" style="background:var(--lumi-main-text);color:var(--lumi-card-bg)" type="button" onclick="cloudRun(true)">백업 저장</button>
+<button class="rounded-lg border p-2 font-bold" type="button" onclick="cloudRun(false)">불러오기</button>
+</fieldset>
+<p class="text-xs leading-relaxed" role="status" id="lumi-cloud-msg">브라우저 자동 저장 · 클라우드 수동 백업</p>
+</div></details>
                     <button style="--stagger-idx: 0" onclick="showSettingsSubView('theme')" class="lumi-stagger-item w-full flex items-center justify-between p-4 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-gray-50 transition text-left">
                         <div class="flex items-center gap-3">
                             <div class="p-2 rounded-lg bg-amber-50 text-amber-600">
@@ -2266,16 +2279,88 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
         const SUPABASE_URL = 'https://vjfxmorygeflqvkuwtkl.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_bQUGUnAEmtsGAEQ6-vILDQ_YJW9GH91';
 
-        let supabaseClient = null;
-        if (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY) {
-            supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-            const dot = document.getElementById('db-status-dot');
-            const tooltip = document.getElementById('db-status-tooltip');
-            dot.className = 'w-3 h-3 rounded-full bg-emerald-500 cursor-pointer ring-4 ring-emerald-500/20 transition-all';
-            tooltip.innerText = 'Supabase DB 연결됨';
-        }
+        const cloudEl = key=>document.getElementById('lumi-cloud-'+key);
+let cloudBusy=false,cloudEpoch=0;
+function cloudReset(){
+    cloudEpoch++;
+    cloudEl('password').value='';
+    cloudEl('email').value='';
+    cloudEl('ok').checked=false;
+    cloudEl('msg').textContent='이 브라우저에 자동 저장 중 · 클라우드는 수동 백업';
+}
+function cloudData(){
+    const fields=(items,keys)=>items.map(item=>Object.fromEntries(keys.split(' ').filter(k=>item[k]!=null).map(k=>[k,item[k]])));
+    return {targets:fields(currentTargets,'target_id name phone address contact_schedule manager_name status'),
+      contact_logs:fields(currentLogs,'log_id target_id target_name result_status transcript memo manager_name followup_status contact_time followup_memo completed_at deleted_at')};
+}
+function cloudValidate(d){
+    if(!d || !Array.isArray(d.targets)||!Array.isArray(d.contact_logs)||
+       !d.targets.every(t=>t && typeof t.name==='string' && typeof t.target_id==='string')||
+       !d.contact_logs.every(l=>l && Number.isSafeInteger(l.log_id)&& typeof l.target_name==='string' && typeof l.memo==='string' &&
+       ['응답 완료','미응답','연결 오류','도움 요청'].includes(l.result_status)) ||
+       [...d.targets,...d.contact_logs].some(row=>Object.entries(row).some(([k,v])=>k==='log_id'? !Number.isSafeInteger(v):typeof v!=='string'||/[<>"'\x60\\]/.test(v))))
+       throw Error('format');
+}
+async function cloudRun(save){
+    if(cloudBusy||!currentUserId)return;
+    const msg=t=>cloudEl('msg').textContent=t;
+    const profile=currentUserId,epoch=cloudEpoch;
+    const same=()=>epoch===cloudEpoch&&profile===currentUserId;
+    const email=cloudEl('email').value.trim(),password=cloudEl('password').value;
+    if(!window.supabase)return msg('Supabase 로드 실패 · 인터넷 연결을 확인하세요.');
+    if(!email||!password)return msg('Supabase Auth에 등록한 시연 계정 이메일과 비밀번호를 입력하세요.');
+    if(!cloudEl('ok').checked)return msg('가상 데이터 사용 안내를 확인하세요.');
+    const draft=()=>acquiring||recorder||audioClip||transcriptBox.value||memoBox.value;
+    if(!save&&draft())return msg('녹음과 작성 중인 기록을 먼저 저장하거나 초기화하세요.');
+    const data=cloudData();
+    const counts=d=>'대상자 '+d.targets.length+'명 · 안부 기록 '+d.contact_logs.length+'건';
+    if(save&&!confirm(counts(data)+'을 저장합니다. 같은 계정과 프로필의 이전 백업을 교체할까요?'))return;
+    cloudBusy=true;
+    cloudEl('buttons').disabled=true;
+    cloudEl('password').value='';
+    let client,phase='인증';
+    try{
+        if(save)cloudValidate(data);
+        msg('계정 확인 중…');
+        client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'lumi-manual-backup'}});
+        const login=await client.auth.signInWithPassword({email,password});
+        if(!same())return;
+        if(login.error||!login.data?.user)throw Error('auth');
+        phase='데이터';
+        const owner_id=login.data.user.id, profile_id=profile;
+        const table=client.from('lumi_backups');
+        msg(save?'백업 저장 중…':'백업 확인 중…');
+        const r=save ? await table.upsert({owner_id,profile_id,...data,saved_at:new Date().toISOString()},{onConflict:'owner_id,profile_id'}).select('targets,contact_logs,saved_at').single()
+          :await table.select('targets,contact_logs,saved_at').eq('owner_id',owner_id).eq('profile_id',profile_id).maybeSingle();
+        if(!same())return;
+        if(r.error)throw r.error;
+        if(!r.data)return msg('현재 루미 프로필에 저장된 백업이 없습니다.');
+        const d=r.data;
+        cloudValidate(d);
+        const summary=counts(d)+' · '+new Date(d.saved_at).toLocaleString('ko-KR');
+        if(save)return msg('Supabase 저장 확인 · '+summary);
+        if(draft()||JSON.stringify(data)!==JSON.stringify(cloudData()))return msg('작성 중인 변경이 있어 불러오기를 중단했습니다.');
+        if(!confirm(summary+'\n현재 명단과 기록을 교체할까요? 교체 전 상태는 이 브라우저에 한 벌 보관됩니다.'))return msg('불러오기 취소');
+        phase='로컬';
+        persistAccountState();
+        const key=STORAGE_PREFIX+profile;
+        localStorage.setItem('lumi-before-restore:'+profile,localStorage.getItem(key));
+        const old=[currentTargets,currentLogs,deletedTargetIds,deletedFollowupLogs];
+        try{
+            currentTargets=d.targets;currentLogs=d.contact_logs;deletedTargetIds=[];deletedFollowupLogs=[];
+            persistAccountState();
+        }catch(e){[currentTargets,currentLogs,deletedTargetIds,deletedFollowupLogs]=old;throw e;}
+        person.value='';renderAllSections();
+        msg('불러오기 완료 · '+summary);
+    }catch(e){
+        if(same())msg(e.message==='format'?'기록 형식 또는 특수문자(< > 따옴표 등)를 확인하세요.':phase==='인증'?'인증 실패 · Auth 사용자와 비밀번호, 인터넷 연결을 확인하세요.':phase==='로컬'?'브라우저 저장 공간을 확인하세요.':'Supabase 요청 실패 · setup.sql 실행 및 권한 확인 '+(e.code||''));
+    }finally{
+        cloudBusy=false;cloudEl('buttons').disabled=false;
+        if(client)client.auth.signOut({scope:'local'}).catch(()=>{});
+    }
+}
 
-        // ============================================================
+// ============================================================
         // 3. 기본 데이터 및 계정별 상태(localStorage) 관리 엔진
         // ============================================================
         const DEFAULT_LOGS = [
@@ -2452,7 +2537,7 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
             completeLoginSession(enteredId, false);
         }
 
-        function completeLoginSession(userId, isAutoRestore) {
+        function completeLoginSession(userId, isAutoRestore) { cloudReset();
             if (userId !== currentUserId) {
                 resetVoice();
                 person.value = '';
@@ -2518,7 +2603,7 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
             fetchAllData();
         }
 
-        function logoutAccount() {
+        function logoutAccount() { cloudReset();
             resetVoice();
             persistAccountState();
             localStorage.removeItem(ACTIVE_USER_KEY);
@@ -3192,7 +3277,7 @@ if (!(window.SpeechRecognition || window.webkitSpeechRecognition)) {
 }
 syncVoiceTargetFields();
 
-        function closeModals() {
+        function closeModals() { cloudEl('password').value='';
             document.getElementById('input-modal').classList.add('hidden');
             document.getElementById('manage-modal').classList.add('hidden');
             document.getElementById('settings-modal').classList.add('hidden');
