@@ -3,7 +3,251 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>루미(LUMI) - 복지 업무 지원 서비스</title>
+    <title>루미(LUMI) - 복지 업무 지원 서비스</title><style>@layer basefallback{html{line-height:1.5;font-family:system-ui,sans-serif}*,::before,::after{box-sizing:border-box;border:0 solid #d5d5d5}body,h1,h2,h3,h4,p,pre,dl,dd,ul,ol{margin:0}ul,ol{list-style:none;padding:0}button,input,select,textarea{font:inherit;color:inherit;background:transparent;padding:0}button,summary{cursor:pointer}a{color:inherit;text-decoration:none}button:disabled{cursor:default;opacity:.6}svg{display:inline-block;vertical-align:middle}h1,h2,h3,h4{font:inherit}.group:hover .group-hover\:opacity-100{opacity:1}
+.min-h-screen{min-height:100vh}
+.block{display:block}
+.bg-\[\#FFFFFF\]{background:#FFFFFF}
+.text-\[\#202327\]{color:#202327}
+.border-b{border-bottom-width:1px}
+.sticky{position:sticky}
+.top-0{top:0}
+.z-20{z-index:20}
+.max-w-6xl{max-width:72rem}
+.mx-auto{margin-inline:auto}
+.px-6{padding-inline:1.5rem}
+.h-16{height:4rem}
+.flex{display:flex}
+.justify-between{justify-content:space-between}
+.items-center{align-items:center}
+.gap-2\.5{gap:0.625rem}
+.font-bold{font-weight:700}
+.text-xl{font-size:1.25rem}
+.text-xs{font-size:0.75rem}
+.font-medium{font-weight:500}
+.text-\[\#666B72\]{color:#666B72}
+.border-l{border-left-width:1px}
+.pl-2\.5{padding-left:0.625rem}
+.hidden{display:none}
+.gap-8{gap:2rem}
+.text-sm{font-size:0.875rem}
+.text-\[\#50555C\]{color:#50555C}
+.text-\[\#363A40\]{color:#363A40}
+.px-3\.5{padding-inline:0.875rem}
+.py-2{padding-block:0.5rem}
+.rounded-lg{border-radius:8px}
+.bg-\[\#242629\]{background:#242629}
+.text-white{color:white}
+.px-4{padding-inline:1rem}
+.pt-16{padding-top:4rem}
+.pb-20{padding-bottom:5rem}
+.grid{display:grid}
+.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}
+.gap-12{gap:3rem}
+.bg-\[\#F6F7F8\]{background:#F6F7F8}
+.py-20{padding-block:5rem}
+.max-w-2xl{max-width:42rem}
+.mb-12{margin-bottom:3rem}
+.text-\[\#17181A\]{color:#17181A}
+.mb-2{margin-bottom:0.5rem}
+.text-2xl{font-size:1.5rem}
+.gap-6{gap:1.5rem}
+.p-7{padding:1.75rem}
+.rounded-2xl{border-radius:16px}
+.border{border-width:1px}
+.inline-flex{display:inline-flex}
+.gap-1\.5{gap:0.375rem}
+.bg-\[\#E7E8EA\]{background:#E7E8EA}
+.px-3{padding-inline:0.75rem}
+.py-1{padding-block:0.25rem}
+.rounded-full{border-radius:9999px}
+.mb-4{margin-bottom:1rem}
+.text-lg{font-size:1.125rem}
+.space-y-3>*+*{margin-top:0.75rem}
+.items-start{align-items:flex-start}
+.w-4{width:1rem}
+.h-4{height:1rem}
+.text-\[\#999DA2\]{color:#999DA2}
+.shrink-0{flex-shrink:0}
+.mt-0\.5{margin-top:0.125rem}
+.bg-white{background:white}
+.text-\[\#242629\]{color:#242629}
+.flex-col{flex-direction:column}
+.gap-4{gap:1rem}
+.gap-1{gap:0.25rem}
+.self-start{align-self:flex-start}
+.mb-5{margin-bottom:1.25rem}
+.w-10{width:2.5rem}
+.h-10{height:2.5rem}
+.rounded-xl{border-radius:12px}
+.justify-center{justify-content:center}
+.w-5{width:1.25rem}
+.h-5{height:1.25rem}
+.leading-relaxed{line-height:1.65}
+.pt-4{padding-top:1rem}
+.border-t{border-top-width:1px}
+.flex-wrap{flex-wrap:wrap}
+.px-2\.5{padding-inline:0.625rem}
+.rounded-md{border-radius:6px}
+.text-emerald-700{color:#146047}
+.bg-emerald-100{background:#cbefdf}
+.bg-rose-100{background:#ffe4e8}
+.text-rose-700{color:#a62440}
+.bg-amber-100{background:#fde8be}
+.max-w-4xl{max-width:56rem}
+.mb-10{margin-bottom:2.5rem}
+.p-5{padding:1.25rem}
+.cursor-pointer{cursor:pointer}
+.text-base{font-size:1rem}
+.mt-3{margin-top:0.75rem}
+.pt-3{padding-top:0.75rem}
+.py-16{padding-block:4rem}
+.text-\[\#D5D7DA\]{color:#D5D7DA}
+.gap-3{gap:0.75rem}
+.px-5{padding-inline:1.25rem}
+.py-3{padding-block:0.75rem}
+.font-semibold{font-weight:600}
+.bg-\[\#17181A\]{background:#17181A}
+.py-8{padding-block:2rem}
+.gap-2{gap:0.5rem}
+.p-4{padding:1rem}
+.max-w-md{max-width:28rem}
+.w-full{width:100%}
+.p-8{padding:2rem}
+.relative{position:relative}
+.mb-6{margin-bottom:1.5rem}
+.w-3\.5{width:0.875rem}
+.h-3\.5{height:0.875rem}
+.mb-7{margin-bottom:1.75rem}
+.w-2{width:0.5rem}
+.h-2{height:0.5rem}
+.mt-1\.5{margin-top:0.375rem}
+.space-y-4>*+*{margin-top:1rem}
+.mb-1\.5{margin-bottom:0.375rem}
+.py-2\.5{padding-block:0.625rem}
+.pt-1{padding-top:0.25rem}
+.mt-2{margin-top:0.5rem}
+.space-y-6>*+*{margin-top:1.5rem}
+.mt-6{margin-top:1.5rem}
+.text-left{text-align:left}
+.p-6{padding:1.5rem}
+.w-11{width:2.75rem}
+.h-11{height:2.75rem}
+.py-0\.5{padding-block:0.125rem}
+.text-\[11px\]{font-size:11px}
+.bg-\[\#EBEDEF\]{background:#EBEDEF}
+.p-0{padding:0rem}
+.py-1\.5{padding-block:0.375rem}
+.h-screen{height:100vh}
+.overflow-hidden{overflow:hidden}
+.w-64{width:16rem}
+.border-r{border-right-width:1px}
+.mb-8{margin-bottom:2rem}
+.w-6{width:1.5rem}
+.h-6{height:1.5rem}
+.opacity-70{opacity:0.7}
+.opacity-60{opacity:0.6}
+.space-y-2>*+*{margin-top:0.5rem}
+.gap-3\.5{gap:0.875rem}
+.py-3\.5{padding-block:0.875rem}
+.opacity-75{opacity:0.75}
+.justify-end{justify-content:flex-end}
+.w-3{width:0.75rem}
+.h-3{height:0.75rem}
+.pointer-events-none{pointer-events:none}
+.opacity-0{opacity:0}
+.absolute{position:absolute}
+.bottom-full{bottom:100%}
+.right-0{right:0}
+.bg-gray-900{background:#242424}
+.whitespace-nowrap{white-space:nowrap}
+.z-40{z-index:40}
+.flex-1{flex:1 1 0%}
+.h-20{height:5rem}
+.px-8{padding-inline:2rem}
+.opacity-85{opacity:0.85}
+.p-2\.5{padding:0.625rem}
+.opacity-80{opacity:0.8}
+.w-9{width:2.25rem}
+.h-9{height:2.25rem}
+.opacity-65{opacity:0.65}
+.w-48{width:12rem}
+.z-30{z-index:30}
+.my-1{margin-block:0.25rem}
+.overflow-y-auto{overflow-y:auto}
+.mt-1{margin-top:0.25rem}
+.bg-white\/95{background:#fffffff5}
+.overflow-x-auto{overflow-x:auto}
+.space-y-5>*+*{margin-top:1.25rem}
+.items-end{align-items:flex-end}
+.mb-1{margin-bottom:0.25rem}
+.bg-rose-600{background:#b42d49}
+.text-amber-700{color:#834017}
+.text-\[15px\]{font-size:15px}
+.text-gray-700{color:#434343}
+.px-1\.5{padding-inline:0.375rem}
+.gap-5{gap:1.25rem}
+.fixed{position:fixed}
+.inset-0{inset:0}
+.bg-black\/45{background:#0007}
+.z-50{z-index:50}
+.max-w-lg{max-width:32rem}
+.max-h-\[90vh\]{max-height:90vh}
+.pb-3\.5{padding-bottom:0.875rem}
+.p-1{padding:0.25rem}
+.py-4{padding-block:1rem}
+.space-y-3\.5>*+*{margin-top:0.875rem}
+.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bg-amber-600{background:#414141}
+.pb-4{padding-bottom:1rem}
+.p-1\.5{padding:0.375rem}
+.bg-gray-100{background:#e0e0e0}
+.mt-4{margin-top:1rem}
+.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mb-2\.5{margin-bottom:0.625rem}
+.p-2{padding:0.5rem}
+.max-h-64{max-height:16rem}
+.bg-black\/40{background:#0006}
+.h-full{height:100%}
+.py-5{padding-block:1.25rem}
+.pt-2\.5{padding-top:0.625rem}
+.w-7{width:1.75rem}
+.h-7{height:1.75rem}
+.space-y-2\.5>*+*{margin-top:0.625rem}
+.max-w-sm{max-width:24rem}
+.z-\[70\]{z-index:70}
+.whitespace-pre-line{white-space:pre-line}
+.pt-2{padding-top:0.5rem}
+.inline-block{display:inline-block}
+@media(min-width:640px){.sm\:hidden{display:none}
+.sm\:flex-row{flex-direction:row}
+.sm\:inline-flex{display:inline-flex}
+.sm\:text-sm{font-size:0.875rem}
+.sm\:items-center{align-items:center}
+.sm\:self-auto{align-self:auto}
+.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+}@media(min-width:768px){.md\:flex{display:flex}
+.md\:pt-24{padding-top:6rem}
+.md\:pb-28{padding-bottom:7rem}
+.md\:text-3xl{font-size:1.875rem}
+.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.md\:flex-row{flex-direction:row}
+.md\:items-end{align-items:flex-end}
+.md\:self-auto{align-self:auto}
+.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md\:items-center{align-items:center}
+.md\:p-10{padding:2.5rem}
+.md\:p-8{padding:2rem}
+.md\:p-3{padding:0.75rem}
+.md\:h-\[92vh\]{height:92vh}
+.md\:rounded-2xl{border-radius:16px}
+.md\:inline{display:inline}
+.md\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}
+.md\:col-span-5{grid-column:span 5}
+.md\:col-span-4{grid-column:span 4}
+.md\:col-span-3{grid-column:span 3}
+}@media(min-width:1024px){.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}
+.lg\:col-span-6{grid-column:span 6}
+}.hidden{display:none}@media(min-width:640px){.sm\:inline-flex{display:inline-flex}}@media(min-width:768px){.md\:flex{display:flex}.md\:inline{display:inline}}}</style>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -824,7 +1068,81 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
 #section-logs .log-filter-btn[aria-pressed=true] {background:var(--lumi-accent)!important;color:var(--lumi-accent-fg)!important}
 #section-logs .log-filter-btn[aria-pressed=false] {background:var(--lumi-card-bg)!important;color:var(--lumi-main-text)!important}
     </style>
-</head>
+<style>#dashboard-view main{min-width:0;scrollbar-gutter:stable}
+#dashboard-view #section-dashboard:not(.hidden){display:block}
+#dashboard-view main>div:not(.hidden){animation:rise2 .2s ease-out}
+@keyframes rise2{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
+.v2,.vbox,.profile2{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0;color:var(--lumi-main-text);overflow-wrap:anywhere;line-height:1.6;font-size:.91rem}
+.vgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+.vbox{padding:clamp(15px,2cqw,26px);background:var(--lumi-card-bg);border:1px solid var(--lumi-border);border-radius:15px;gap:12px;align-content:start}
+.v2 h1{font-size:1.62rem;letter-spacing:-.055em;font-weight:750}
+.v2 h2,.vhead,.actions,.metrics,.meter{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+.v2 h2{font-weight:700;font-size:1.06rem;letter-spacing:-.025em}
+.v2 small,.v2 em,.quiet{display:block;font-size:.82rem;opacity:.78;font-weight:500;font-style:normal}
+.quiet{padding:24px 8px;text-align:center}
+.v2 button,#sync2,.directory button{transition:background-color .15s,transform .13s;cursor:pointer}
+.v2 button:active,#sync2:active,.directory button:active{transform:scale(.98)}
+.v2 .plain,.v2 .action,.v2 input,.v2 select,.v2 textarea,#sync2{padding:9px 14px;border-radius:9px;border:1px solid var(--lumi-border);background:var(--lumi-card-bg);color:inherit;font-weight:600;min-width:0;max-width:100%;font-size:.86rem}
+.v2 .action,#dashboard-view .followup-tab-btn[aria-pressed=true]{background:var(--lumi-accent)!important;color:var(--lumi-accent-fg)!important}
+#dashboard-view .followup-tab-btn[aria-pressed=false]{background:transparent!important;color:var(--lumi-main-text)!important}
+.v2 .go{font-weight:650;text-align:left;font-size:.84rem;padding:6px 0}
+.v2 .vrow{display:grid;grid-template-columns:minmax(0,1fr) auto;text-align:left;align-items:center;gap:12px;border-top:1px solid var(--lumi-border);padding:12px 0 4px}
+.vrow:hover,.v2 .plain:hover,.metrics button:hover{background:color-mix(in srgb,currentColor 6%,transparent)}
+.clock2{font-variant-numeric:tabular-nums;margin-right:12px}
+.cut{display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;margin-top:5px}
+.meter{justify-content:center;gap:24px;padding:10px 0}
+.meter>div:first-child{background:conic-gradient(var(--lumi-accent) var(--p),var(--lumi-border) 0);border-radius:100%;padding:11px}
+.meter b{display:grid;place-items:center;width:105px;height:105px;border-radius:100%;background:var(--lumi-card-bg);font-size:1.65rem}
+.meter strong{font-size:1.4rem}.metrics{border-top:1px solid var(--lumi-border);padding-top:12px}.metrics button{padding:6px}
+.bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));height:168px;border-bottom:1px solid var(--lumi-border)}
+.bars span{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding-bottom:8px;text-align:center;align-items:center;font-size:.74rem;font-variant-numeric:tabular-nums}
+.bars i{width:55%;max-width:36px;border-radius:4px 4px 0 0;background:var(--lumi-accent);opacity:.6}.bars span:last-child i{opacity:1}
+.track,.track i{display:block;border-radius:5px;background:var(--lumi-border);height:7px}.track i{background:var(--lumi-accent)}
+#sheet2{width:min(560px,94vw);margin:auto;padding:24px;border-radius:18px;background:var(--lumi-card-bg);max-height:90dvh;border:1px solid var(--lumi-border);color:var(--lumi-main-text)}
+#sheet2::backdrop{background:#08090b80}#sheet2[open]{animation:rise2 .2s ease}
+.profile2 :is(input,textarea,select){display:block;width:100%;margin-top:5px;font-weight:400}
+#sync2{font-size:.78rem;padding:5px 10px;margin:0 0 14px;color:var(--lumi-main-text)}
+#sync2:before{content:'';display:inline-block;width:7px;height:7px;background:#929292;border-radius:100%;margin-right:7px}
+#sync2[data-state=ok]:before{background:#179673}#sync2[data-state=warn]:before{background:#dd802a}#sync2[data-state=busy]:before{animation:blink2 .55s infinite alternate}
+@keyframes blink2{to{opacity:.25}}
+#toast2{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#222;color:white;border-radius:10px;padding:11px 18px;z-index:99999;width:max-content;max-width:90vw}
+#cues2{padding:12px;background:var(--lumi-main-bg);border-radius:10px;font-size:.86rem}#cues2 p{margin-top:5px}
+#wave2{width:100%;height:54px}mark{background:#f9dfaa;color:#603602;padding:1px 3px;border-radius:3px}
+#dashboard-view .directory li header button{font-size:1rem;background:none;color:inherit;border:0;padding:0;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+#dashboard-view .directory li,#dashboard-view .directory dd{min-width:0;overflow-wrap:anywhere}
+#dashboard-view #section-logs:not(.hidden){grid-template-rows:auto auto 1fr}
+#dashboard-view #section-logs .log-filter-btn,#dashboard-view .followup-tab-btn{font-size:.82rem;padding:8px 10px}
+#logs2{gap:10px}#logs2 .vbox{padding:16px}#logs2 details{cursor:pointer}
+#dashboard-view #section-logs .grid>*{min-width:0}
+#report-text-preview{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit}
+#dashboard-view #section-followups>div{flex-wrap:wrap}#dashboard-view #section-followups>div>div{flex-wrap:wrap}
+#lumi-cloud-off[hidden],#lumi-cloud-connect[hidden],#lumi-cloud-undo[hidden],#wave2[hidden],#cues2[hidden],#toast2[hidden]{display:none!important}
+@container desk (max-width:740px){.vgrid{grid-template-columns:minmax(0,1fr)}.v2 .plain,.v2 .action{padding:8px 10px}.vbox{gap:10px}.v2 h1{font-size:1.35rem}#dashboard-view #section-logs:not(.hidden){display:flex;flex-direction:column}#section-logs>div{width:100%}#dashboard-view #followup-cards-grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){#dashboard-view main>div:not(.hidden),#sheet2[open],#sync2:before{animation:none!important}}
+#dashboard-view .hidden:not(.sm\:inline-flex):not(.md\:inline),#settings-modal .hidden,body>div.hidden{display:none!important}
+#schedule-days-group .day-chip.active{background:var(--lumi-accent)!important;color:var(--lumi-accent-fg)!important}
+#schedule-days-group .day-chip:not(.active){background:var(--lumi-card-bg)!important;color:var(--lumi-main-text)!important}
+#lumi-cloud-panel[open]>summary{margin-bottom:10px}
+#dashboard-view main #section-dashboard .v2 h2,#dashboard-view main #section-reports .v2 h2,#dashboard-view main #section-logs .v2 h2,#dashboard-view main .v2.vbox h2{font-size:1.08rem;letter-spacing:-.03em}
+#dashboard-view .v2 h1{font-size:1.68rem}
+#dashboard-view .menu-btn[data-count]:not([data-count=""])::after{content:attr(data-count);display:inline-grid;place-items:center;font-size:11px;line-height:17px;min-width:17px;border-radius:12px;background:#f8d8d5;color:#842a25}
+#dashboard-view:is(.device-mode-tablet-portrait,.device-mode-mobile-portrait) .menu-btn[data-count]:not([data-count=""])::after{position:absolute;top:2px;right:12%}
+#dashboard-view .menu-btn{position:relative}
+[id^=dev-btn-].bg-white{color:#202020}
+#dashboard-view #top-header i[data-lucide=settings]::before{content:"⚙";font-style:normal}
+#settings-modal #lumi-cloud-ok{width:16px!important;height:16px!important;display:inline-block;vertical-align:middle}
+body.theme-dark #settings-modal>div,body.theme-dark #input-modal>div,body.theme-dark #manage-modal>div,body.theme-dark #info-modal>div,body.theme-dark #settings-modal .lumi-stagger-item{background:var(--lumi-card-bg)!important;color:var(--lumi-main-text)!important;border-color:var(--lumi-border)!important}
+#dashboard-view #section-dashboard .vbox{align-content:start}
+#dashboard-view .v2 h2 em{font-size:.82rem}
+#dashboard-view .v2 .bars b{font-size:.83rem}
+#dashboard-view #section-logs #logs2{max-height:none}
+@container desk (min-width:850px){#dashboard-view #section-logs:not(.hidden){grid-template-columns:minmax(325px,1fr) minmax(0,1.4fr)}}
+body.theme-dark #dashboard-view #main-container main :is(input:not([type=checkbox]),select,textarea),body.theme-dark #settings-modal input:not([type=checkbox]),body.theme-dark #sheet2 :is(input,select,textarea){background-color:#404040!important;color:#f2f2f2!important;border-color:#747474!important}
+body.theme-dark #dashboard-view #section-logs :is(.log-filter-btn[aria-pressed=false],#logs2 .plain){background:#505050!important;color:#f4f4f4!important}
+body.theme-dark #dashboard-view .vbox mark{color:#533500!important}
+#dashboard-view .vbox .cut{min-width:0}
+@container desk (max-width:420px){.meter{gap:12px}.meter b{width:86px;height:86px}.meter strong{font-size:1.18rem}}
+</style></head>
 <body class="bg-gradient-mint min-h-screen text-gray-800">
 
     <!-- 1. 랜딩 페이지 뷰 (원본 그대로 유지) -->
@@ -1088,7 +1406,7 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
                     <span class="w-2 h-2 rounded-full bg-[#17181A]"></span>
                     <span>루미 업무 수첩</span>
                 </div>
-                <h2 class="text-2xl font-bold text-[#17181A]">담당자 로그인</h2>
+<h2 class="text-2xl font-bold">담당자 프로필</h2>
                 <p class="text-xs text-[#666B72] mt-1.5 leading-relaxed">
                     성함이나 아이디를 입력하시면 바로 시작할 수 있습니다.<br/>
                     같은 이름으로 다시 들어오시면 보시던 화면과 기록이 그대로 이어집니다.
@@ -1101,10 +1419,10 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
                     <input id="login-id-input" type="text" required placeholder="예: 김복지" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D5D7DA] bg-[#FFFFFF] focus:bg-white focus:outline-none focus:border-[#17181A] transition">
                 </div>
 
-                <div>
-                    <label class="block font-semibold text-[#242629] mb-1.5">비밀번호</label>
-                    <input id="login-pw-input" type="password" required placeholder="비밀번호 입력" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D5D7DA] bg-[#FFFFFF] focus:bg-white focus:outline-none focus:border-[#17181A] transition">
-                </div>
+<input type="hidden" id="login-pw-input"><p class="text-xs">이름은 이 기기의 프로필을 구분합니다. 클라우드는 설정에서 시연 계정으로 연결하세요.</p>
+
+
+
 
                 <!-- 최근 로그인 계정 빠른 선택 영역 -->
                 <div id="recent-accounts-box" class="hidden pt-1">
@@ -1280,7 +1598,7 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
                     <div class="relative group flex items-center justify-center">
                         <span id="db-status-dot" class="w-3 h-3 rounded-full bg-amber-500 cursor-pointer ring-4 ring-amber-500/20 transition-all"></span>
                         <div id="db-status-tooltip" class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute bottom-full right-0 mb-2 px-2.5 py-1.5 rounded-lg bg-gray-900 text-white text-[11px] font-medium whitespace-nowrap shadow-lg z-40">
-                            브라우저 자동 저장 · 설정에서 Supabase 백업
+                            설정에서 자동 동기화 연결
                         </div>
                     </div>
                 </div>
@@ -1359,84 +1677,84 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
                 <main class="flex-1 overflow-y-auto p-8">
 
                     <!-- 탭 1: 홈페이지 (메인 대시보드) -->
-                    <div id="section-dashboard" class="space-y-8">
-                        <h1 class="work-title">오늘의 업무</h1>
-                        <div class="summary-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                            <div class="card p-6 rounded-2xl border border-[#DEDFE2] bg-white/80 shadow-sm transition-theme">
-                                <div class="flex justify-between items-start mb-4">
-                                    <span class="text-base font-medium opacity-80">관리 대상자</span>
-                                    <div class="p-2 rounded-lg bg-amber-100 text-amber-700">
-                                        <i data-lucide="calendar-clock" class="w-5 h-5"></i>
-                                    </div>
-                                </div>
-                                <div class="text-3xl font-bold" id="stat-total-targets">4명</div>
-                                <div class="text-sm opacity-65 mt-2">현재 관리 중인 명단</div>
-                            </div>
+<button id="sync2" onclick="openSync()" aria-live="polite">브라우저 저장</button><div id="section-dashboard"></div>
 
-                            <div class="card p-6 rounded-2xl border border-[#DEDFE2] bg-white/80 shadow-sm transition-theme">
-                                <div class="flex justify-between items-start mb-4">
-                                    <span class="text-base font-medium opacity-80">통화 기록 완료</span>
-                                    <div class="p-2 rounded-lg bg-emerald-100 text-emerald-700">
-                                        <i data-lucide="check-circle-2" class="w-5 h-5"></i>
-                                    </div>
-                                </div>
-                                <div class="text-3xl font-bold" id="stat-total-logs">4건</div>
-                                <div class="text-sm text-emerald-600 font-medium mt-2">오늘 기록된 안부 건수</div>
-                            </div>
 
-                            <div class="card p-6 rounded-2xl border border-[#DEDFE2] bg-white/80 shadow-sm transition-theme">
-                                <div class="flex justify-between items-start mb-4">
-                                    <span class="text-base font-medium opacity-80">다시 살펴볼 분</span>
-                                    <div class="p-2 rounded-lg bg-rose-100 text-rose-700">
-                                        <i data-lucide="alert-circle" class="w-5 h-5"></i>
-                                    </div>
-                                </div>
-                                <div class="text-3xl font-bold text-rose-600" id="stat-need-followup">3건</div>
-                                <div class="text-sm opacity-65 mt-2">미응답 및 도움 요청 건</div>
-                            </div>
 
-                            <div class="card p-6 rounded-2xl border border-[#DEDFE2] bg-white/80 shadow-sm transition-theme">
-                                <div class="flex justify-between items-start mb-4">
-                                    <span class="text-base font-medium opacity-80">확인 마친 건수</span>
-                                    <div class="p-2 rounded-lg bg-blue-100 text-blue-700">
-                                        <i data-lucide="check-check" class="w-5 h-5"></i>
-                                    </div>
-                                </div>
-                                <div class="text-3xl font-bold" id="stat-completed">1건</div>
-                                <div class="text-sm opacity-65 mt-2">특이사항 없거나 조치 완료</div>
-                            </div>
-                        </div>
 
-                        <div class="card rounded-2xl border border-[#DEDFE2] bg-white/80 shadow-sm overflow-hidden transition-theme">
-                            <div class="px-6 py-5 border-b border-[#DEDFE2] flex items-center justify-between">
-                                <div>
-                                    <h2 class="text-xl font-bold">오늘의 안부 확인 현황</h2>
-                                    <p class="text-sm opacity-65 mt-0.5">통화가 연결되지 않거나 도움이 필요한 어르신은 후속 조치 탭에 따로 모아둡니다.</p>
-                                </div>
-                                <button onclick="openInputModal()" class="accent-btn px-4 py-2 rounded-xl bg-[#17181A] text-white text-sm font-bold hover:opacity-90 transition flex items-center gap-2">
-                                    <i data-lucide="plus" class="w-4 h-4"></i>
-                                    결과 입력하기
-                                </button>
-                            </div>
-                            
-                            <div class="overflow-x-auto">
-                                <table class="w-full text-left border-collapse">
-                                    <thead>
-                                        <tr class="border-b border-[#DEDFE2] text-sm uppercase opacity-70 bg-black/5">
-                                            <th class="py-3.5 px-6 whitespace-nowrap">관리번호</th>
-                                            <th class="py-3.5 px-6 whitespace-nowrap">대상자</th>
-                                            <th class="py-3.5 px-6 whitespace-nowrap">안부 결과</th>
-                                            <th class="py-3.5 px-6">확인 메모</th>
-                                            <th class="py-3.5 px-6 whitespace-nowrap">기록자</th>
-                                            <th class="py-3.5 px-6 whitespace-nowrap">후속 상태</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="logs-table-body" class="divide-y divide-[#DEE0E2] text-base">
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
                     <!-- 탭 2: 인원 관리 -->
                     <div id="section-targets" class="hidden space-y-6">
@@ -1445,7 +1763,7 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
                                 <div class="flex items-center gap-2.5">
                                     <h2 class="text-2xl font-bold">인원 관리</h2>
                                     <span id="targets-autosave-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">
-                                        자동 저장됨
+                                        기기 자동 저장
                                     </span>
                                 </div>
                                 <p class="text-sm opacity-70 mt-1">안부 확인 대상자 명단과 정기 연락 일정을 관리합니다.</p>
@@ -1473,7 +1791,7 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
                                 <div class="flex items-center gap-2.5">
                                     <h2 class="text-2xl font-bold">안부 확인 기록</h2>
                                     <span id="logs-autosave-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                        자동 저장됨
+                                        기기 자동 저장
                                     </span>
                                 </div>
                                 <p class="text-sm opacity-70 mt-0.5">녹취 분석 또는 직접 입력으로 안부 기록을 추가·수정·삭제합니다.</p>
@@ -1513,14 +1831,14 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
     <audio id="voice-playback" controls hidden></audio>
     <div class="voice-actions">
         <select aria-label="예시 대화 선택" id="voice-sample">
-            <option value="">예시 대화 선택</option>
+            <option value="">예시 대화 선택</option><option>식사 지원</option><option>방문 요청</option><option>외출 후 귀가</option><option>통신 장애</option>
             <option>응답 완료</option><option>미응답</option>
             <option>도움 요청</option><option>연결 오류</option>
         </select>
         <button type="button" id="voice-analyze" onclick="processVoiceTranscriptAuto()">다시 분석</button>
         <button type="button" onclick="resetVoice()">초기화</button>
     </div>
-    <p role="status" id="voice-feedback"></p>
+    <canvas hidden id="wave2" width="512" height="80" aria-label="녹음 음성 파형"></canvas><p role="status" id="voice-feedback"></p><div hidden id="cues2"></div>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                                 <div>
@@ -1560,24 +1878,24 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
                             <span id="logs-total-count" class="text-sm opacity-75 font-bold">총 0건</span>
                         </div>
 
-                        <div class="card rounded-2xl border border-[#DEDFE2] bg-white/90 shadow-sm overflow-hidden transition-theme">
-                            <div class="overflow-x-auto">
-                                <table class="w-full text-left border-collapse">
-                                    <thead>
-                                        <tr class="border-b border-[#DEDFE2] text-xs font-bold uppercase opacity-75 bg-black/5">
-                                            <th class="py-3.5 px-5 whitespace-nowrap">대상자</th>
-                                            <th class="py-3.5 px-5 whitespace-nowrap">안부 결과</th>
-                                            <th class="py-3.5 px-5">요약 내용</th>
-                                            <th class="py-3.5 px-5 whitespace-nowrap">처리 상태</th>
-                                            <th class="py-3.5 px-5 text-right whitespace-nowrap">관리</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="all-logs-table-body" class="divide-y divide-[#DEE0E2] text-sm">
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
+<div id="logs2" class="v2"></div></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
                     <!-- 탭 4: 후속 조치 관리 -->
                     <div id="section-followups" class="hidden space-y-6">
@@ -1609,36 +1927,36 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
                     </div>
 
                     <!-- 탭 5: 요약 보고 -->
-                    <div id="section-reports" class="hidden space-y-6">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                            <div>
-                                <h2 class="text-2xl font-bold">일일 안부 확인 정리</h2>
-                                <p class="text-sm opacity-65 mt-1">오늘 기록한 안부 내역을 기관 보고 양식에 맞춰 정리했습니다.</p>
-                            </div>
-                            <button onclick="copyReportSummary()" class="accent-btn px-4 py-2 rounded-xl bg-[#17181A] text-white text-sm font-bold hover:opacity-90 transition flex items-center gap-2 self-start">
-                                <i data-lucide="copy" class="w-4 h-4"></i>
-                                보고서 텍스트 복사
-                            </button>
-                        </div>
+<div id="section-reports" class="hidden"></div>
 
-                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                            <div class="card p-6 rounded-2xl border border-[#DEDFE2] bg-white/80 shadow-sm space-y-5 transition-theme">
-                                <h3 class="font-bold text-base">연락 결과 유형별 분포</h3>
-                                <div id="report-bars-container" class="space-y-4">
-                                </div>
-                            </div>
 
-                            <div class="card p-6 rounded-2xl border border-[#DEDFE2] bg-white/80 shadow-sm flex flex-col justify-between transition-theme">
-                                <div>
-                                    <div class="flex items-center justify-between mb-4">
-                                        <h3 class="font-bold text-base">일일 업무 보고 초안</h3>
-                                        <span class="text-xs opacity-60">자동 생성됨</span>
-                                    </div>
-                                    <pre id="report-text-preview" class="p-4 rounded-xl bg-black/5 text-xs leading-relaxed whitespace-pre-wrap font-sans"></pre>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
                 </main>
             </div>
@@ -1651,7 +1969,7 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
     <!-- ========================================== -->
 
     <!-- 안부 확인 기록 추가 / 수정 모달 -->
-    <div id="input-modal" class="hidden fixed inset-0 bg-black/45 flex items-center justify-center z-50 p-4">
+    <div id="toast2" role="status" hidden></div><dialog id="sheet2"></dialog><div id="input-modal" class="hidden fixed inset-0 bg-black/45 flex items-center justify-center z-50 p-4">
         <div class="bg-white text-gray-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-gray-200 max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center pb-3.5 border-b border-gray-100">
                 <h3 id="input-modal-title" class="text-lg font-bold flex items-center gap-2">
@@ -1795,20 +2113,20 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
                         <button type="button" onclick="toggleScheduleDay(this, '일')" data-day="일" class="day-chip flex-1 py-1.5 rounded-lg text-xs font-bold border border-gray-200 bg-white text-gray-600 hover:bg-gray-50 transition">일</button>
                     </div>
 
-                    <div class="ios-wheel-container grid grid-cols-3">
-                        <div class="ios-wheel-highlight"></div>
-                        <div class="ios-wheel-fade-top"></div>
-                        <div class="ios-wheel-fade-bottom"></div>
+<label>연락 시각 <input id="time2" type="time" class="rounded-lg border p-2" value="10:00" onchange="scheduleForm()"></label>
 
-                        <div id="wheel-ampm" class="ios-wheel-col" onscroll="handleWheelScroll('ampm')">
-                            <div class="ios-wheel-item active" data-val="오전" onclick="scrollWheelToValue('ampm', '오전')">오전</div>
-                            <div class="ios-wheel-item" data-val="오후" onclick="scrollWheelToValue('ampm', '오후')">오후</div>
-                        </div>
 
-                        <div id="wheel-hour" class="ios-wheel-col" onscroll="handleWheelScroll('hour')"></div>
 
-                        <div id="wheel-minute" class="ios-wheel-col" onscroll="handleWheelScroll('minute')"></div>
-                    </div>
+
+
+
+
+
+
+
+
+
+
                     <input id="new-target-schedule" type="hidden" value="매주 월·수·금 오전 10:00">
                 </div>
 
@@ -1849,19 +2167,26 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
 
             <div class="flex-1 overflow-y-auto px-6 py-5">
                 <div id="settings-view-menu" class="space-y-3">
-<details class="rounded-xl border p-4 text-sm" style="color:var(--lumi-main-text);border-color:var(--lumi-border)">
-<summary style="cursor:pointer;font-weight:700">Supabase 백업</summary>
-<div class="mt-3 space-y-3">
-<p class="text-xs leading-relaxed">현재 루미 프로필의 명단과 통화 기록을 저장합니다. 녹취 텍스트와 요약, 후속 상태가 포함되며 녹음 파일은 제외됩니다. 변경 후 다시 저장하세요.</p>
-<input id="lumi-cloud-email" class="w-full rounded-lg border p-2" type="email" placeholder="Supabase Auth 시연 계정 이메일" aria-label="시연 계정 이메일" autocomplete="off">
-<input id="lumi-cloud-password" class="w-full rounded-lg border p-2" type="password" placeholder="시연 계정 비밀번호" aria-label="시연 계정 비밀번호" autocomplete="off">
-<label class="block text-xs"><input type="checkbox" id="lumi-cloud-ok"> 가상 데이터만 사용합니다.</label>
-<fieldset id="lumi-cloud-buttons" class="grid grid-cols-2 gap-2">
-<button class="rounded-lg p-2 font-bold" style="background:var(--lumi-main-text);color:var(--lumi-card-bg)" type="button" onclick="cloudRun(true)">백업 저장</button>
-<button class="rounded-lg border p-2 font-bold" type="button" onclick="cloudRun(false)">불러오기</button>
-</fieldset>
-<p class="text-xs leading-relaxed" role="status" id="lumi-cloud-msg">브라우저 자동 저장 · 클라우드 수동 백업</p>
-</div></details>
+<details class="v2 vbox" id="lumi-cloud-panel"><summary style="font-weight:bold;cursor:pointer">Supabase 백업 · 자동 동기화</summary>
+<p style="margin:10px 0" role="status" id="lumi-cloud-msg"></p>
+<div id="lumi-cloud-connect" class="profile2"><small>현재 프로필의 명단, 보호자 연락처, 메모, 녹취 텍스트와 삭제함까지 동기화합니다. 녹음 파일은 제외합니다. 이 기기에 인증 세션이 유지됩니다.</small>
+<input id="lumi-cloud-email" autocomplete="off" placeholder="시연 계정 이메일" type="email"><input id="lumi-cloud-password" autocomplete="off" placeholder="시연 계정 비밀번호" type="password">
+<label><input type="checkbox" id="lumi-cloud-ok"> 가상 데이터만 사용하며 이 기기에서 자동 동기화합니다.</label>
+<button class="action" id="lumi-cloud-start" onclick="connect2()">연결하고 자동 동기화</button></div>
+<div class="profile2" id="lumi-cloud-off" hidden><small>기록이 다르면 기준으로 삼을 쪽을 선택하세요. 불러오기는 현재 명단과 통화 기록을 교체합니다.</small><button class="action" onclick="exchange('push')">이 기기 → 클라우드 저장</button><button class="plain" onclick="exchange('pull')">클라우드 → 이 기기 불러오기</button><button class="plain" onclick="cloudReset(true)">자동 연결 해제</button></div>
+<button class="plain" id="lumi-cloud-undo" hidden onclick="undo2()">불러오기 전 상태 복원</button></details>
+
+
+
+
+
+
+
+
+
+
+
+
                     <button style="--stagger-idx: 0" onclick="showSettingsSubView('theme')" class="lumi-stagger-item w-full flex items-center justify-between p-4 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-gray-50 transition text-left">
                         <div class="flex items-center gap-3">
                             <div class="p-2 rounded-lg bg-amber-50 text-amber-600">
@@ -2278,87 +2603,209 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
         // ============================================================
         const SUPABASE_URL = 'https://vjfxmorygeflqvkuwtkl.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_bQUGUnAEmtsGAEQ6-vILDQ_YJW9GH91';
+const cloudEl=k=>document.getElementById('lumi-cloud-'+k);
+let channel=null;
+const profileKey=()=> 'lumi2-sync:'+currentUserId;
+const cacheKey=()=> 'lumi-before-restore:'+currentUserId;
+function snap(){return {targets:currentTargets,contact_logs:[...currentLogs,...deletedFollowupLogs]}}
+function canonical(data){return JSON.stringify(data,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(key=>[key,v[key]])):v)}
+function signature(data){let a=1,b=7;for(let c of canonical(data)){a=Math.imul(a^c.charCodeAt(0),16777619);b=Math.imul(b+c.charCodeAt(0),31)}return a+':'+b}
+function syncStatus(s,kind='idle'){
+ el('sync2').textContent=s;el('sync2').dataset.state=kind;
+ cloudEl('msg').textContent=s;el('db-status-tooltip').textContent=s;
+ el('db-status-dot').style.background=kind==='ok'?'#16846a':kind==='warn'?'#cb7029':'#888';
+ el('sync2').setAttribute('aria-busy',String(kind==='busy'));
+ cloudEl('off').hidden=!channel;cloudEl('connect').hidden=!!channel;
+ cloudEl('undo').hidden=!currentUserId||!localStorage.getItem(cacheKey());
+}
+function cloudReset(clear=false){
+ let c=channel;channel=null;
+ if(c){clearTimeout(c.timer);c.client?.auth.stopAutoRefresh();if(clear&&c.client)c.client.auth.signOut({scope:'local'}).catch(()=>{})}
+ if(clear&&currentUserId)localStorage.removeItem(profileKey());
+ cloudEl('password').value='';cloudEl('email').value='';cloudEl('ok').checked=false;
+ cloudEl('start').disabled=false;syncStatus('브라우저 저장')
+}
+function schedule2(ms=550){
+ let c=channel;if(!c?.uid||c.conflict)return;
+ clearTimeout(c.timer);c.timer=setTimeout(()=>{if(channel===c)exchange()},ms)
+}
+function changed2(){
+ const c=channel;
+ if(!c?.uid||c.applying||c.conflict)return;
+ if(signature(snap())!==c.base){syncStatus(navigator.onLine?'동기화 대기':'오프라인 · 저장 대기','warn');schedule2()}
+}
+async function connect2(auto=false){
+ if(!currentUserId||channel)return;
+ let saved=JSON.parse(localStorage.getItem(profileKey())||'null');
+ if(auto&&!saved)return;if(auto&&!navigator.onLine)return syncStatus('오프라인 · 브라우저 저장','warn');
+ if(!window.supabase)return syncStatus('연결 불가 · 브라우저 저장','warn');
+ let email=cloudEl('email').value.trim(),password=cloudEl('password').value;
+ if(!auto&&(!email||!password||!cloudEl('ok').checked))return syncStatus('시연 계정 및 가상 데이터 확인 필요','warn');
+ cloudEl('password').value='';cloudEl('start').disabled=true;
+ let c=channel={profile:currentUserId};
+ syncStatus('인증 중…','busy');
+ try{
+  c.client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{storageKey:'lumi2-session-'+encodeURIComponent(c.profile),detectSessionInUrl:false,persistSession:true,autoRefreshToken:true}});
+  let r=auto?await c.client.auth.getSession():await c.client.auth.signInWithPassword({email,password});
+  if(c!==channel)return;
+  if(r.error||!r.data.session)throw Error();
+  c.uid=r.data.session.user.id;
+  if(auto&&saved.uid!==c.uid)throw Error();
+  if(saved?.uid===c.uid){c.base=saved.base;c.version=saved.version}
+  c.first=true;
+  await exchange()
+ }catch{if(channel===c){cloudReset();syncStatus('인증 확인 필요 · 설정에서 재연결','warn')}}
+}
+function valid2(d){
+ if(!Array.isArray(d.targets)||!Array.isArray(d.contact_logs))return false;
+ const simple=x=>x&&typeof x==='object'&&Object.values(x).every(v=>v==null||['string','number','boolean'].includes(typeof v));
+ return d.targets.every(t=>simple(t)&&typeof t.target_id==='string'&&typeof t.name==='string'&&(!t.phone||typeof t.phone==='string')&&(!t.address||typeof t.address==='string')&&(!t.contact_schedule||typeof t.contact_schedule==='string'))&&
+ d.contact_logs.every(l=>simple(l)&&typeof l.target_name==='string'&&typeof l.memo==='string'&&statuses.includes(l.result_status)&&[l.contact_time,l.completed_at].every(d=>!d||Number.isFinite(Date.parse(d))))
+}
+function busyDraft(){return recorder||acquiring||audioClip||transcriptBox.value||memoBox.value||el('sheet2').open||['input-modal','manage-modal'].some(k=>!el(k).classList.contains('hidden'))}
+function install2(d){
+ if(!valid2(d)||busyDraft())return false;
+ let old=snap();localStorage.setItem(cacheKey(),JSON.stringify(old));
+ function put(v){currentTargets=v.targets;currentLogs=v.contact_logs.filter(l=>!l.deleted_at);deletedFollowupLogs=v.contact_logs.filter(l=>l.deleted_at)}
+ if(channel)channel.applying=true;
+ try{put(d);persistAccountState()}catch(e){put(old);throw e}finally{if(channel)channel.applying=false}
+ person.value='';renderAllSections();return true
+}
+function undo2(){
+ const d=JSON.parse(localStorage.getItem(cacheKey())||'null');
+ if(!d||!confirm('이 브라우저에서 이전 상태를 복원할까요? 자동 연결은 해제됩니다.'))return;
+ if(channel?.working)return notice('동기화가 끝난 뒤 시도하세요.');
+ cloudReset(true);if(install2(d))notice('이전 기록 복원 완료');else notice('작성 중인 입력을 먼저 마무리하세요.')
+}
+async function exchange(mode='auto'){
+ const c=channel;
+ if(!c?.uid)return syncStatus('먼저 시연 계정을 연결하세요.','warn');
+ if(c.working)return;
+ if(c.conflict&&mode==='auto')return;
+ if(!navigator.onLine){syncStatus('오프라인 · 브라우저 저장','warn');return}
+ c.working=true;clearTimeout(c.timer);syncStatus('동기화 중…','busy');
+ try{
+ const table=()=>c.client.from('lumi_backups'),where=q=>q.eq('owner_id',c.uid).eq('profile_id',c.profile);
+ const res=await where(table().select('targets,contact_logs,saved_at')).maybeSingle();
+ if(channel!==c)return;
+ if(res.error)throw res.error;
+ const remote=res.data,ver=remote?.saved_at,local=snap(),hash=signature(local),other=remote?signature(remote):null;
+ function conflict(msg){c.conflict=true;syncStatus(msg,'warn')}
+ function done(version,base){
+  c.first=false;c.conflict=false;c.version=version;c.base=base;
+  localStorage.setItem(profileKey(),JSON.stringify({uid:c.uid,version,base}));
+  syncStatus('동기화 완료 · '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}),'ok');
+  if(signature(snap())!==base)changed2()
+ }
+ if(remote&&!valid2(remote))return conflict('백업 형식 확인 필요 · 덮어쓰기 중지');
+ if(remote&&hash===other){done(ver,hash);if(mode!=='auto')notice('클라우드와 같은 기록이에요.');return}
+ if(mode==='pull'||(mode==='auto'&&remote&&((c.base===hash&&c.version!==ver)||(!c.base&&local.contact_logs.length===4&&local.contact_logs.every(x=>x.demo)&&canonical(local.targets)===canonical(DEFAULT_TARGETS))))){
+   if(!remote)return conflict('백업 없음 · 저장을 선택하세요.');
+   if((mode==='pull'||!c.base)&&!confirm('클라우드의 대상자 '+remote.targets.length+'명과 기록 '+remote.contact_logs.length+'건으로 이 기기 내용을 교체할까요?'))return conflict('선택 대기 · 설정에서 다시 시도');
+   if(!install2(remote))return conflict('작성 완료 후 불러오기 선택');
+   done(ver,signature(snap()));notice('클라우드 기록을 불러왔어요.');return
+ }
+ if(mode==='auto'&&((remote&&c.version!==ver)||(!remote&&c.version)))return conflict('기록 차이 · 설정에서 저장 또는 불러오기 선택');
+ if(mode==='push'&&remote&&!confirm('클라우드의 이전 백업을 현재 명단과 기록으로 교체할까요?'))return conflict('선택 대기 · 설정에서 다시 시도');
+ const value={...local,saved_at:new Date(Math.max(Date.now(),(Date.parse(ver)||0)+1)).toISOString()};
+ let q=remote?where(table().update(value)).eq('saved_at',ver):table().insert({...value,profile_id:c.profile,owner_id:c.uid});
+ const written=await q.select('saved_at').maybeSingle();
+ if(channel!==c)return;
+ if(written.error?.code==='23505'||(!written.error&&!written.data))return conflict('다른 기기에서 변경됨 · 설정에서 확인');
+ if(written.error)throw written.error;
+ const initial=c.first;done(written.data.saved_at,hash);if(mode!=='auto'||initial)notice('Supabase에 저장했어요.')
+ }catch(err){
+ if(channel!==c)return;
+ if(err.code==='42501'||err.code==='PGRST301'){cloudReset();syncStatus('권한 확인 · 계정 재연결','warn');return}
+ syncStatus('연결 대기 · 브라우저 저장','warn');if(!c.conflict)schedule2(15000)
+ }finally{c.working=false}
+}
+window.addEventListener('online',()=>{if(!channel)connect2(true);else schedule2(100)});
+window.addEventListener('offline',()=>{if(channel&&!channel.conflict)syncStatus('오프라인 · 브라우저 저장','warn')});
+window.addEventListener('focus',()=>{if(channel&&!busyDraft())schedule2(500)});
+function openSync(){openSettingsModal();cloudEl('panel').open=true}
 
-        const cloudEl = key=>document.getElementById('lumi-cloud-'+key);
-let cloudBusy=false,cloudEpoch=0;
-function cloudReset(){
-    cloudEpoch++;
-    cloudEl('password').value='';
-    cloudEl('email').value='';
-    cloudEl('ok').checked=false;
-    cloudEl('msg').textContent='이 브라우저에 자동 저장 중 · 클라우드는 수동 백업';
-}
-function cloudData(){
-    const fields=(items,keys)=>items.map(item=>Object.fromEntries(keys.split(' ').filter(k=>item[k]!=null).map(k=>[k,item[k]])));
-    return {targets:fields(currentTargets,'target_id name phone address contact_schedule manager_name status'),
-      contact_logs:fields(currentLogs,'log_id target_id target_name result_status transcript memo manager_name followup_status contact_time followup_memo completed_at deleted_at')};
-}
-function cloudValidate(d){
-    if(!d || !Array.isArray(d.targets)||!Array.isArray(d.contact_logs)||
-       !d.targets.every(t=>t && typeof t.name==='string' && typeof t.target_id==='string')||
-       !d.contact_logs.every(l=>l && Number.isSafeInteger(l.log_id)&& typeof l.target_name==='string' && typeof l.memo==='string' &&
-       ['응답 완료','미응답','연결 오류','도움 요청'].includes(l.result_status)) ||
-       [...d.targets,...d.contact_logs].some(row=>Object.entries(row).some(([k,v])=>k==='log_id'? !Number.isSafeInteger(v):typeof v!=='string'||/[<>"'\x60\\]/.test(v))))
-       throw Error('format');
-}
-async function cloudRun(save){
-    if(cloudBusy||!currentUserId)return;
-    const msg=t=>cloudEl('msg').textContent=t;
-    const profile=currentUserId,epoch=cloudEpoch;
-    const same=()=>epoch===cloudEpoch&&profile===currentUserId;
-    const email=cloudEl('email').value.trim(),password=cloudEl('password').value;
-    if(!window.supabase)return msg('Supabase 로드 실패 · 인터넷 연결을 확인하세요.');
-    if(!email||!password)return msg('Supabase Auth에 등록한 시연 계정 이메일과 비밀번호를 입력하세요.');
-    if(!cloudEl('ok').checked)return msg('가상 데이터 사용 안내를 확인하세요.');
-    const draft=()=>acquiring||recorder||audioClip||transcriptBox.value||memoBox.value;
-    if(!save&&draft())return msg('녹음과 작성 중인 기록을 먼저 저장하거나 초기화하세요.');
-    const data=cloudData();
-    const counts=d=>'대상자 '+d.targets.length+'명 · 안부 기록 '+d.contact_logs.length+'건';
-    if(save&&!confirm(counts(data)+'을 저장합니다. 같은 계정과 프로필의 이전 백업을 교체할까요?'))return;
-    cloudBusy=true;
-    cloudEl('buttons').disabled=true;
-    cloudEl('password').value='';
-    let client,phase='인증';
-    try{
-        if(save)cloudValidate(data);
-        msg('계정 확인 중…');
-        client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'lumi-manual-backup'}});
-        const login=await client.auth.signInWithPassword({email,password});
-        if(!same())return;
-        if(login.error||!login.data?.user)throw Error('auth');
-        phase='데이터';
-        const owner_id=login.data.user.id, profile_id=profile;
-        const table=client.from('lumi_backups');
-        msg(save?'백업 저장 중…':'백업 확인 중…');
-        const r=save ? await table.upsert({owner_id,profile_id,...data,saved_at:new Date().toISOString()},{onConflict:'owner_id,profile_id'}).select('targets,contact_logs,saved_at').single()
-          :await table.select('targets,contact_logs,saved_at').eq('owner_id',owner_id).eq('profile_id',profile_id).maybeSingle();
-        if(!same())return;
-        if(r.error)throw r.error;
-        if(!r.data)return msg('현재 루미 프로필에 저장된 백업이 없습니다.');
-        const d=r.data;
-        cloudValidate(d);
-        const summary=counts(d)+' · '+new Date(d.saved_at).toLocaleString('ko-KR');
-        if(save)return msg('Supabase 저장 확인 · '+summary);
-        if(draft()||JSON.stringify(data)!==JSON.stringify(cloudData()))return msg('작성 중인 변경이 있어 불러오기를 중단했습니다.');
-        if(!confirm(summary+'\n현재 명단과 기록을 교체할까요? 교체 전 상태는 이 브라우저에 한 벌 보관됩니다.'))return msg('불러오기 취소');
-        phase='로컬';
-        persistAccountState();
-        const key=STORAGE_PREFIX+profile;
-        localStorage.setItem('lumi-before-restore:'+profile,localStorage.getItem(key));
-        const old=[currentTargets,currentLogs,deletedTargetIds,deletedFollowupLogs];
-        try{
-            currentTargets=d.targets;currentLogs=d.contact_logs;deletedTargetIds=[];deletedFollowupLogs=[];
-            persistAccountState();
-        }catch(e){[currentTargets,currentLogs,deletedTargetIds,deletedFollowupLogs]=old;throw e;}
-        person.value='';renderAllSections();
-        msg('불러오기 완료 · '+summary);
-    }catch(e){
-        if(same())msg(e.message==='format'?'기록 형식 또는 특수문자(< > 따옴표 등)를 확인하세요.':phase==='인증'?'인증 실패 · Auth 사용자와 비밀번호, 인터넷 연결을 확인하세요.':phase==='로컬'?'브라우저 저장 공간을 확인하세요.':'Supabase 요청 실패 · setup.sql 실행 및 권한 확인 '+(e.code||''));
-    }finally{
-        cloudBusy=false;cloudEl('buttons').disabled=false;
-        if(client)client.auth.signOut({scope:'local'}).catch(()=>{});
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // ============================================================
         // 3. 기본 데이터 및 계정별 상태(localStorage) 관리 엔진
@@ -2413,11 +2860,11 @@ async function cloudRun(save){
             { target_id: '4', name: '대상자 D', phone: '010-7745-3910', address: '부산광역시 남구 유엔평화로 12, 304동 801호', contact_schedule: '매주 월·목 오후 14:00', manager_name: '김복지', status: '완료' }
         ];
 
-        function getTargetPhone(target, idx = 0) {
-            if (target && target.phone) return target.phone;
-            const numPart = String((target && target.target_id ? target.target_id.replace(/\D/g, '') : '') || (idx + 1)).padStart(4, '0');
-            return `010-4820-${numPart}`;
-        }
+function getTargetPhone(t){return t.phone||''}
+
+
+
+
 
         const STORAGE_PREFIX = 'lumi_account_state_';
         const ACTIVE_USER_KEY = 'lumi_active_user_id';
@@ -2467,7 +2914,7 @@ async function cloudRun(save){
                 savedAt: new Date().toISOString()
             };
             localStorage.setItem(STORAGE_PREFIX + currentUserId, JSON.stringify(stateObj));
-            localStorage.removeItem(PREFS_PREFIX + currentUserId);
+            localStorage.removeItem(PREFS_PREFIX + currentUserId);changed2();
         }
 
         function loadAccountState(userId) {
@@ -2510,7 +2957,7 @@ async function cloudRun(save){
                 btn.innerText = id;
                 btn.onclick = () => {
                     document.getElementById('login-id-input').value = id;
-                    document.getElementById('login-pw-input').value = '1234';
+
                 };
                 container.appendChild(btn);
             });
@@ -2543,7 +2990,7 @@ async function cloudRun(save){
                 person.value = '';
                 voice('browser').checked = false;
             }
-            currentUserId = userId;
+            currentUserId = userId;activeFollowupTab='pending';reportDay=day();period='일간';
             localStorage.setItem(ACTIVE_USER_KEY, userId);
             recordRecentAccount(userId);
 
@@ -2580,7 +3027,7 @@ async function cloudRun(save){
                     role: '안부 확인 전담 사회복지사',
                     org: '부산 남구 복지관'
                 };
-                currentLogs = JSON.parse(JSON.stringify(DEFAULT_LOGS));
+                currentLogs = JSON.parse(JSON.stringify(DEFAULT_LOGS)).map((l,i)=>({...l,contact_time:new Date(Date.now()-[0,1,3,5][i]*86400000).toISOString(),demo:true}));
                 currentTargets = JSON.parse(JSON.stringify(DEFAULT_TARGETS));
                 deletedTargetIds = [];
                 deletedFollowupLogs = [];
@@ -2600,10 +3047,10 @@ async function cloudRun(save){
             }
 
             persistAccountState();
-            fetchAllData();
+            fetchAllData();connect2(true);
         }
 
-        function logoutAccount() { cloudReset();
+        function logoutAccount() { cloudReset(true);
             resetVoice();
             persistAccountState();
             localStorage.removeItem(ACTIVE_USER_KEY);
@@ -2686,7 +3133,7 @@ async function cloudRun(save){
             else if (activeMenuName === 'reports') renderReportsSection();
         }
 
-        function renderAllSections() {
+        function renderAllSections() {const n=currentLogs.filter(pending).length;document.querySelectorAll('[data-menu=followups]').forEach(btn=>{btn.dataset.count=n||'';btn.title='미처리 '+n+'건'});
             renderActiveSection();
         }
 
@@ -2703,36 +3150,232 @@ async function cloudRun(save){
             return 'font-medium text-amber-700';
         }
 
-        function renderDashboardLogs() {
-            const tbody = document.getElementById('logs-table-body');
-            if (!tbody) return;
-            tbody.innerHTML = '';
+const el=id=>document.getElementById(id), esc=v=>escapeHtml(String(v??'')), statuses=['응답 완료','미응답','도움 요청','연결 오류'];
+const now=()=>new Date().toISOString(), day=(d=new Date())=>new Date(+new Date(d)+32400000).toISOString().slice(0,10), shift=(s,n)=>day(Date.parse(s)+86400000*n);
+const when=l=>l.contact_time||(Number(l.log_id)>1e12?new Date(+l.log_id).toISOString():'');
+function stamp(l){let s=when(l);return s?day(s)+' '+new Date(Date.parse(s)+32400000).toISOString().slice(11,16):'날짜 미상'}
+const pending=l=>l.result_status!=='응답 완료'&&l.followup_status!=='완료';
+const historyFor=t=>currentLogs.filter(l=>l.target_id===t.target_id).sort((a,b)=>when(b).localeCompare(when(a)));
+let toastId;
+function notice(text){let x=el('toast2');x.textContent=text;x.hidden=false;clearTimeout(toastId);toastId=setTimeout(()=>x.hidden=true,2700)}
+const blank=text=>'<p class="quiet">'+esc(text)+'</p>';
+function due(t,date){
+ const s=t.contact_schedule||'',d=new Date(date).getUTCDay(),m=s.match(/(?:오전|오후)?\s*(\d{1,2})(?::(\d{1,2})|시(?:\s*(\d+)분)?)/);
+ if(!m)return '';
+ let h=+m[1],mm=+(m[2]||m[3]||0);
+ if(/오후/.test(s)&&h<12)h+=12;if(/오전/.test(s)&&h===12)h=0;
+ if(h>23||mm>59)return '';
+ const fixed=s.match(/\d{4}-\d\d-\d\d/),days=s.replace(/요일|매주|매일|오전|오후|평일|주말/g,'').split(/\d/)[0].match(/[월화수목금토일]/g);
+ if(fixed?fixed[0]!==date:s.includes('평일')?d===0||d===6:s.includes('주말')?d>0&&d<6:!s.includes('매일')&&days&&!days.includes(DAYS_KO[d]))return '';
+ return [h,mm].map(v=>String(v).padStart(2,'0')).join(':')
+}
+function summary7(){
+ const date=day(),series=Array.from({length:7},(_,i)=>({date:shift(date,i-6),count:0})),seen=new Set();
+ for(const l of currentLogs){if(!when(l))continue;const k=day(when(l)),v=series.find(x=>x.date===k);if(v)v.count++;if(k===date)seen.add(l.target_id)}
+ const schedule=currentTargets.map((t,i)=>({t,i,time:due(t,date),done:seen.has(t.target_id)})).filter(x=>x.time).sort((a,b)=>a.time.localeCompare(b.time));
+ const done=schedule.filter(x=>x.done).length,total=schedule.length;
+ return {series,schedule,done,total,percent:total?Math.round(done*100/total):0}
+}
+function renderDashboardLogs(){
+ const {series,schedule,done,total,percent}=summary7(),peak=Math.max(1,...series.map(x=>x.count)),queue=currentLogs.filter(pending).sort((a,b)=>Number(b.result_status==='도움 요청')-Number(a.result_status==='도움 요청')),urgent=queue.filter(x=>x.result_status==='도움 요청');
+ const row=l=>`<button class="vrow" onclick="logDetail(${currentLogs.indexOf(l)})"><span><b>${esc(l.target_name)}</b><small>${l.demo?"예시 · ":""}${esc(stamp(l))} · ${esc(l.manager_name)}</small><span class="cut">${esc(l.memo)}</span></span>${getBadgeHtml(l.result_status)}</button>`;
+ el('section-dashboard').innerHTML=`<div class="v2">
+ <div class="vhead"><div><small>${day().replaceAll('-','.')} · ${esc(managerProfile.org)}</small><h1>오늘의 업무</h1></div><button class="action" onclick="selectMenu('logs')">＋ 안부 기록</button></div>
+ <div class="vgrid">
+ <section class="vbox"><h2>우선 확인 <em>도움 요청 ${urgent.length}건 · ${queue.length}건 미처리</em></h2>${queue.slice(0,3).map(row).join('')||blank('미처리 요청이 없어요.')}<button class="go" onclick="activeFollowupTab='pending';selectMenu('followups')">후속 조치 전체 보기 →</button></section>
+ <section class="vbox"><h2>정기 연락 진행률 <em>예정자 중 기록한 인원</em></h2>
+ <div class="meter"><div style="--p:${percent}%"><b>${total?percent+'%':'—'}</b></div><div><strong>${done} / ${total}명</strong><small>${total-done}명 연락 전</small></div></div>
+ <div class="metrics"><button onclick="selectMenu('targets')">관리 대상 <b>${currentTargets.length}명</b></button><button onclick="selectMenu('reports')">오늘 기록 <b>${series[6].count}건</b></button></div></section>
+ <section class="vbox"><h2>오늘의 연락 일정 <em>서울 기준</em></h2>
+ ${schedule.map(({t,i,time,done})=>`<button class="vrow" onclick="profile2(${i})"><span><b class="clock2">${time}</b> ${esc(t.name)}</span><small>${done?'기록 완료':'연락 전'}  ›</small></button>`).join('')||blank('오늘 예정된 정기 연락이 없어요.')}
+ <button class="go" onclick="selectMenu('targets')">대상자별 일정 관리 →</button></section>
+ <section class="vbox"><h2>최근 7일 통화 기록 <em>총 ${series.reduce((s,x)=>s+x.count,0)}건</em></h2><div class="bars">${series.map(x=>`<span><b>${x.count}</b><i style="height:${x.count*90/peak+2}px"></i>${x.date.slice(5).replace('-','/')}</span>`).join('')}</div><button class="go" onclick="period='주간';reportDay=day();selectMenu('reports')">주간 보고서 →</button></section></div>
+ <section class="vbox"><h2>최근 통화 <em>최근 5건</em></h2>${currentLogs.slice(0,5).map(row).join('')||blank('첫 안부 기록을 작성해 보세요.')}</section></div>`
+}
+function card(title,content){
+ const d=el('sheet2');d.innerHTML=`<div class="v2"><div class="vhead"><h2>${esc(title)}</h2><button class="plain" onclick="el('sheet2').close()">닫기</button></div>${content}</div>`;
+ if(!d.open)d.showModal();d.scrollTop=0
+}
+function profile2(i){
+ const t=currentTargets[i],logs=historyFor(t);
+ card(t.name+' · '+t.target_id,`<small>최근 연락 ${logs.length?stamp(logs[0]):'없음'}</small>
+ <form class="profile2" id="profileForm">${Object.entries({name:'이름',phone:'연락처',address:'주소',guardian:'보호자 연락처',contact_schedule:'정기 연락 일정',manager_name:'담당자',notes:'특이사항'}).map(([key,label])=>`<label>${label}<input name="${key}" maxlength="240" ${key==='name'?'required':''} value="${esc(t[key])}"></label>`).join('')}<small>일정 예시 · 매주 월·수·금 오전 09:30 / 매일 14:00</small><button class="action">변경 저장</button></form>
+ <h2>통화 이력 · ${logs.length}건</h2>${logs.map(l=>`<button class="vrow" onclick="logDetail(${currentLogs.indexOf(l)})"><span><small>${stamp(l)}</small>${esc(l.memo)}</span>${getBadgeHtml(l.result_status)}</button>`).join('')||blank('아직 기록이 없어요.')}`);
+ el('profileForm').onsubmit=e=>{e.preventDefault();const change=Object.fromEntries(new FormData(e.target));if(!change.name.trim())return;Object.assign(t,change);finish2('대상자 정보를 저장했어요.')}
+}
+function finish2(msg){persistAccountState();el('sheet2').close();renderAllSections();notice(msg)}
+function logDetail(i){
+ const l=currentLogs[i];if(!l)return;
+ card(l.target_name+' · '+stamp(l),`<form class="profile2" id="logForm"><label>녹취<textarea rows="6" id="editedRaw">${esc(l.transcript)}</textarea></label>
+ <button type="button" class="plain" onclick="const q=summarizeCall(el('editedRaw').value);el('editedMemo').value=q.summary;el('editedStatus').value=q.status">녹취 다시 분석</button>
+ <label>안부 결과<select required id="editedStatus"><option value="">직접 선택</option>${statuses.map(s=>`<option ${s===l.result_status?'selected':''}>${s}</option>`).join('')}</select></label>
+ <label>요약<textarea required id="editedMemo" rows="4">${esc(l.memo)}</textarea></label><label>후속 조치 메모<input id="actionNote" value="${esc(l.followup_memo)}"></label>
+ <button class="action">수정 저장</button></form>${pending(l)?`<button id="finishCase" form="logForm" class="plain">메모 저장 및 조치 완료</button>`:''}<small>${esc(l.manager_name)} · ${esc(l.followup_status)} ${l.completed_at?stamp({contact_time:l.completed_at}):''}</small>`);
+ el('logForm').onsubmit=e=>{e.preventDefault();const next=el('editedStatus').value,closed=e.submitter?.id==='finishCase'||next==='응답 완료'||(next===l.result_status&&!pending(l));
+ Object.assign(l,{result_status:next,transcript:el('editedRaw').value,memo:el('editedMemo').value,followup_memo:el('actionNote').value,followup_status:closed?'완료':next==='도움 요청'?'미처리 (확인 대기)':'재연락 필요',completed_at:closed?(l.completed_at||now()):null});finish2('통화 기록을 수정했어요.')}
+}
+function deleteLogByIndex(i){
+ if(!confirm('기록을 후속 조치의 삭제됨 목록으로 옮길까요?'))return;
+ deletedFollowupLogs.unshift({...currentLogs.splice(i,1)[0],deleted_at:now()});persistAccountState();renderAllSections();notice('삭제됨 목록에서 복구할 수 있어요.')
+}
+function recover2(i){const l=deletedFollowupLogs.splice(i,1)[0];delete l.deleted_at;currentLogs.unshift(l);persistAccountState();renderAllSections()}
+function clearDeletedFollowups(){if(confirm('삭제된 기록을 모두 비울까요? 복구할 수 없습니다.')){deletedFollowupLogs=[];persistAccountState();renderAllSections()}}
+function setFollowupTab(s){activeFollowupTab=s;renderFollowupsSection()}
+function renderFollowupsSection(){
+ const tab=activeFollowupTab,bin=tab==='deleted',items=bin?deletedFollowupLogs:currentLogs.filter(l=>l.result_status!=='응답 완료'&&(tab==='all'||pending(l)===(tab==='pending')));
+ document.querySelectorAll('[data-ftab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ftab===tab)));
+ el('followup-pending-badge').textContent='미완료 '+currentLogs.filter(pending).length+'건';
+ el('followup-deleted-count').textContent=deletedFollowupLogs.length;el('empty-deleted-followups-btn').classList.toggle('hidden',!bin||!items.length);
+ el('followup-cards-grid').innerHTML=items.map((l,j)=>{let i=currentLogs.indexOf(l);return `<section class="v2 vbox"><h2>${esc(l.target_name)} ${getBadgeHtml(l.result_status)}</h2><small>${stamp(l)} · ${esc(l.followup_status)}</small><p>${marked(l.memo)}</p><small>${esc(l.followup_memo|| (pending(l)?suggest(l.result_status,l.transcript):'처리 완료'))}</small><div class="vhead">${bin?`<button class="plain" onclick="recover2(${j})">복구</button>`:`<button class="plain" onclick="logDetail(${i})">녹취 · 수정</button>${pending(l)?`<button class="action" onclick="completeFollowupSimple(${i})">조치 완료</button>`:''}`}</div></section>`}).join('')||blank('표시할 조치 내역이 없어요.')
+}
+function completeFollowupSimple(i){Object.assign(currentLogs[i],{followup_status:'완료',completed_at:now()});finish2('후속 조치를 완료했어요.')}
+function debouncedRenderTargets(){clearTimeout(debouncedRenderTargets.id);debouncedRenderTargets.id=setTimeout(renderTargetsTable,120)}
 
-            let needFollowup = 0;
-            let completed = 0;
 
-            const rowsHtml = currentLogs.map((item) => {
-                if (item.followup_status === '완료' || item.result_status === '응답 완료') completed++;
-                else needFollowup++;
+const terms2=/도움\s*요청|도와\s*주|넘어졌|다쳤|어지러|어지럼|통증|아파|아프|못\s*먹|끼니|수신\s*불량|응답\s*없|안\s*들려|동행|혼자.{0,5}어려|연락\s*두절|약이\s*없/g;
+function marked(s){return esc(s).replace(terms2,'<mark>$&</mark>')}
+function suggest(status,text=''){
+ if(status==='연결 오류')return '통화 품질과 연락처를 확인하고 다시 연락하세요.';
+ if(status==='미응답')return '재연락 일정을 정하고 이전 미응답 이력을 확인하세요.';
+ if(status==='응답 완료')return '다음 정기 연락 일정을 확인하세요.';
+ if(/식사|끼니|먹을/.test(text))return '식사 지원이 필요한지 확인하고 담당자에게 전달하세요.';
+ if(/동행|같이 가/.test(text))return '희망 일정과 동행 지원 가능 여부를 확인하세요.';
+ return status==='도움 요청'?'요청 내용을 우선 확인하고 담당자와 조치 계획을 기록하세요.':'녹취와 분류를 직접 확인하세요.'
+}
+function hints(){
+ const raw=transcriptBox.value,box=el('cues2');box.hidden=!raw;
+ const words=[...new Set(raw.match(terms2)||[])];
+ box.innerHTML=(words.length?'확인 표현 · '+words.map(x=>'<mark>'+esc(x)+'</mark>').join(' '):'분류 검토')+'<p>'+esc(suggest(outcome.value,raw))+'</p>'
+}
+let waveContext,frame2;
+function stopWave(){cancelAnimationFrame(frame2);waveContext?.close().catch(()=>{});waveContext=null;el('wave2').hidden=true}
+function startWave(stream){
+ try{
+ const ctx=waveContext=new (window.AudioContext||window.webkitAudioContext)(),a=ctx.createAnalyser(),c=el('wave2'),pen=c.getContext('2d');
+ ctx.createMediaStreamSource(stream).connect(a);a.fftSize=512;
+ const buf=new Uint8Array(a.fftSize);c.hidden=false;let before=-80;
+ function paint(t){if(waveContext!==ctx)return;frame2=requestAnimationFrame(paint);if(t-before<50)return;before=t;
+ a.getByteTimeDomainData(buf);pen.clearRect(0,0,512,80);pen.strokeStyle='#d65765';pen.lineWidth=2;pen.beginPath();
+ buf.forEach((v,i)=>pen.lineTo(i,Math.max(1,Math.min(79,40+(v-128)*1.8))));pen.stroke()}
+ paint(0)
+ }catch{stopWave()}
+}
+function logs2(filtered){el('logs-total-count').textContent='총 '+filtered.length+'건';
+ el('logs2').innerHTML=filtered.map(({item:l,index:i})=>`<section class="vbox"><h2>${esc(l.target_name)} · ${esc(l.target_id)} ${getBadgeHtml(l.result_status)}</h2><small>${stamp(l)} · ${esc(l.manager_name)}</small>
+ <p>${marked(l.memo)}</p>${l.transcript?'<details><summary>녹취 보기</summary><p style="white-space:pre-wrap">'+marked(l.transcript)+'</p></details>':''}
+ <div class="vhead"><small>${esc(l.followup_status)}</small><div class="actions"><button class="plain" onclick="logDetail(${i})">수정</button><button class="plain" onclick="deleteLogByIndex(${i})">삭제</button></div></div></section>`).join('')||blank('해당하는 기록이 없어요.')
+}
 
-                return `
-                    <tr class="hover:bg-amber-50/50 cursor-pointer transition">
-                        <td class="py-4 px-6 font-mono text-sm opacity-80 whitespace-nowrap">${escapeHtml(item.target_id)}</td>
-                        <td class="py-4 px-6 font-bold whitespace-nowrap">${escapeHtml(item.target_name)}</td>
-                        <td class="py-4 px-6 whitespace-nowrap">${getBadgeHtml(item.result_status)}</td>
-                        <td class="py-4 px-6 wrap-memo font-bold text-gray-900">${escapeHtml(item.memo || '-')}</td>
-                        <td class="py-4 px-6 whitespace-nowrap">${escapeHtml(item.manager_name || managerProfile.name)}</td>
-                        <td class="py-4 px-6 whitespace-nowrap ${getFollowupColor(item.followup_status)}">${escapeHtml(item.followup_status)}</td>
-                    </tr>
-                `;
-            }).join('');
-            tbody.innerHTML = rowsHtml;
 
-            document.getElementById('stat-total-targets').innerText = `${currentTargets.length}명`;
-            document.getElementById('stat-total-logs').innerText = `${currentLogs.length}건`;
-            document.getElementById('stat-need-followup').innerText = `${needFollowup}건`;
-            document.getElementById('stat-completed').innerText = `${completed}건`;
-        }
+
+let period='일간',reportDay=day();
+function report2(){
+ const date=new Date(reportDay),start=period==='일간'?reportDay:period==='주간'?shift(reportDay,-((date.getUTCDay()+6)%7)):reportDay.slice(0,7)+'-01';
+ const end=period==='일간'?start:period==='주간'?shift(start,6):day(Date.UTC(date.getUTCFullYear(),date.getUTCMonth()+1,0));
+ const logs=currentLogs.filter(l=>when(l)&&day(when(l))>=start&&day(when(l))<=end);
+ const counts=statuses.map(k=>logs.filter(l=>l.result_status===k).length),staff=new Map(),open=logs.filter(pending).length;
+ for(const l of logs){
+  const k=l.manager_name||'미지정',row=staff.get(k)||[k,0,0,0];
+  row[1]++;if(pending(l))row[3]++;else if(l.result_status!=='응답 완료')row[2]++;staff.set(k,row)
+ }
+ const range=start===end?start:start+' ~ '+end,title=period+' 안부 확인 보고서';
+ const rows=[[title,range],['작성자',managerProfile.name,managerProfile.org],['전체 기록',logs.length,'미처리',open],...statuses.map((s,i)=>[s,counts[i]]),[],['담당자','전체','후속 완료','미처리'],...staff.values(),[],['통화 일시','대상자','결과','요약','담당자','후속 상태','조치 메모'],...logs.map(l=>[stamp(l),l.target_name,l.result_status,l.memo,l.manager_name,l.followup_status,l.followup_memo||''])];
+ const text=[title,range,managerProfile.org+' · '+managerProfile.name,'전체 '+logs.length+'건  /  미처리 '+open+'건',statuses.map((s,i)=>s+' '+counts[i]+'건').join(' · '),'',...[...staff.values()].map(([n,a,b,c])=>n+'  |  총 '+a+'건 · 후속 완료 '+b+'건 · 미처리 '+c+'건')].join('\n');
+ return {title,range,logs,counts,staff,open,rows,text}
+}
+function renderReportsSection(){
+ const r=report2(),undated=currentLogs.filter(l=>!when(l)).length;
+ el('section-reports').innerHTML=`<div class="v2"><div class="vhead"><h1>요약 보고</h1><div class="actions"><button class="plain" onclick="copyReportSummary()">요약 복사</button><button class="plain" onclick="downloadX()">엑셀</button><button class="action" onclick="downloadPDF(this)">PDF 다운로드</button></div></div>
+ <div class="vhead"><div class="actions">${['일간','주간','월간'].map(s=>`<button class="${period===s?'action':'plain'}" onclick="period='${s}';renderReportsSection()">${s}</button>`).join('')}</div><input aria-label="보고서 기준일" type="date" value="${reportDay}" onchange="if(this.value){reportDay=this.value;renderReportsSection()}"></div>
+ <div class="vgrid"><section class="vbox"><h2>${r.title}<em>총 ${r.logs.length}건</em></h2><small>${r.range} · 서울 기준</small>${statuses.map((s,i)=>`<div class="vhead"><b>${s}</b>${r.counts[i]}건</div><div class="track"><i style="width:${100*r.counts[i]/(r.logs.length||1)}%"></i></div>`).join('')}</section>
+ <section class="vbox"><h2>업무 보고 초안</h2><pre id="report-text-preview">${esc(r.text)}</pre></section></div>
+ ${undated?blank('날짜 미상 '+undated+'건은 기간 집계에서 제외됩니다.'):''}
+ <section class="vbox"><h2>기간 내 기록 <em>미처리 ${r.open}건</em></h2>${r.logs.map(l=>`<button class="vrow" onclick="logDetail(${currentLogs.indexOf(l)})"><span><b>${esc(l.target_name)}</b><small>${stamp(l)} · ${esc(l.manager_name)}</small>${esc(l.memo)}</span>${getBadgeHtml(l.result_status)}</button>`).join('')||blank('선택한 기간에 기록이 없어요.')}</section></div>`
+}
+function saveFile(blob,ext){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='LUMI_'+period+'_'+reportDay+'.'+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+function zip2(files){
+ const enc=new TextEncoder(),parts=[],index=[];let offset=0;
+ const le=(...ns)=>Uint8Array.from(ns.flatMap(n=>[n&255,(n>>>8)&255])),long=n=>[n,n>>>16];
+ for(const [path,body] of Object.entries(files)){
+ const b=enc.encode(body),name=enc.encode(path);let c=-1;
+ for(let n of b){c^=n;for(let j=0;j<8;j++)c=(c>>>1)^((c&1)?0xedb88320:0)}
+ const info=[20,0,0,0,33,...long(~c),...long(b.length),...long(b.length),name.length,0];
+ const head=le(0x4b50,0x0403,...info);
+ parts.push(head,name,b);index.push(le(0x4b50,0x0201,20,...info,0,0,0,0,0,...long(offset)),name);
+ offset+=head.length+b.length+name.length
+ }
+ const n=index.length/2;
+ return new Blob([...parts,...index,le(0x4b50,0x0605,0,0,n,n,...long(index.reduce((s,b)=>s+b.length,0)),...long(offset),0)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})
+}
+function downloadX(){
+ const r=report2(),ns='http://schemas.openxmlformats.org/',rel=ns+'officeDocument/2006/relationships',main=ns+'spreadsheetml/2006/main';
+ const link=(type,path)=>`<Relationships xmlns="${ns}package/2006/relationships"><Relationship Id="rId1" Type="${rel}/${type}" Target="${path}"/></Relationships>`;
+ const sheet=r.rows.map((row,i)=>`<row r="${i+1}">${row.map((x,j)=>`<c r="${String.fromCharCode(65+j)}${i+1}" `+(typeof x==='number'?`t="n"><v>${x}</v>`:`t="inlineStr"><is><t xml:space="preserve">${esc(x).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'').slice(0,32767)}</t></is>`)+'</c>').join('')}</row>`).join('');
+ saveFile(zip2({'[Content_Types].xml':`<Types xmlns="${ns}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>`,
+ '_rels/.rels':link('officeDocument','xl/workbook.xml'),'xl/_rels/workbook.xml.rels':link('worksheet','worksheets/sheet1.xml'),
+ 'xl/workbook.xml':`<workbook xmlns="${main}" xmlns:r="${rel}"><sheets><sheet name="안부 확인" sheetId="1" r:id="rId1"/></sheets></workbook>`,
+ 'xl/worksheets/sheet1.xml':`<worksheet xmlns="${main}"><cols>${[28,30,17,76,18,25,42].map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${sheet}</sheetData></worksheet>`}),'xlsx')
+}
+async function downloadPDF(button){
+ button.disabled=true;button.textContent='문서 만드는 중…';
+ try{
+ const r=report2(),c=document.createElement('canvas');c.width=1240;c.height=1754;
+ const ctx=c.getContext('2d'),pages=[];let y=0;
+ const font=(sz,w=500)=>ctx.font=w+' '+sz+'px "Pretendard","Malgun Gothic",sans-serif';
+ const label=(str,x,y,color='#202724')=>{ctx.fillStyle=color;ctx.fillText(str,x,y,1050)};
+ function start(){ctx.fillStyle='white';ctx.fillRect(0,0,1240,1754);font(27,700);label('LUMI    /    안부 확인',90,100,'#346359');label(String(pages.length+1).padStart(2,'0'),1080,100);ctx.fillRect(90,128,1060,2);font(45,700);label(r.title,90,212);font(24);label(r.range,90,260);y=340}
+ async function finish(){pages.push(new Uint8Array(await (await new Promise(ok=>c.toBlob(ok,'image/jpeg',.92))).arrayBuffer()))}
+ async function line(text,bold=false){
+ for(let para of String(text).split('\n')){
+ let s='';font(26,bold?700:400);
+ for(let ch of [...para,null]){
+ if(ch===null||ctx.measureText(s+ch).width>1040){if(y>1640){await finish();start();font(26,bold?700:400)}label(s,90,y,bold?'#285748':'#313636');y+=43;s=''}
+ if(ch!==null)s+=ch
+ }
+ }}
+ await document.fonts.ready;start();
+ for(let row of r.rows.slice(1,r.rows.length-r.logs.length-1))await line(row.join('     '),row.length===4&&typeof row[1]==='string');
+ for(let l of r.logs){if(y>1510){await finish();start()}y+=25;await line([stamp(l),l.target_name,l.result_status,l.manager_name].join('   /   '),true);await line(l.memo);await line(l.followup_status+'  '+(l.followup_memo||''))}
+ await finish();
+ const parts=[],offsets=[0],enc=new TextEncoder();let size=0;
+ function write(chunk){const b=typeof chunk==='string'?enc.encode(chunk):chunk;parts.push(b);size+=b.length}
+ function obj(n,txt){offsets[n]=size;write(n+' 0 obj\n'+txt)}
+ write('%PDF-1.4\n');obj(1,'<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');obj(2,'<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map((_,i)=>(i*3+3)+' 0 R').join(' ')+'] >>\nendobj\n');
+ pages.forEach((jpeg,i)=>{const n=i*3+3,draw='q 595 0 0 842 0 0 cm /Im Do Q\n';obj(n,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im ${n+2} 0 R >> >> /Contents ${n+1} 0 R >>\nendobj\n`);obj(n+1,'<< /Length '+draw.length+' >>\nstream\n'+draw+'endstream\nendobj\n');obj(n+2,'<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.length+' >>\nstream\n');write(jpeg);write('\nendstream\nendobj\n')});
+ const x=size;write('xref\n0 '+offsets.length+'\n0000000000 65535 f \n'+offsets.slice(1).map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+x+'\n%%EOF');
+ saveFile(new Blob(parts,{type:'application/pdf'}),'pdf')
+ }catch{notice('PDF 생성 실패 · 브라우저에서 다시 시도하세요.')}finally{button.disabled=false;button.textContent='PDF 다운로드'}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         function renderTargetsTable() {
             const tbody = document.getElementById('targets-table-body');
@@ -2752,9 +3395,9 @@ async function cloudRun(save){
                     return node;
                 };
                 const heading = document.createElement('header');
-                heading.append(line('strong', t.name), line('small', '관리번호 ' + t.target_id));
+                const link=line('button',t.name+'  ›');link.onclick=()=>profile2(currentTargets.indexOf(t));heading.append(link, line('small', '관리번호 ' + t.target_id));
                 const details = document.createElement('dl');
-                for (const [label,value] of [['연락처',getTargetPhone(t,currentTargets.indexOf(t))],['주소',t.address],['정기 연락',t.contact_schedule],['상태','완료']]) {
+                for (const [label,value] of [['연락처',getTargetPhone(t,currentTargets.indexOf(t))],['주소',t.address],['정기 연락',t.contact_schedule],['최근 연락',historyFor(t).length?stamp(historyFor(t)[0]):'기록 없음']]) {
                     details.append(line('dt',label),line('dd',value || '—'));
                 }
                 const button = line('button','결과 입력');
@@ -2775,7 +3418,7 @@ async function cloudRun(save){
         }
 
         function renderAllLogsTable() {
-            const tbody = document.getElementById('all-logs-table-body');
+            const tbody=el('logs2');
             const countEl = document.getElementById('logs-total-count');
             document.querySelectorAll('.log-filter-btn').forEach(button=>{
                 button.setAttribute('aria-pressed',String(button.dataset.filter === activeLogFilter));
@@ -2789,92 +3432,93 @@ async function cloudRun(save){
             }
             if (!tbody) return;
             const filtered = currentLogs.map((item,index)=>({item,index})).filter(({item})=>activeLogFilter === 'ALL' || item.result_status === activeLogFilter);
-            if (countEl) countEl.textContent = `총 ${filtered.length}건`;
-            tbody.innerHTML = filtered.map(({item,index:idx}) => `
-                <tr class="hover:bg-amber-50/50 transition">
-                    <td class="py-4 px-5 font-bold text-[15px] whitespace-nowrap">${escapeHtml(item.target_name)} <span class="font-mono text-xs font-normal opacity-60 ml-1">${escapeHtml(item.target_id)}</span></td>
-                    <td class="py-4 px-5 whitespace-nowrap">${getBadgeHtml(item.result_status)}</td>
-                    <td class="py-4 px-5 text-[15px] font-bold text-gray-900">${escapeHtml(item.memo || '-')}${item.transcript ? '<details class="text-xs mt-2 font-normal"><summary class="cursor-pointer">녹취 보기</summary><p class="whitespace-pre-wrap">'+escapeHtml(item.transcript)+'</p></details>' : ''}</td>
-                    <td class="py-4 px-5 text-sm font-bold whitespace-nowrap ${getFollowupColor(item.followup_status)}">${escapeHtml(item.followup_status)}</td>
-                    <td class="py-4 px-5 text-right whitespace-nowrap">
-                        <button type="button" onclick="deleteLogByIndex(${idx})" class="px-3 py-1.5 rounded-lg border border-rose-200 bg-rose-50/70 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">삭제</button>
-                    </td>
-                </tr>
-            `).join('');
-        }
+logs2(filtered);
+}
 
-        function deleteLogByIndex(idx) {
-            currentLogs.splice(idx, 1);
-            persistAccountState();
-            renderAllSections();
-        }
 
-        function setFollowupTab(tabName) {
-            activeFollowupTab = tabName;
-            renderFollowupsSection();
-        }
 
-        function renderFollowupsSection() {
-            const grid = document.getElementById('followup-cards-grid');
-            if (!grid) return;
-            const positions = new Map(currentLogs.map((log,index)=>[log,index]));
-            const allFollowups = currentLogs.filter(l => l.result_status !== '응답 완료');
-            const pendingCount = allFollowups.filter(l => l.followup_status !== '완료').length;
-            const badgeEl = document.getElementById('followup-pending-badge');
-            if (badgeEl) badgeEl.innerText = `미완료 ${pendingCount}건`;
 
-            let items = allFollowups;
-            if (activeFollowupTab === 'pending') items = allFollowups.filter(l => l.followup_status !== '완료');
-            else if (activeFollowupTab === 'completed') items = allFollowups.filter(l => l.followup_status === '완료');
 
-            if (items.length === 0) {
-                grid.innerHTML = `<div class="col-span-2 p-10 text-center opacity-60 text-sm bg-white/60 rounded-2xl border border-[#DEDFE2]">표시할 후속 조치 내역이 없습니다.</div>`;
-                return;
-            }
-            grid.innerHTML = items.map(item => `
-                <div class="card p-6 rounded-2xl border border-[#DEDFE2] bg-white/95 shadow-sm flex flex-col justify-between gap-4">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="font-bold text-base">${escapeHtml(item.target_name)} (${escapeHtml(item.target_id)})</span>
-                            ${getBadgeHtml(item.result_status)}
-                        </div>
-                        <p class="text-[15px] font-bold text-gray-900">${escapeHtml(item.memo || '-')}</p>
-                    </div>
-                    <div class="pt-3 border-t border-[#DEDFE2] flex items-center justify-between">
-                        <span class="text-xs ${getFollowupColor(item.followup_status)}">상태: ${escapeHtml(item.followup_status)}</span>
-                        ${item.followup_status !== '완료' ? `<button type="button" onclick="completeFollowupSimple(${positions.get(item)})" class="px-3.5 py-1.5 rounded-xl bg-gray-900 text-white text-xs font-bold">조치 완료 처리</button>` : '<span class="text-xs font-bold text-emerald-600">조치 완료됨</span>'}
-                    </div>
-                </div>
-            `).join('');
-        }
 
-        function completeFollowupSimple(index) {
-            const target = currentLogs[index];
-            if (target) target.followup_status = '완료';
-            persistAccountState();
-            renderAllSections();
-        }
 
-        function renderReportsSection() {
-            const total = currentLogs.length || 1;
-            const counts = {
-                '응답 완료': currentLogs.filter(l => l.result_status === '응답 완료').length,
-                '미응답': currentLogs.filter(l => l.result_status === '미응답').length,
-                '도움 요청': currentLogs.filter(l => l.result_status === '도움 요청').length,
-                '연결 오류': currentLogs.filter(l => l.result_status === '연결 오류').length
-            };
-            const barsContainer = document.getElementById('report-bars-container');
-            if (barsContainer) {
-                barsContainer.innerHTML = Object.keys(counts).map(key => {
-                    const pct = Math.round((counts[key] / total) * 100);
-                    return `<div><div class="flex justify-between text-xs font-bold mb-1"><span>${key}</span><span>${counts[key]}건 (${pct}%)</span></div><div class="w-full h-2.5 rounded-full bg-black/10"><div class="h-full bg-amber-600 rounded-full" style="width:${pct}%"></div></div></div>`;
-                }).join('');
-            }
-            const preview = document.getElementById('report-text-preview');
-            if (preview) {
-                preview.innerText = `[LUMI 일일 안부 확인 결과 보고]\n• 작성자: ${managerProfile.name} (${managerProfile.org})\n• 전체 확인 건수: 총 ${currentLogs.length}건 (응답 완료 ${counts['응답 완료']}건 / 미응답 ${counts['미응답']}건 / 도움 요청 ${counts['도움 요청']}건 / 연결 오류 ${counts['연결 오류']}건)`;
-            }
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         function copyReportSummary() {
             const text = document.getElementById('report-text-preview').innerText;
@@ -2889,21 +3533,21 @@ async function cloudRun(save){
             const result_status = document.querySelector('input[name="result_status"]:checked').value;
             const memo = document.getElementById('input-memo').value.trim();
             const transcript = document.getElementById('input-transcript').value.trim();
-            const followup_status = result_status === '응답 완료' ? '완료' : (result_status === '도움 요청' ? '미처리 (확인 대기)' : '재연락 필요');
-            currentLogs.unshift({ log_id: Date.now(), target_id, target_name, result_status, memo, transcript, manager_name: managerProfile.name, followup_status });
+            if(!target_name||!target_id||!memo)return alert('관리번호, 이름, 요약을 확인하세요.');const followup_status = el('input-followup-status').value!=='AUTO'?el('input-followup-status').value:result_status === '응답 완료' ? '완료' : (result_status === '도움 요청' ? '미처리 (확인 대기)' : '재연락 필요');
+            currentLogs.unshift({ log_id: Date.now(),contact_time:now(), target_id, target_name, result_status, memo, transcript, manager_name: managerProfile.name, followup_status });
             persistAccountState();
             closeModals();
             renderAllSections();
         }
 
         function saveNewTarget() {
-            const target_id = document.getElementById('new-target-id').value.trim();
+            let target_id = el('new-target-id').value.trim();const used=new Set([...currentTargets,...currentLogs,...deletedFollowupLogs].map(t=>t.target_id));if(!target_id){let n=1;while(used.has(String(n)))n++;target_id=String(n)}if(used.has(target_id))return alert('이미 사용한 관리번호입니다.');
             const name = document.getElementById('new-target-name').value.trim();
             const phone = document.getElementById('new-target-phone').value.trim();
             const address = document.getElementById('new-target-address').value.trim();
-            const contact_schedule = document.getElementById('new-target-schedule').value.trim();
+            scheduleForm();if(!el('new-target-schedule').value)return alert('연락 요일과 시각을 선택하세요.');const contact_schedule = document.getElementById('new-target-schedule').value.trim();
             if (!name) return;
-            currentTargets.push({ target_id: target_id || String(currentTargets.length + 1), name, phone, address, contact_schedule, manager_name: managerProfile.name, status: '완료' });
+            notice('대상자를 추가했어요.');currentTargets.push({ target_id: target_id || String(currentTargets.length + 1), name, phone, address, contact_schedule, manager_name: managerProfile.name, status: '완료' });
             persistAccountState();
             closeModals();
             renderAllSections();
@@ -2915,7 +3559,7 @@ async function cloudRun(save){
             container.innerHTML = currentTargets.map((t, idx) => `
                 <div class="flex items-center justify-between px-4 py-3">
                     <span class="font-bold text-sm">${escapeHtml(t.target_id)} · ${escapeHtml(t.name)}</span>
-                    <button type="button" onclick="currentTargets.splice(${idx}, 1); persistAccountState(); renderManageDeleteList(); renderAllSections();" class="px-3 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold">삭제</button>
+                    <button type="button" onclick="if(!confirm('명단에서 제외할까요? 기존 통화 기록은 유지됩니다.'))return;currentTargets.splice(${idx}, 1); persistAccountState(); renderManageDeleteList(); renderAllSections();" class="px-3 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold">삭제</button>
                 </div>
             `).join('');
         }
@@ -3023,13 +3667,13 @@ async function cloudRun(save){
             ['dashboard', 'targets', 'logs', 'followups', 'reports'].forEach(sec => {
                 document.getElementById(`section-${sec}`).classList.add('hidden');
             });
-            document.getElementById(`section-${menuName}`).classList.remove('hidden');
+            document.getElementById(`section-${menuName}`).classList.remove('hidden');document.querySelector('#dashboard-view main').scrollTop=0;
             if (shouldSave) savePreferences();
             renderAllSections();
         }
 
         function toggleProfileDropdown() { document.getElementById('profile-dropdown').classList.toggle('hidden'); }
-        function openInputModal() { document.getElementById('input-modal').classList.remove('hidden'); }
+        function openInputModal() {el("input-memo").value=el("input-transcript").value="";el("input-followup-status").value="AUTO";el("input-target-id").value=currentTargets[0]?.target_id||"";el("input-target-name").value=currentTargets[0]?.name||""; document.getElementById('input-modal').classList.remove('hidden'); }
         function openInputModalWithTarget(id, name) {
             openInputModal();
             document.getElementById('input-target-id').value = id;
@@ -3047,11 +3691,22 @@ async function cloudRun(save){
                 addPanel.classList.remove('hidden');
             }
         }
-        function toggleScheduleDay(btn, day) {}
-        function handleWheelScroll(type) {}
-        function scrollWheelToValue(type, val) {}
-        function openManageModal() {
-            switchManageTab('add');
+function toggleScheduleDay(b,d){
+ const all=document.querySelectorAll('#schedule-days-group [data-day]');
+ b.classList.toggle('active');
+ all.forEach(x=>{if(x!==b&&(x.dataset.day==='매일'||d==='매일'))x.classList.remove('active')});
+ scheduleForm()
+}
+function scheduleForm(){
+ const ds=[...document.querySelectorAll('#schedule-days-group .active')].map(x=>x.dataset.day),time=el('time2').value;
+ const value=ds.length&&time?(ds.includes('매일')?'매일':'매주 '+ds.join('·'))+' '+time:'';
+ el('schedule-preview-badge').textContent=value||'요일과 시각 선택';el('new-target-schedule').value=value
+}
+
+
+
+        function openManageModal() {['id','name','phone','address'].forEach(k=>el('new-target-'+k).value='');
+            switchManageTab('add');scheduleForm();
             document.getElementById('manage-modal').classList.remove('hidden');
         }
         function openSettingsModal() {
@@ -3075,7 +3730,7 @@ let acquiring = false;
 let generation = 0;
 
 function feedback(message) { voice('feedback').textContent = message; }
-function syncVoiceTargetFields() {
+function syncVoiceTargetFields() { hints();
     const busy = Boolean(recorder || acquiring);
     const draft = Boolean(audioClip || transcriptBox.value || memoBox.value);
     if (!busy && !draft) draftTarget = null;
@@ -3092,7 +3747,7 @@ function syncVoiceTargetFields() {
 
 }
 
-function resetVoice() {
+function resetVoice() { stopWave();
     generation++;
 
     clearInterval(ticker);
@@ -3117,6 +3772,10 @@ function resetVoice() {
 }
 
 const samples = {
+ '식사 지원':'담당자: 오늘 식사는 하셨나요?\n대상자: 먹을 게 없어서 아침을 못 먹었어요. 식사 지원이 필요해요.\n담당자: 식사 지원을 요청하겠습니다.',
+ '방문 요청':'대상자: 어제 집에서 넘어졌어요. 혼자 움직이기 어려워요. 방문해 주세요.\n담당자: 방문 일정을 확인하겠습니다.',
+ '외출 후 귀가':'대상자: 시장에서 돌아왔어요. 별일 없어요.\n담당자: 다음 주에 연락드릴게요.',
+ '통신 장애':'시스템: 통신 장애로 통화가 끊어졌습니다.' ,
     '응답 완료': '담당자: 오늘 아침 식사는 하셨어요?\n대상자: 네, 아침 먹고 혈압약도 챙겨 먹었어요. 몸도 괜찮아요.\n담당자: 다음 주에 다시 전화드릴게요.',
     '미응답': '담당자: 오전 10시 정기 안부 전화 발신.\n시스템: 연결음이 지속되었으나 응답 없음.\n담당자: 오후 2시에 다시 전화하겠습니다.',
     '도움 요청': '담당자: 오늘 몸은 좀 어떠세요?\n대상자: 허리가 아파서 병원에 가야 하는데 혼자 가기 어려워요. 병원에 같이 가주실 수 있나요?\n담당자: 담당자에게 병원 동행을 요청하겠습니다.',
@@ -3204,7 +3863,7 @@ async function toggleVoiceRecording() {
         recorder = capture;
         capture.ondataavailable = event=>{ if (event.data.size) chunks.push(event.data); };
         capture.onerror = ()=>{ if (generation === token) { resetVoice(); feedback('녹음 장치를 확인해 주세요.'); } };
-        capture.onstop = ()=>{
+        capture.onstop = ()=>{stopWave();
             stream.getTracks().forEach(track=>track.stop());
             if (token !== generation) return;
             clearInterval(ticker);
@@ -3220,7 +3879,7 @@ async function toggleVoiceRecording() {
             if (transcriptBox.value.trim()) processVoiceTranscriptAuto();
             else feedback('녹음을 재생하며 녹취를 입력하면 자동으로 분석됩니다.');
         };
-        capture.start();
+        capture.start();startWave(stream);
         voice('rec-indicator').textContent = '녹음 중 00:00';
         feedback('마이크 녹음 중 · 최대 5분');
         const start = Date.now();
@@ -3238,7 +3897,7 @@ async function toggleVoiceRecording() {
                 recognition.interimResults = true;
                 recognition.onresult = event=>{
                     if (token !== generation || recorder !== capture) return;
-                    transcriptBox.value = Array.from(event.results,r=>r[0].transcript).join(' ');
+                    transcriptBox.value = Array.from(event.results,r=>r[0].transcript).join(' ');hints();
                 };
                 recognition.onerror = ()=>{ if (recorder === capture) feedback('브라우저 인식 중단 · 녹음은 계속됩니다.'); };
                 recognition.start();
@@ -3258,7 +3917,7 @@ function saveVoiceAutoLog() {
     if (!target || draftTarget !== person.value || !currentUserId) return feedback('대상자를 다시 확인하세요.');
     const status = outcome.value;
     const followup = status === '응답 완료' ? '완료' : status === '도움 요청' ? '미처리 (확인 대기)' : '재연락 필요';
-    currentLogs.unshift({log_id:Date.now(),target_id:target.target_id,target_name:target.name,
+    currentLogs.unshift({log_id:Date.now(),contact_time:now(),target_id:target.target_id,target_name:target.name,
         result_status:status,followup_status:followup,manager_name:managerProfile.name,
         transcript:transcriptBox.value.trim(),memo:memoBox.value.trim()});
     const previous = activeLogFilter;
