@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>루미(LUMI) - 복지업무 지원 AI 서비스</title>
+    <title>루미(LUMI) - 복지 업무 지원 서비스</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -814,6 +814,15 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
 #voice-feedback {font-weight:600}
 #voice-rec-indicator {color:inherit}
 #section-logs .card {min-width:0}
+
+.voice-actions {display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}
+.voice-actions select {flex:1 1 125px;min-width:0;padding:8px;border:1px solid var(--lumi-border)}
+.voice-actions button {font-weight:600}
+#voice-notice {font-size:.79rem;opacity:.85;margin-top:-6px}
+#voice-feedback:empty {display:none}
+#voice-playback[hidden] {display:none}
+#section-logs .log-filter-btn[aria-pressed=true] {background:var(--lumi-accent)!important;color:var(--lumi-accent-fg)!important}
+#section-logs .log-filter-btn[aria-pressed=false] {background:var(--lumi-card-bg)!important;color:var(--lumi-main-text)!important}
     </style>
 </head>
 <body class="bg-gradient-mint min-h-screen text-gray-800">
@@ -964,7 +973,7 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
                             </span>
                             <span class="text-xs font-bold text-[#666B72]">STEP 02</span>
                         </div>
-                        <h3 class="text-lg font-bold text-[#17181A] mb-2">통화 녹음 자동 요약·분류</h3>
+                        <h3 class="text-lg font-bold text-[#17181A] mb-2">녹취문 요약·분류</h3>
                         <p class="text-sm text-[#50555C] leading-relaxed mb-5">
                             통화 내용을 음성으로 남기거나 적으면 핵심 문장만 추려 기록하고, 통증·병원 요청 등 특이사항을 자동으로 구분합니다.
                         </p>
@@ -1499,13 +1508,18 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
 
                             <div class="record-tools">
     <p>참여자 동의 후 마이크로 녹음하세요. 저장 시 이 브라우저에 녹취문과 요약이 남고 녹음 파일은 지워집니다.</p>
-    <label><input id="voice-browser" type="checkbox"> 브라우저 실시간 받아쓰기 · 음성이 브라우저 제공사에 전송될 수 있어요.</label>
-    <label><input id="voice-online" type="checkbox"> OpenAI 전사·요약 사용 · 종료 시 음성 또는 입력한 녹취를 전송합니다.</label>
-    <input id="voice-code" autocomplete="off" type="password" placeholder="서버 접속 코드 (API 키 입력 금지)" aria-label="서버 접속 코드" hidden>
+    <label><input id="voice-browser" type="checkbox"> 한국어 실시간 받아쓰기</label>
+    <small id="voice-notice">받아쓰기 사용 시 브라우저 제공사에 음성이 전달될 수 있어요.</small>
     <audio id="voice-playback" controls hidden></audio>
-    <div><button type="button" id="voice-sample">예시 대화</button>
-    <button type="button" id="voice-analyze" onclick="analyzeVoice()">규칙 분석</button>
-    <button type="button" onclick="resetVoice()">초기화</button></div>
+    <div class="voice-actions">
+        <select aria-label="예시 대화 선택" id="voice-sample">
+            <option value="">예시 대화 선택</option>
+            <option>응답 완료</option><option>미응답</option>
+            <option>도움 요청</option><option>연결 오류</option>
+        </select>
+        <button type="button" id="voice-analyze" onclick="processVoiceTranscriptAuto()">다시 분석</button>
+        <button type="button" onclick="resetVoice()">초기화</button>
+    </div>
     <p role="status" id="voice-feedback"></p>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
@@ -2442,8 +2456,7 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
             if (userId !== currentUserId) {
                 resetVoice();
                 person.value = '';
-                voice('code').value = '';
-                voice('online').checked = voice('browser').checked = false;
+                voice('browser').checked = false;
             }
             currentUserId = userId;
             localStorage.setItem(ACTIVE_USER_KEY, userId);
@@ -2506,7 +2519,7 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
         }
 
         function logoutAccount() {
-            resetVoice(); voice('code').value = '';
+            resetVoice();
             persistAccountState();
             localStorage.removeItem(ACTIVE_USER_KEY);
             currentUserId = null;
@@ -2679,6 +2692,9 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
         function renderAllLogsTable() {
             const tbody = document.getElementById('all-logs-table-body');
             const countEl = document.getElementById('logs-total-count');
+            document.querySelectorAll('.log-filter-btn').forEach(button=>{
+                button.setAttribute('aria-pressed',String(button.dataset.filter === activeLogFilter));
+            });
             const sel = document.getElementById('voice-target-select');
             if (sel) {
                 const selected = draftTarget ?? sel.value;
@@ -2787,8 +2803,9 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
             const target_name = document.getElementById('input-target-name').value.trim();
             const result_status = document.querySelector('input[name="result_status"]:checked').value;
             const memo = document.getElementById('input-memo').value.trim();
+            const transcript = document.getElementById('input-transcript').value.trim();
             const followup_status = result_status === '응답 완료' ? '완료' : (result_status === '도움 요청' ? '미처리 (확인 대기)' : '재연락 필요');
-            currentLogs.unshift({ log_id: Date.now(), target_id, target_name, result_status, memo, manager_name: managerProfile.name, followup_status });
+            currentLogs.unshift({ log_id: Date.now(), target_id, target_name, result_status, memo, transcript, manager_name: managerProfile.name, followup_status });
             persistAccountState();
             closeModals();
             renderAllSections();
@@ -2824,7 +2841,7 @@ body [id$="-modal"]>div:not(.absolute) {border-top:3px solid var(--lumi-accent);
         }
 
         function switchView(view) {
-            if (view !== 'dashboard' && (recorder || acquiring || request)) resetVoice();
+            if (view !== 'dashboard' && (recorder || acquiring)) resetVoice();
             const landing = document.getElementById('landing-view');
             const login = document.getElementById('login-view');
             const deviceSel = document.getElementById('device-select-view');
@@ -2968,33 +2985,31 @@ const transcriptBox = voice('transcript-input');
 const memoBox = voice('summary-output');
 const outcome = voice('detected-status');
 const person = voice('target-select');
-let audioClip, recorder, ticker, request, recognizing, draftTarget;
+let audioClip, recorder, ticker, recognizing, draftTarget;
 let acquiring = false;
 let generation = 0;
 
 function feedback(message) { voice('feedback').textContent = message; }
 function syncVoiceTargetFields() {
-    const busy = Boolean(recorder || request || acquiring);
+    const busy = Boolean(recorder || acquiring);
     const draft = Boolean(audioClip || transcriptBox.value || memoBox.value);
     if (!busy && !draft) draftTarget = null;
     if ((busy || draft) && draftTarget == null) draftTarget = person.value;
     person.disabled = busy || draft;
-    voice('record-btn').disabled = acquiring || Boolean(request) || (!recorder && (draft || !person.value));
+    voice('record-btn').disabled = acquiring || (!recorder && (draft || !person.value));
     voice('record-label').textContent = recorder ? '녹음 종료' : acquiring ? '권한 확인 중' : '실시간 녹음';
     voice('record-btn').classList.toggle('is-recording', Boolean(recorder));
     voice('save').disabled = busy || !person.value || !memoBox.value.trim() || !outcome.value;
-    voice('analyze').disabled = busy || !(audioClip || transcriptBox.value.trim());
-    voice('sample').disabled = busy || draft || !person.value;
-    voice('browser').disabled = busy || voice('online').checked || !(window.SpeechRecognition || window.webkitSpeechRecognition);
-    for (const box of [transcriptBox,memoBox,outcome,voice('online'),voice('code')]) box.disabled = busy || !person.value;
-    voice('code').hidden = !voice('online').checked;
-    voice('analyze').textContent = voice('online').checked ? 'AI 분석' : '규칙 분석';
+    voice('analyze').disabled = busy || !transcriptBox.value.trim();
+    voice('sample').disabled = busy || Boolean(audioClip) || !person.value;
+    voice('browser').disabled = busy || !(window.SpeechRecognition || window.webkitSpeechRecognition);
+    for (const box of [transcriptBox,memoBox,outcome]) box.disabled = busy || !person.value;
+
 }
 
 function resetVoice() {
     generation++;
-    request?.abort();
-    request = null;
+
     clearInterval(ticker);
     acquiring = false;
     if (recorder) {
@@ -3016,70 +3031,81 @@ function resetVoice() {
     syncVoiceTargetFields();
 }
 
+const samples = {
+    '응답 완료': '담당자: 오늘 아침 식사는 하셨어요?\n대상자: 네, 아침 먹고 혈압약도 챙겨 먹었어요. 몸도 괜찮아요.\n담당자: 다음 주에 다시 전화드릴게요.',
+    '미응답': '담당자: 오전 10시 정기 안부 전화 발신.\n시스템: 연결음이 지속되었으나 응답 없음.\n담당자: 오후 2시에 다시 전화하겠습니다.',
+    '도움 요청': '담당자: 오늘 몸은 좀 어떠세요?\n대상자: 허리가 아파서 병원에 가야 하는데 혼자 가기 어려워요. 병원에 같이 가주실 수 있나요?\n담당자: 담당자에게 병원 동행을 요청하겠습니다.',
+    '연결 오류': '담당자: 복지관입니다. 잘 들리세요?\n대상자: 소리가 자꾸 끊기고 잘 안 들려요.\n시스템: 수신 불량으로 통화 종료.'
+};
+
+function summarizeCall(text) {
+    const lines = text.replace(/\[\d{1,2}:\d{2}(?::\d{2})?\]/g,'').split(/\n+/)
+        .map(line=>line.trim()).filter(Boolean);
+    const statements = lines.filter(line=>!/^담당자\s*[:：]/.test(line))
+        .map(line=>line.replace(/^(대상자|어르신|시스템)\s*[:：]\s*/,''));
+    const speech = statements.join(' ').replace(/\s/g,'');
+    const note = lines.join(' ').replace(/\s/g,'');
+    const helpText = speech.replace(/(?:도움|지원|동행)(?:은|이|는|도)?(?:지금은)?(?:필요(?:가)?없|필요하지않|괜찮|원하지않)[가-힣]*/g,'');
+    const noAnswer = /부재중|미응답|응답(이)?(없|오지않)|전화를?(안받|받지않)|연결이?되지않|음성사서함/.test(note);
+    const badLine = /수신불량|연결오류|통신(장애|오류)|(?:전화|통화|연결|소리).{0,8}끊|안들려|들리지않|잡음이심/.test(note);
+    const help = /도움(이|을)?(좀)?(필요|요청|부탁|주)|도와(주|줘)|같이(가|와)주|동행(을|이)?(부탁|요청|필요)|방문해주|지원(을|이)?(요청|필요)|혼자.{0,8}(어려|힘들)|살려주/.test(helpText);
+    const concern = /못먹|못챙|안먹|안좋|좋지않|괜찮지않|아파|아프|어지러|넘어졌|다쳤/.test(speech);
+    const well = /괜찮|잘지내|잘있|이상없|먹었|먹고|식사(했|마쳤)|복용했|별일없/.test(speech);
+    let status = '';
+    let summary = '';
+    if (help) {
+        status = '도움 요청';
+        const detail = statements.find(line=>/도움|동행|혼자|도와|같이|지원|방문/.test(line));
+        summary = /병원|진료/.test(speech) && /동행|같이가주|같이와주/.test(helpText)
+            ? '병원 동행 요청. 담당자의 지원 가능 여부 확인 필요.'
+            : '지원 요청 · ' + (detail || statements[0]);
+    } else if (badLine) {
+        status = '연결 오류';
+        summary = '통화 연결 또는 음성 수신 문제로 안부 확인이 어려움. 재연락 필요.';
+    } else if (noAnswer && !well) {
+        status = '미응답';
+        summary = '안부 전화에 응답이 없어 재연락 필요.';
+    } else if (well && !concern && !noAnswer) {
+        status = '응답 완료';
+        const facts = [];
+        if (/(아침|밥|식사).{0,6}(먹었|먹고|했|마쳤)/.test(speech)) facts.push('식사');
+        if (/약.{0,8}(먹었|복용했|챙겼)/.test(speech)) facts.push('복약');
+        summary = facts.length ? facts.join(' 및 ') + ' 확인.' : '안부 확인. ' + statements[0];
+        if (facts.length && /괜찮|잘지내|이상없/.test(speech)) summary += ' 몸 상태가 괜찮다고 응답함.';
+    } else {
+        summary = (statements.length ? statements : lines).slice(0,2).join(' ');
+    }
+    const plan = lines.find(line=>/^담당자[:：].*(전화|연락|방문|요청).*(겠|드릴|예정)/.test(line));
+    if (plan) summary += '\n' + plan;
+    return {status,summary:summary.slice(0,400)};
+}
+
 function processVoiceTranscriptAuto() {
     const text = transcriptBox.value.trim();
-    const compact = text.replace(/\s/g,'');
-    let result = '';
-    if (/도움(이)?(좀)?(필요해|필요합|요청|주세)|도와주|도와줘|동행(이)?필요|같이가주|방문해주|도움이필요하/.test(compact)) result = '도움 요청';
-    else if (/수신불량|연결오류|통신장애|소리.{0,6}끊|안들려/.test(compact)) result = '연결 오류';
-    else if (/부재중|미응답|응답없|전화를?받지않|연결되지않/.test(compact)) result = '미응답';
-    else if (/잘지내|괜찮|먹었|먹고|식사했|이상없/.test(compact)) result = '응답 완료';
-    const lines = text.replace(/\[\d\d:\d\d:\d\d\]/g,'').split(/\n|(?<=[.!?])\s+/)
-        .map(line=>line.trim()).filter(Boolean);
-    const key = lines.filter(line=>/대상자|도움|부재중|미응답|동행|재연락|수신|끊기|방문|어지|식사했|괜찮/.test(line));
-    memoBox.value = (key.length ? key : lines).slice(0,3).join(' ').slice(0,320);
-    outcome.value = result;
-    feedback(text ? '규칙 기반 초안 · 요약과 분류를 확인해 주세요.' : '');
+    const result = summarizeCall(text);
+    memoBox.value = result.summary;
+    outcome.value = result.status;
+    feedback(!text ? '' : result.status ? '규칙 기반 초안 · 내용과 분류를 확인한 뒤 저장하세요.' : '분류를 직접 선택하고 요약을 확인하세요.');
     syncVoiceTargetFields();
 }
 
-async function analyzeVoice() {
-    if (request || recorder) return;
-    if (!voice('online').checked) {
-        if (!transcriptBox.value.trim()) return feedback('녹음을 듣고 녹취를 입력하거나 AI 전사를 켜세요.');
-        return processVoiceTranscriptAuto();
-    }
-    const code = voice('code').value.trim();
-    if (!code || location.protocol === 'file:') return feedback('서버에서 페이지를 열고 AI 접속 코드를 입력하세요.');
-    const controller = new AbortController();
-    request = controller;
-    const timeout = setTimeout(()=>controller.abort(),95000);
-    feedback('한국어 녹취와 요약을 처리하고 있어요.');
-    syncVoiceTargetFields();
-    try {
-        let body = {text:transcriptBox.value.trim()};
-        if (!body.text && audioClip) {
-            if (audioClip.size > 3000000) throw Error('3MB를 초과했습니다. 녹취문을 입력해 주세요.');
-            const base64 = await new Promise((resolve,reject)=>{
-                const reader = new FileReader();
-                reader.onload = ()=>resolve(reader.result.split(',')[1]);
-                reader.onerror = ()=>reject(Error('녹음을 읽을 수 없습니다.'));
-                reader.readAsDataURL(audioClip);
-            });
-            body = {audio:base64,type:audioClip.type.split(';')[0]};
-        }
-        const response = await fetch('/api/voice',{method:'POST',headers:{'Content-Type':'application/json','X-Lumi-Code':code},body:JSON.stringify(body),signal:controller.signal});
-        const data = await response.json().catch(()=>({error:'AI 서버 설정 또는 녹음 용량을 확인하세요.'}));
-        if (request !== controller) return;
-        if (data.transcript) transcriptBox.value = data.transcript;
-        if (!response.ok || !data.summary) throw Error(data.error || '분석 결과를 확인하세요.');
-        memoBox.value = data.summary;
-        outcome.value = data.status === '확인 필요' ? '' : data.status;
-        feedback(outcome.value ? 'AI 초안 · 원문과 비교한 뒤 저장하세요.' : '판단이 어려워요. 직접 분류를 선택하세요.');
-    } catch (error) {
-        if (request === controller) feedback(controller.signal.aborted ? '시간 초과. 다시 시도하세요.' : error.message);
-    } finally {
-        clearTimeout(timeout);
-        if (request === controller) { request = null; syncVoiceTargetFields(); }
-    }
+function loadSample() {
+    const key = voice('sample').value;
+    voice('sample').value = '';
+    if (!Object.hasOwn(samples,key)) return;
+    if ((transcriptBox.value || memoBox.value) && !confirm('작성 중인 녹취와 요약을 예시로 바꿀까요?')) return;
+    transcriptBox.value = samples[key];
+    processVoiceTranscriptAuto();
 }
+
+
 
 async function toggleVoiceRecording() {
     if (recorder) {
         if (recorder.state !== 'inactive') recorder.stop();
         return;
     }
-    if (acquiring || request || !person.value) return;
+    if (acquiring || !person.value) return;
     if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return feedback('HTTPS 또는 localhost에서 Chrome이나 Edge로 열어 주세요.');
     const token = ++generation;
     let stream;
@@ -3106,9 +3132,8 @@ async function toggleVoiceRecording() {
             voice('playback').src = URL.createObjectURL(audioClip);
             voice('playback').hidden = false;
             syncVoiceTargetFields();
-            if (voice('online').checked) analyzeVoice();
-            else if (transcriptBox.value.trim()) processVoiceTranscriptAuto();
-            else feedback('재생 후 녹취를 입력하거나 AI 전사를 켜고 분석하세요.');
+            if (transcriptBox.value.trim()) processVoiceTranscriptAuto();
+            else feedback('녹음을 재생하며 녹취를 입력하면 자동으로 분석됩니다.');
         };
         capture.start();
         voice('rec-indicator').textContent = '녹음 중 00:00';
@@ -3119,7 +3144,7 @@ async function toggleVoiceRecording() {
             voice('rec-indicator').textContent = '녹음 중 ' + [Math.floor(elapsed/60),elapsed%60].map(n=>String(n).padStart(2,'0')).join(':');
             if (elapsed >= 300 && capture.state === 'recording') capture.stop();
         },500);
-        if (voice('browser').checked && !voice('online').checked) {
+        if (voice('browser').checked) {
             try {
                 const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
                 recognizing = recognition;
@@ -3160,13 +3185,11 @@ function saveVoiceAutoLog() {
     feedback(target.name + ' · ' + status + ' 저장 완료');
 }
 window.addEventListener('pagehide',resetVoice);
-voice('sample').onclick = ()=>{
-    transcriptBox.value = DEFAULT_LOGS[0].transcript;
-    processVoiceTranscriptAuto();
-};
-voice('online').onchange = syncVoiceTargetFields;
+voice('sample').onchange = loadSample;
 memoBox.oninput = outcome.onchange = syncVoiceTargetFields;
-voice('browser').disabled = !(window.SpeechRecognition || window.webkitSpeechRecognition);
+if (!(window.SpeechRecognition || window.webkitSpeechRecognition)) {
+    voice('notice').textContent = '현재 브라우저에서는 녹음 후 직접 입력하거나 예시 대화를 선택하세요.';
+}
 syncVoiceTargetFields();
 
         function closeModals() {
